@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CloakBrowser" Version="0.7.4" />
+    <PackageReference Include="CloakBrowser" Version="0.8.0" />
   </ItemGroup>
 
   <ItemGroup>
