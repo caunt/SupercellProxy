@@ -19,6 +19,11 @@ public sealed partial record GameObjectSnapshot
     [JsonPropertyName("LastNeighborhoodHelpRequestCount")]
     public int? LastNeighborhoodHelpRequestCount { get; init; }
 
+    /// <summary>Gets or sets how many truck order help requests (help kind 1) the order board made on the day in LastHelpRequestDayIndex.</summary>
+    /// <value>The count native saves on the order board as <c>LastTruckHelpRequestCount</c>; <see langword="null"/> when the key is absent.</value>
+    [JsonPropertyName("LastTruckHelpRequestCount")]
+    public int? LastTruckHelpRequestCount { get; init; }
+
     /// <summary>Gets or sets the passenger spawner's town-visitor service-help requests on that day.</summary>
     /// <value>How many town-visitor help requests (help kind 1) the town made on the day in <see cref="LastHelpRequestDayIndex"/>; <see langword="null"/> (read as 0) when the save omits it.</value>
     [JsonPropertyName("LastVisitorHelpRequestCount")]
