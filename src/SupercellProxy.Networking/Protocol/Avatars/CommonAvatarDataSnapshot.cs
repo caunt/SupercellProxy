@@ -4,6 +4,7 @@ using SupercellProxy.Networking.Protocol.Accounts.Rewards;
 
 using SupercellProxy.Networking.Protocol.Boats.Snapshots;
 using SupercellProxy.Networking.Protocol.Boosters;
+using SupercellProxy.Networking.Protocol.Consumables;
 using SupercellProxy.Networking.Protocol.Creatures;
 using SupercellProxy.Networking.Protocol.Customization;
 using SupercellProxy.Networking.Protocol.Emotes;
@@ -155,6 +156,16 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The cancellation cooldown, cancellation count and opened mussel count read from the <c>LogicInventory</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("LogicInventory")]
     public RoadsideCancellationSnapshot? RoadsideCancellation { get; init; }
+
+    /// <summary>Gets or sets the saved energy manager: regenerating energy and consumables and their seen marks.</summary>
+    /// <value>The manager read from the <c>EnergyManager</c> object, or <see langword="null"/> when the save has no such object.</value>
+    [JsonPropertyName("EnergyManager")]
+    public EnergyManagerSnapshot? EnergyManager { get; init; }
+
+    /// <summary>Gets or sets the saved consumable bundle purchase counts.</summary>
+    /// <value>The counts read from the <c>ConsumableBundlePurchaseManager</c> object, or <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("ConsumableBundlePurchaseManager")]
+    public ConsumableBundlePurchasesSnapshot? ConsumableBundlePurchases { get; init; }
 
     /// <summary>Gets or sets the saved fishing experience manager, which release 1.74.99 added.</summary>
     /// <value>

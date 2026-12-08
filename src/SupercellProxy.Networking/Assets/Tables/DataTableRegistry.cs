@@ -399,6 +399,9 @@ public static class DataTableRegistry
         Dictionary<string, GameAsset> resourcesByFile = resources.ToDictionary(static resource => resource.Fingerprint.File, StringComparer.Ordinal);
         Dictionary<int, string> dataTableFiles = new(NativeDataTableFiles);
 
+        if (resourcesByFile.ContainsKey(GameAssetFiles.Energy))
+            dataTableFiles.Add(key: 359, GameAssetFiles.Energy);
+
         if (resourcesByFile.ContainsKey(GameAssetFiles.ConsumableBoosters))
             dataTableFiles.Add(key: 370, GameAssetFiles.ConsumableBoosters);
 
