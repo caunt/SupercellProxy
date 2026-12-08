@@ -206,7 +206,7 @@ internal static class Release17286
             Command(CompleteForestClearingCommand.Codec, id: 20),
             Command(SelectLivestockAnimalCommand.Codec, id: 21),
             Command(SpeedUpFieldCommand.Codec, id: 24),
-            Command(UpgradeStorageBuildingCommand.Codec, id: 25),
+            Command(RepairBuildingPartCommand.Codec, id: 25),
             Command(MarkTruckOrdersSeenCommand.Codec, id: 26),
             Command(CancelTruckOrderCommand.Codec, id: 27),
             Command(SpeedUpTruckOrderCommand.Codec, id: 29),

@@ -8,8 +8,8 @@ namespace SupercellProxy.Networking.Protocol.Buildings.Upgrades;
 /// <param name="ObjectGlobalId">The broken building object id.</param>
 /// <param name="PositionX">The x coordinate.</param>
 /// <param name="PositionY">The y coordinate.</param>
-/// <param name="UseDiamonds">Whether missing materials are paid with diamonds.</param>
-public sealed record RepairBuildingCommand(int DataGlobalId, int ObjectGlobalId, int PositionX, int PositionY, bool UseDiamonds) : CodecCommand<RepairBuildingCommand>, ICommandCodecProvider<RepairBuildingCommand>
+/// <param name="Mirrored">Whether the repaired building is placed mirrored (native execute 0x10046bec0 passes it to setMirrored).</param>
+public sealed record RepairBuildingCommand(int DataGlobalId, int ObjectGlobalId, int PositionX, int PositionY, bool Mirrored) : CodecCommand<RepairBuildingCommand>, ICommandCodecProvider<RepairBuildingCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<RepairBuildingCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
@@ -21,10 +21,10 @@ public sealed record RepairBuildingCommand(int DataGlobalId, int ObjectGlobalId,
         Codecs.VarInt,
         static command => command.PositionY,
         Codecs.Boolean,
-        static command => command.UseDiamonds,
-        static (dataGlobalId, objectGlobalId, positionX, positionY, useDiamonds) => new RepairBuildingCommand(dataGlobalId,
+        static command => command.Mirrored,
+        static (dataGlobalId, objectGlobalId, positionX, positionY, mirrored) => new RepairBuildingCommand(dataGlobalId,
             objectGlobalId,
             positionX,
             positionY,
-            useDiamonds)));
+            mirrored)));
 }

@@ -31,8 +31,8 @@ public sealed record FarmPassSeasonSnapshot
     [JsonPropertyName("levels")]
     public ImmutableArray<FarmPassLevelSnapshot> Levels { get; init; } = [];
 
-    /// <summary>Gets or sets which passes the player bought, as bits; bit 0 is the premium pass.</summary>
-    /// <value>A bit mask that is 0 for a player who bought no pass.</value>
+    /// <summary>Gets or sets how many pass tiers the player bought: the premium pass is the first tier (native load 0x10041ef8c sets tier k when the count exceeds k).</summary>
+    /// <value>0 for a player who bought no pass; native saves the index of the last bought tier plus one.</value>
     [JsonPropertyName("purchasedTiers")]
     public int PurchasedTiers { get; init; }
 
