@@ -139,6 +139,7 @@ using SupercellProxy.Networking.Protocol.Orders.Remote;
 using SupercellProxy.Networking.Protocol.Pets;
 using SupercellProxy.Networking.Protocol.PrizeWheels;
 using SupercellProxy.Networking.Protocol.Production;
+using SupercellProxy.Networking.Protocol.Production.TimeCuts;
 using SupercellProxy.Networking.Protocol.Progression;
 using SupercellProxy.Networking.Protocol.Rankings;
 using SupercellProxy.Networking.Protocol.Recipients;
@@ -613,7 +614,7 @@ internal static class Release17286
             Command(ApplyFeatureUnlockRewardsCommand.Codec, id: 655),
             Command(UseCountyFairLuckyTicketCommand.Codec, id: 656),
             Command(HarvestFieldGainCommand.Codec, id: 657),
-            Command(PlaceMasteryPlusWorkbenchCommand.Codec, id: 658),
+            Command(AcknowledgeProductionTimeCutCommand.Codec, id: 658),
             Command(BuyWheelSpinWithDiamondsCommand.Codec, id: 659),
             Command(CollectHelperAreaCommand.Codec, id: 660),
             Command(RequestNewspaperCommand.Codec, id: 661),

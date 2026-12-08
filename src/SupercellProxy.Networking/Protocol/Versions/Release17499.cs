@@ -67,6 +67,7 @@ using SupercellProxy.Networking.Protocol.Offers;
 using SupercellProxy.Networking.Protocol.Orders;
 using SupercellProxy.Networking.Protocol.PrizeWheels;
 using SupercellProxy.Networking.Protocol.Production;
+using SupercellProxy.Networking.Protocol.Production.TimeCuts;
 using SupercellProxy.Networking.Protocol.Production.Mastery;
 using SupercellProxy.Networking.Protocol.Progression;
 using SupercellProxy.Networking.Protocol.Rankings;
@@ -251,7 +252,7 @@ internal static class Release17499
             Command(OpenMolluscCommand.Codec, id: 647),
             Command(PinDecorationEventPhotoCommand.Codec, id: 953),
             Command(PlaceEditModeObjectsCommand.Codec, id: 633),
-            Command(PlaceMasteryPlusWorkbenchCommand.Codec, id: 825),
+            Command(AcknowledgeProductionTimeCutCommand.Codec, id: 825),
             Command(PlantFieldCommand.Codec, id: 892),
             Command(PlayMiniPassFinaleCommand.Codec, id: 977),
             Command(PostmanStateCommand.Codec, id: 585),

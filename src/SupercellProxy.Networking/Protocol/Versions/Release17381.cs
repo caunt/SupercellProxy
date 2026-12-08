@@ -68,6 +68,7 @@ using SupercellProxy.Networking.Protocol.Offers;
 using SupercellProxy.Networking.Protocol.Orders;
 using SupercellProxy.Networking.Protocol.PrizeWheels;
 using SupercellProxy.Networking.Protocol.Production;
+using SupercellProxy.Networking.Protocol.Production.TimeCuts;
 using SupercellProxy.Networking.Protocol.Production.Mastery;
 using SupercellProxy.Networking.Protocol.Progression;
 using SupercellProxy.Networking.Protocol.Rankings;
@@ -239,7 +240,7 @@ internal static class Release17381
             Command(ApplyFeatureUnlockRewardsCommand.Codec, id: 619),
             Command(UseCountyFairLuckyTicketCommand.Codec, id: 578),
             Command(HarvestFieldGainCommand.Codec, id: 589),
-            Command(PlaceMasteryPlusWorkbenchCommand.Codec, id: 570),
+            Command(AcknowledgeProductionTimeCutCommand.Codec, id: 570),
             Command(BuyWheelSpinWithDiamondsCommand.Codec, id: 651),
             Command(CollectHelperAreaCommand.Codec, id: 548),
             Command(RequestNewspaperCommand.Codec, id: 608),
