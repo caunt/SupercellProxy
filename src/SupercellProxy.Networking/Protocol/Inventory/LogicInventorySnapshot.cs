@@ -12,6 +12,11 @@ namespace SupercellProxy.Networking.Protocol.Inventory;
 /// </summary>
 public sealed record LogicInventorySnapshot : ExtensibleDocument
 {
+    /// <summary>Gets or sets whether the edit-mode introduction has been shown.</summary>
+    /// <value><see langword="true"/> if the player has seen the edit-mode introduction (saved as <c>eraseModeTutorialShown</c>, set by command 613); otherwise, <see langword="false"/>.</value>
+    [JsonPropertyName("eraseModeTutorialShown")]
+    public bool EditModeIntroductionShown { get; init; }
+
     /// <summary>Gets or sets how many queued productions the player cancelled since the cancellation cooldown last ran out.</summary>
     /// <value>The count saved under <c>cancelQueuedProductionCount</c>; it picks the diamond price tier of the next cancellation.</value>
     [JsonPropertyName("cancelQueuedProductionCount")]
