@@ -230,7 +230,7 @@ internal static class Release17381
             Command(ActivateMovieTicketCommand.Codec, id: 604),
             Command(StartFarmPassSeasonCommand.Codec, id: 520),
             Command(ClaimFreeDiamondsCommand.Codec, id: 584),
-            Command(ClaimMapGameDailyQuestsPrizeCommand.Codec, id: 566),
+            Command(CollectMapGameDailyQuestChickenCommand.Codec, id: 566),
             Command(CollectRoadsideSaleProceedsCommand.Codec, id: 662),
             Command(SpeedUpCountyFairRegenerationCommand.Codec, id: 510),
             Command(MarkEventBoardOfferSeenCommand.Codec, id: 618),

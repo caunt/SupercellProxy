@@ -160,7 +160,7 @@ internal static class Release17499
             Command(ClaimEventBoardSeenRewardCommand.Codec, id: 752),
             Command(ClaimFarmPassLoopRewardCommand.Codec, id: 1192),
             Command(ClaimFreeDiamondsCommand.Codec, id: 659),
-            Command(ClaimMapGameDailyQuestsPrizeCommand.Codec, id: 873),
+            Command(CollectMapGameDailyQuestChickenCommand.Codec, id: 873),
             Command(ClaimMapGameEndRewardsCommand.Codec, id: 838),
             Command(ClaimMapGameFuelPrizeCommand.Codec, id: 844),
             Command(ClaimMiniPassRewardCommand.Codec, id: 917),
