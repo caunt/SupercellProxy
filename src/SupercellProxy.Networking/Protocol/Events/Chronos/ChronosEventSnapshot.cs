@@ -94,6 +94,11 @@ public sealed record ChronosEventSnapshot
     [JsonPropertyName("seenInEventBoard")]
     public bool SeenInEventBoard { get; init; }
 
+    /// <summary>Gets or sets whether the event's end animation was shown.</summary>
+    /// <value><see langword="true"/> if the client played the end animation (saved as <c>eventEndAnimationShown</c>); otherwise, <see langword="false"/>.</value>
+    [JsonPropertyName("eventEndAnimationShown")]
+    public bool EventEndAnimationShown { get; init; }
+
     /// <summary>Gets or sets whether the event's start has already been handled.</summary>
     /// <value><see langword="true"/> if the client has started the event (saved as <c>startCalled</c>); otherwise, <see langword="false"/>.</value>
     [JsonPropertyName("startCalled")]

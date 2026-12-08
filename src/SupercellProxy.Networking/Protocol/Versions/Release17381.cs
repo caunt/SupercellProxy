@@ -20,9 +20,9 @@ using SupercellProxy.Networking.Protocol.Events.Board;
 using SupercellProxy.Networking.Protocol.Events.Boards;
 using SupercellProxy.Networking.Protocol.Events.Calendar;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers;
+using SupercellProxy.Networking.Protocol.Events.ChainOffers.Steps;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers.Chapters;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
-using SupercellProxy.Networking.Protocol.Events.Counters;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
@@ -150,7 +150,7 @@ internal static class Release17381
             Command(BuyExtraNeighborhoodObjectTaskCommand.Codec, id: 672),
             Command(MarkDailyTasksSeenCommand.Codec, id: 515),
             Command(MarkEventTasksSeenCommand.Codec, id: 634),
-            Command(SetEventCounterCommand.Codec, id: 603),
+            Command(SetChainOfferLastSeenStepProgressCommand.Codec, id: 603),
             Command(CollectDailyTaskBoxCommand.Codec, id: 602),
             Command(CompleteDecorationEventChallengeChainCommand.Codec, id: 663),
             Command(SpeedUpMapGameTaskCommand.Codec, id: 673),
@@ -191,7 +191,7 @@ internal static class Release17381
             Command(RecordStorageSignpostRankCommand.Codec, id: 682),
             Command(WakeBoyFromRestCommand.Codec, id: 519),
             Command(MarkNeighborhoodTasksSeenCommand.Codec, id: 554),
-            Command(MarkDecorationEventSeenCommand.Codec, id: 601),
+            Command(SetDecorationEventShownLikesCommand.Codec, id: 601),
             Command(OffloadMapGameAnimalsCommand.Codec, id: 541),
             Command(ReportDecorationEventDesignCommand.Codec, id: 524),
             Command(MarkBoatSeenCommand.Codec, id: 560),

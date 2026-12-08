@@ -17,14 +17,13 @@ using SupercellProxy.Networking.Protocol.DailyTasks;
 using SupercellProxy.Networking.Protocol.DecorationEvents;
 using SupercellProxy.Networking.Protocol.Decorations;
 using SupercellProxy.Networking.Protocol.Emotes;
-using SupercellProxy.Networking.Protocol.Events.Birthday;
 using SupercellProxy.Networking.Protocol.Events.Board;
 using SupercellProxy.Networking.Protocol.Events.Boards;
 using SupercellProxy.Networking.Protocol.Events.Calendar;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers;
+using SupercellProxy.Networking.Protocol.Events.ChainOffers.Steps;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers.Chapters;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
-using SupercellProxy.Networking.Protocol.Events.Counters;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
@@ -224,7 +223,7 @@ internal static class Release17499
             Command(MarkCountyFairOpenedCommand.Codec, id: 1076),
             Command(MarkDailyTasksSeenCommand.Codec, id: 1108),
             Command(MarkDecoStickerBookOpenedCommand.Codec, id: 975),
-            Command(MarkDecorationEventSeenCommand.Codec, id: 815),
+            Command(SetDecorationEventShownLikesCommand.Codec, id: 815),
             Command(RefillDecorationVotesCommand.Codec, id: 1183),
             Command(MarkEditModeIntroSeenCommand.Codec, id: 613),
             Command(MarkEmotesSeenCommand.Codec, id: 679),
@@ -290,7 +289,7 @@ internal static class Release17499
             Command(SelectWorkbenchPerkCommand.Codec, id: 795),
             Command(SetAngusInteractionCommand.Codec, id: 1130),
             Command(SetChatMutedServerCommand.Codec, id: 1383),
-            Command(SetEventCounterCommand.Codec, id: 776),
+            Command(SetChainOfferLastSeenStepProgressCommand.Codec, id: 776),
             Command(SetEventNotificationEnabledCommand.Codec, id: 1037),
             Command(SetMiniPassStateFlagsCommand.Codec, id: 775),
             Command(SetNeighborhoodObjectLeaderboardScoresCommand.Codec, id: 806),
@@ -303,7 +302,7 @@ internal static class Release17499
             Command(SpeedUpCountyFairRegenerationCommand.Codec, id: 563),
             Command(SpeedUpMapGameTaskCommand.Codec, id: 905),
             Command(SpeedUpTrainCommand.Codec, id: 598),
-            Command(StartBirthdayTasksCommand.Codec, id: 557),
+            Command(UnlockMiniPassPremiumCommand.Codec, id: 557),
             Command(StartBuildingMasteryJobCommand.Codec, id: 1095),
             Command(StartBuildingProductionCommand.Codec, id: 1009),
             Command(StartFarmPassSeasonCommand.Codec, id: 544),

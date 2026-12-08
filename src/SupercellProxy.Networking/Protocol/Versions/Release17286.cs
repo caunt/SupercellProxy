@@ -36,15 +36,14 @@ using SupercellProxy.Networking.Protocol.Decorations.Modular;
 using SupercellProxy.Networking.Protocol.Deeplinks;
 using SupercellProxy.Networking.Protocol.Derby;
 using SupercellProxy.Networking.Protocol.Emotes;
+using SupercellProxy.Networking.Protocol.Events.ChainOffers.Steps;
 using SupercellProxy.Networking.Protocol.Events;
-using SupercellProxy.Networking.Protocol.Events.Birthday;
 using SupercellProxy.Networking.Protocol.Events.Board;
 using SupercellProxy.Networking.Protocol.Events.Boards;
 using SupercellProxy.Networking.Protocol.Events.BonusRounds;
 using SupercellProxy.Networking.Protocol.Events.Calendar;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers.Chapters;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
-using SupercellProxy.Networking.Protocol.Events.Counters;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
@@ -458,9 +457,9 @@ internal static class Release17286
             Command(SpeedUpEventTaskCommand.Codec, id: 363),
             Command(EventLeaderboardUpdateServerCommand.Codec, id: 366),
             Command(ClaimEventMilestoneRewardCommand.Codec, id: 367),
-            Command(SubmitEventTaskCommand.Codec, id: 368),
+            Command(UpdateEventLeaderboardStandingCommand.Codec, id: 368),
             Command(SetBoosterScreenFilterCommand.Codec, id: 369),
-            Command(ClaimBirthdayEventLeaderboardRewardCommand.Codec, id: 370),
+            Command(MarkEventEndAnimationShownCommand.Codec, id: 370),
             Command(ClearEventLeaderboardNotificationCommand.Codec, id: 371),
             Command(OfferDeliveredServerCommand.Codec, id: 372),
             Command(FailWithErrorCodeCommand.Codec, id: 373),
@@ -523,7 +522,7 @@ internal static class Release17286
             Command(BuyExtraNeighborhoodObjectTaskCommand.Codec, id: 547),
             Command(MarkDailyTasksSeenCommand.Codec, id: 548),
             Command(MarkEventTasksSeenCommand.Codec, id: 549),
-            Command(SetEventCounterCommand.Codec, id: 550),
+            Command(SetChainOfferLastSeenStepProgressCommand.Codec, id: 550),
             Command(CollectDailyTaskBoxCommand.Codec, id: 551),
             Command(CompleteDecorationEventChallengeChainCommand.Codec, id: 552),
             Command(SpeedUpMapGameTaskCommand.Codec, id: 553),
@@ -564,7 +563,7 @@ internal static class Release17286
             Command(RecordStorageSignpostRankCommand.Codec, id: 594),
             Command(WakeBoyFromRestCommand.Codec, id: 595),
             Command(MarkNeighborhoodTasksSeenCommand.Codec, id: 596),
-            Command(MarkDecorationEventSeenCommand.Codec, id: 597),
+            Command(SetDecorationEventShownLikesCommand.Codec, id: 597),
             Command(OffloadMapGameAnimalsCommand.Codec, id: 598),
             Command(ReportDecorationEventDesignCommand.Codec, id: 599),
             Command(MarkBoatSeenCommand.Codec, id: 600),
@@ -649,7 +648,7 @@ internal static class Release17286
             Command(BuyVisitorItemCommand.Codec, id: 696),
             Command(MarkTimeLimitedOfferSeenCommand.Codec, id: 697),
             Command(ResetDerbyRewardsCommand.Codec, id: 698),
-            Command(StartBirthdayTasksCommand.Codec, id: 699),
+            Command(UnlockMiniPassPremiumCommand.Codec, id: 699),
             Command(CollectMolluscCommand.Codec, id: 393),
             Command(OpenMolluscCommand.Codec, id: 620),
             Command(ClaimNeighborhoodObjectRewardCommand.Codec, id: 627),
