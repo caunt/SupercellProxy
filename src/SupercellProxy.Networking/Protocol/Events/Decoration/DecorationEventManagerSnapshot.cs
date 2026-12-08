@@ -65,6 +65,13 @@ public sealed record DecorationEventManagerSnapshot
     public int PendingReclaimEventId { get; init; }
 
     /// <summary>
+    /// Gets or sets whether the player has seen the notice that the design can be submitted again.
+    /// </summary>
+    /// <value><see langword="true"/> if the saved <c>resubmitSeen</c> flag says the resubmit notice was seen; otherwise, <see langword="false"/>.</value>
+    [JsonPropertyName("resubmitSeen")]
+    public bool ResubmitSeen { get; init; }
+
+    /// <summary>
     /// Gets or sets when the player submitted their design, as a Unix time stamp; 0 when not yet submitted.
     /// </summary>
     /// <value>Seconds since the Unix epoch of the submission.</value>

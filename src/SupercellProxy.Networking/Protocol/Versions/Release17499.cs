@@ -202,7 +202,7 @@ internal static class Release17499
             Command(RejectVisitorQuestCommand.Codec, id: 945),
             Command(AcceptVisitorQuestCommand.Codec, id: 1141),
             Command(DispatchCircusTrainCommand.Codec, id: 783),
-            Command(EditDecorationEventDesignCommand.Codec, id: 640),
+            Command(MarkDecorationEventResubmitSeenCommand.Codec, id: 640),
             Command(EnterBoyIntervalRestCommand.Codec, id: 861),
             Command(EnterEditModeCommand.Codec, id: 1195),
             Command(FeedAngusCommand.Codec, id: 1169),
