@@ -18,6 +18,16 @@ public sealed partial record GameObjectSnapshot
     [JsonPropertyName("boat_preview_seen")]
     public bool BoatPreviewSeen { get; init; }
 
+    /// <summary>Gets or sets a value indicating whether the boat or the passenger train was sped up with diamonds and turns back as soon as it can (saved as <c>SpeededUp</c>).</summary>
+    /// <value><see langword="true"/> if a bought speed-up still waits to turn the boat or train round; otherwise, <see langword="false"/>.</value>
+    [JsonPropertyName("SpeededUp")]
+    public bool SpeededUp { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the boat's next arrival uses the shorter sped-up moving time (saved as <c>ReturnSpeededUp</c>).</summary>
+    /// <value><see langword="true"/> if the boat was sped up and has not arrived yet; otherwise, <see langword="false"/>.</value>
+    [JsonPropertyName("ReturnSpeededUp")]
+    public bool ReturnSpeededUp { get; init; }
+
     /// <summary>Gets or sets a value indicating whether the current cargo deadline has already been extended (saved as <c>time_extended</c>).</summary>
     /// <value><see langword="true"/> if the player bought the time extension for the docked boat; otherwise, <see langword="false"/>.</value>
     [JsonPropertyName("time_extended")]
