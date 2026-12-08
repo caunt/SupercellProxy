@@ -6,5 +6,5 @@ namespace SupercellProxy.Networking.Protocol.Versions;
 internal static class GameReleases
 {
     /// <summary>Gets the releases, oldest first.</summary>
-    internal static ImmutableArray<GameRelease> All { get; } = [Release17286.Release, Release17381.Release];
+    internal static ImmutableArray<GameRelease> All { get; } = [Release17286.Release, Release17381.Release, Release17499.Release];
 }

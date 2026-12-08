@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Globalization;
 
 namespace SupercellProxy.Networking.Assets.Tables;
@@ -13,6 +14,30 @@ public static class DataTableRegistry
 
     /// <summary>The native table id of the supply shed.</summary>
     public const int SupplyShedTableId = 371;
+
+    // Native numbers of tables that only newer bundles ship, as release 1.74.99 constructs them; see Create.
+    private static readonly FrozenDictionary<int, string> ShippedTableFiles = new Dictionary<int, string>
+    {
+        [key: 37] = GameAssetFiles.PlayerDistributionGroups,
+        [key: 373] = GameAssetFiles.RoadsideShopPurchaseModifiers,
+        [key: 374] = GameAssetFiles.ConsumableBundles,
+        [key: 375] = GameAssetFiles.FishingExperienceLevels,
+        [key: 376] = GameAssetFiles.FreePurchaseTokens,
+        [key: 377] = GameAssetFiles.RandomDrops,
+        [key: 378] = GameAssetFiles.MaterialDistributionGroups,
+        [key: 379] = GameAssetFiles.TreatMaker,
+        [key: 380] = GameAssetFiles.TreatMakerGoods,
+        [key: 381] = GameAssetFiles.DecoLayerCategories,
+        [key: 382] = GameAssetFiles.OnFarmRewardBoxes,
+        [key: 383] = GameAssetFiles.PeopleQuestRewardLimitations,
+        [key: 384] = GameAssetFiles.SpeechTypingConfigs,
+        [key: 385] = GameAssetFiles.FishAchievements,
+        [key: 386] = GameAssetFiles.FishAchievementCategories,
+        [key: 387] = GameAssetFiles.FishBodyTypes,
+        [key: 388] = GameAssetFiles.PriceLadders,
+        [key: 389] = GameAssetFiles.FishingMigrationRewards,
+        [key: 390] = GameAssetFiles.WorkbenchLegacyPerks,
+    }.ToFrozenDictionary();
 
     private static readonly IReadOnlyDictionary<int, string> NativeDataTableFiles = new Dictionary<
         int,
@@ -389,6 +414,16 @@ public static class DataTableRegistry
         if (resourcesByFile.ContainsKey(GameAssetFiles.BoatTimingModifiers))
             dataTableFiles.Add(key: 362, GameAssetFiles.BoatTimingModifiers);
 
+        // Tables a later release numbers, registered when the bundle ships them. Release 1.74.99 also gave the retired events table's
+        // number to the player distribution groups (native table constructor 0x100512a8c), so a bundle without events.csv uses it there.
+        foreach ((int tableId, string file) in ShippedTableFiles)
+        {
+            bool numberInUse = dataTableFiles.TryGetValue(tableId, out string? current) && resourcesByFile.ContainsKey(current);
+
+            if (resourcesByFile.ContainsKey(file) && !numberInUse)
+                dataTableFiles[tableId] = file;
+        }
+
         if (!resourcesByFile.TryGetValue(GameAssetFiles.ProductionBuildingsGoods, out GameAsset? productionBuildingsGoodsResource))
             throw new InvalidOperationException(message: $"GameAsset {GameAssetFiles.ProductionBuildingsGoods} was not downloaded.");
 
@@ -410,6 +445,21 @@ public static class DataTableRegistry
         }
 
         return dataTableFiles;
+    }
+
+    /// <summary>Reads the table ids a bundle's production buildings goods table assigns, in file order, as native registers them.</summary>
+    /// <param name="resources">Every file of the bundle.</param>
+    /// <returns>The <c>ExportNum</c> of each entry of <c>data/production_buildings_goods.csv</c>.</returns>
+    /// <exception cref="InvalidOperationException">The production buildings goods table is missing or cannot be parsed.</exception>
+    /// <exception cref="InvalidDataException">An entry has no numeric <c>ExportNum</c>.</exception>
+    internal static int[] ReadProductionGoodsTableIds(IEnumerable<GameAsset> resources)
+    {
+        GameAsset resource = resources.FirstOrDefault(static asset => asset.Fingerprint.File == GameAssetFiles.ProductionBuildingsGoods)
+            ?? throw new InvalidOperationException(message: $"GameAsset {GameAssetFiles.ProductionBuildingsGoods} was not downloaded.");
+
+        return resource.TryGetTable(out GameDataTable? table)
+            ? [.. table.Entries.Select(static entry => ReadNumber(entry, field: "ExportNum"))]
+            : throw new InvalidOperationException(message: $"Failed to parse {GameAssetFiles.ProductionBuildingsGoods}.");
     }
 
     private static InvalidDataException InvalidEntry()

@@ -1586,4 +1586,36 @@ public static class Codecs
 
         return new VersionSwitchCodec<TValue>(version, current, legacy);
     }
+
+    /// <summary>
+    /// Selects a whole wire layout by game version from a list of releases: the newest layout whose release is not later than the
+    /// stream's or encoder's version, or <paramref name="oldest"/> before all of them. A release that changes the layout adds one entry.
+    /// </summary>
+    /// <typeparam name="TValue">The value every layout reads and writes.</typeparam>
+    /// <param name="oldest">The layout of releases older than every entry, and of an unknown (<see langword="null"/>) version.</param>
+    /// <param name="newer">Each later layout with the first release that uses it, in ascending release order.</param>
+    /// <returns>A codec that picks the layout per read or write.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="oldest"/> or an entry of <paramref name="newer"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">The entries of <paramref name="newer"/> are not in ascending release order.</exception>
+    public static ICodec<TValue> Versioned<TValue>(ICodec<TValue> oldest, params ReleaseLayout<TValue>[] newer)
+    {
+        ArgumentNullException.ThrowIfNull(oldest);
+        ArgumentNullException.ThrowIfNull(newer);
+
+        ICodec<TValue> codec = oldest;
+        Version? previous = null;
+
+        foreach (ReleaseLayout<TValue> layout in newer)
+        {
+            ArgumentNullException.ThrowIfNull(layout);
+
+            if (previous is not null && layout.Since <= previous)
+                throw new ArgumentException(message: "Release layouts must be listed in ascending release order.", nameof(newer));
+
+            codec = new VersionSwitchCodec<TValue>(layout.Since, layout.Codec, codec);
+            previous = layout.Since;
+        }
+
+        return codec;
+    }
 }

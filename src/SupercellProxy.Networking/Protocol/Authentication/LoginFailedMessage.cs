@@ -126,29 +126,6 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     public int EstimatedMaintenanceSeconds { get; init; }
 
     /// <summary>
-    /// Gets the current asset manifest, parsed from <see cref="GameAssetFingerprintData"/>; present when the error code is out-of-date
-    /// content.
-    /// </summary>
-    /// <value>
-    /// A new <see cref="Assets.GameAssetFingerprint"/> deserialized from the camel-case JSON on every read, holding the bundle hash, its version
-    /// and the hash of each file.
-    /// </value>
-    /// <exception cref="InvalidOperationException">The message carries no manifest, or the manifest is not valid JSON.</exception>
-    public GameAssetFingerprint GameAssetFingerprint
-    {
-        get
-        {
-            string resourceFingerprintData = GameAssetFingerprintData
-                ?? throw new InvalidOperationException(message: $"{nameof(GameAssetFingerprintData)} is null.");
-
-            GameAssetFingerprint resourceFingerprint = JsonSerializer.Deserialize<GameAssetFingerprint>(resourceFingerprintData, DocumentSerializerOptions)
-                ?? throw new InvalidOperationException(message: $"Failed to deserialize {nameof(GameAssetFingerprint)} from {nameof(GameAssetFingerprintData)}:\n{GameAssetFingerprintData}");
-
-            return resourceFingerprint;
-        }
-    }
-
-    /// <summary>
     /// Gets or sets the current asset manifest as raw JSON text; <see langword="null"/> when the refusal is not about outdated content.
     /// </summary>
     /// <value>
@@ -251,6 +228,27 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// </value>
     [JsonPropertyName("UpdateUrl")]
     public string? UpdateAddress { get; init; }
+
+    /// <summary>
+    /// Parses the current asset manifest from <see cref="GameAssetFingerprintData"/>; present when the error code is out-of-date content.
+    /// A method rather than a property, so printing the message never throws for a refusal that carries no manifest (2026-12-07: a
+    /// login refused without one was logged as "GameAssetFingerprintData is <see langword="null"/>" and its real reason was lost).
+    /// </summary>
+    /// <returns>
+    /// A new <see cref="Assets.GameAssetFingerprint"/> deserialized from the camel-case JSON, holding the bundle hash, its version and the
+    /// hash of each file.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">The message carries no manifest, or the manifest is not valid JSON.</exception>
+    public GameAssetFingerprint ParseGameAssetFingerprint()
+    {
+        string resourceFingerprintData = GameAssetFingerprintData
+            ?? throw new InvalidOperationException(message: $"{nameof(GameAssetFingerprintData)} is null.");
+
+        GameAssetFingerprint resourceFingerprint = JsonSerializer.Deserialize<GameAssetFingerprint>(resourceFingerprintData, DocumentSerializerOptions)
+            ?? throw new InvalidOperationException(message: $"Failed to deserialize {nameof(GameAssetFingerprint)} from {nameof(GameAssetFingerprintData)}:\n{GameAssetFingerprintData}");
+
+        return resourceFingerprint;
+    }
 
     private static ICodec<string?> FlaggedString()
     {

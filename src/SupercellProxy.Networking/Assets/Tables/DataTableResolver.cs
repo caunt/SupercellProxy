@@ -27,6 +27,11 @@ public sealed class DataTableResolver : ICommandDataResolver
     /// </summary>
     public const int GlobalIdTableSize = 100000;
 
+    // Tables the game stopped shipping: release 1.74.99 removed the events (harvest bonus) and boombox tables.
+    private static readonly FrozenSet<string> RetiredFiles = FrozenSet.Create(StringComparer.Ordinal,
+        GameAssetFiles.Events,
+        GameAssetFiles.Boombox);
+
     private static readonly ConcurrentDictionary<string, DataTableResolver> SharedResolvers = new(StringComparer.Ordinal);
 
     // Patched resolvers reuse the parsed tables of unchanged files, so lookup caches hang off the parsed table and are shared with them.
@@ -51,7 +56,11 @@ public sealed class DataTableResolver : ICommandDataResolver
 
         foreach ((int tableId, string? file) in DataTableRegistry.Create(_resourcesByFile.Values))
         {
-            if (!_resourcesByFile.TryGetValue(file, out GameAsset? resource))
+            // A table the game has retired keeps its number but no longer ships, so its id simply stays empty.
+            if (!_resourcesByFile.TryGetValue(file, out GameAsset? resource) && RetiredFiles.Contains(file))
+                continue;
+
+            if (resource is null)
                 throw new InvalidOperationException(message: $"GameAsset {file} was not downloaded.");
 
             resolvedDataTables.Add(tableId, (resource, new Lazy<GameDataTable>(() => ParseTable(resource))));
@@ -72,6 +81,11 @@ public sealed class DataTableResolver : ICommandDataResolver
     /// <c>HighestTableId</c>.</value>
     [JsonPropertyName("HighestTableId")]
     public int HighestTableId { get; }
+
+    /// <summary>Gets the production goods tables of the bundle, which native registers from its production buildings goods table.</summary>
+    /// <value>The table ids <c>data/production_buildings_goods.csv</c> lists, in file order, read when first asked for.</value>
+    [JsonIgnore]
+    public IReadOnlyList<int> ProductionGoodsTableIds => field ??= DataTableRegistry.ReadProductionGoodsTableIds(_resourcesByFile.Values);
 
     /// <summary>
     /// Gets the paths of every table the game numbers in this bundle; listing them parses none.
@@ -94,6 +108,14 @@ public sealed class DataTableResolver : ICommandDataResolver
             : fingerprint is null
                 ? new DataTableResolver(resources)
                 : SharedResolvers.GetOrAdd(fingerprint.Sha, static (sha, assets) => new DataTableResolver(assets), resources);
+    }
+
+    /// <summary>Tells whether the bundle has a table with the given native table id.</summary>
+    /// <param name="tableId">Table number as used in global ids.</param>
+    /// <returns><see langword="true"/> if <see cref="ResolveAll(int)"/> can list the table; otherwise, <see langword="false"/>.</returns>
+    public bool HasTable(int tableId)
+    {
+        return _dataTables.ContainsKey(tableId);
     }
 
     /// <summary>

@@ -177,6 +177,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Construction Buildings asset.</summary>
     public const string ConstructionBuildings = "data/construction_buildings.csv";
 
+    /// <summary>Path of the consumable bundles table, added in release 1.74.99.</summary>
+    public const string ConsumableBundles = "data/consumable_bundles.csv";
+
     /// <summary>Path of the County Fair Bonus Round Config asset.</summary>
     public const string CountyFairBonusRoundConfiguration = "data/countyfair_bonus_round_config.csv";
 
@@ -236,6 +239,9 @@ public static partial class GameAssetFiles
 
     /// <summary>Path of the Deco Fences Wip asset.</summary>
     public const string DecoFencesWip = "data/deco_fences_wip.csv";
+
+    /// <summary>Path of the deco layer categories table, added in release 1.74.99: the passability and layering rules a decoration's LayerCategory names.</summary>
+    public const string DecoLayerCategories = "data/deco_layer_categories.csv";
 
     /// <summary>Path of the Deco Sticker Book Collections asset.</summary>
     public const string DecoStickerBookCollections = "data/deco_sticker_book_collections.csv";
@@ -372,17 +378,32 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Fields asset.</summary>
     public const string Fields = "data/fields.csv";
 
+    /// <summary>Path of the fish achievement categories table, added in release 1.74.99.</summary>
+    public const string FishAchievementCategories = "data/fish_achievements_categories.csv";
+
+    /// <summary>Path of the fish achievements table, added in release 1.74.99.</summary>
+    public const string FishAchievements = "data/fish_achievements.csv";
+
+    /// <summary>Path of the fish body types table, added in release 1.74.99.</summary>
+    public const string FishBodyTypes = "data/fish_body_type.csv";
+
     /// <summary>Path of the Fishes asset.</summary>
     public const string Fishes = "data/fishes.csv";
 
     /// <summary>Path of the Fishing Boat asset.</summary>
     public const string FishingBoat = "data/fishing_boat.csv";
 
+    /// <summary>Path of the fishing experience levels table, added in release 1.74.99.</summary>
+    public const string FishingExperienceLevels = "data/fishing_xp_levels.csv";
+
     /// <summary>Path of the Fishing Hut asset.</summary>
     public const string FishingHut = "data/fishing_hut.csv";
 
     /// <summary>Path of the fishing-area tile layout.</summary>
     public const string FishingLayout = "data/fishing_0.csv";
+
+    /// <summary>Path of the fishing migration rewards table, added in release 1.74.99.</summary>
+    public const string FishingMigrationRewards = "data/fishing_migration_rewards.csv";
 
     /// <summary>Path of the Fishing Spots asset.</summary>
     public const string FishingSpots = "data/fishing_spots.csv";
@@ -392,6 +413,9 @@ public static partial class GameAssetFiles
 
     /// <summary>Path of the Forests asset.</summary>
     public const string Forests = "data/forests.csv";
+
+    /// <summary>Path of the free purchase tokens table, added in release 1.74.99.</summary>
+    public const string FreePurchaseTokens = "data/free_purchase_tokens.csv";
 
     /// <summary>Path of the Fresh Beat Bucket Groups asset.</summary>
     public const string FreshBeatBucketGroups = "data/fresh_beat_bucket_groups.csv";
@@ -525,6 +549,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Map Game Tiles asset.</summary>
     public const string MapGameTiles = "data/mapgame_tiles.csv";
 
+    /// <summary>Path of the material distribution groups table, added in release 1.74.99: the rarity of each good in a material group.</summary>
+    public const string MaterialDistributionGroups = "data/material_distribution_groups.csv";
+
     /// <summary>Path of the Mines asset.</summary>
     public const string Mines = "data/mines.csv";
 
@@ -624,6 +651,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Offers asset.</summary>
     public const string Offers = "data/offers.csv";
 
+    /// <summary>Path of the on-farm reward boxes table, added in release 1.74.99.</summary>
+    public const string OnFarmRewardBoxes = "data/on_farm_reward_boxes.csv";
+
     /// <summary>Path of the Open Graph Objects asset.</summary>
     public const string OpenGraphObjects = "data/open_graph_objects.csv";
 
@@ -675,6 +705,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the People Quest Product Groups asset.</summary>
     public const string PeopleQuestProductGroups = "data/people_quest_product_groups.csv";
 
+    /// <summary>Path of the people quest reward limitations table, added in release 1.74.99.</summary>
+    public const string PeopleQuestRewardLimitations = "data/people_quest_reward_limitations.csv";
+
     /// <summary>Path of the People Quests asset.</summary>
     public const string PeopleQuests = "data/people_quests.csv";
 
@@ -705,6 +738,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Photographer Spawners asset.</summary>
     public const string PhotographerSpawners = "data/photographer_spawners.csv";
 
+    /// <summary>Path of the player distribution groups table, added in release 1.74.99 under table number 37: the material group each player uses per storage kind.</summary>
+    public const string PlayerDistributionGroups = "data/player_distribution_groups.csv";
+
     /// <summary>Path of the Pop Collection Tools asset.</summary>
     public const string PopCollectionTools = "data/pop_collection_tools.csv";
 
@@ -723,6 +759,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Predefined Orders asset.</summary>
     public const string PredefinedOrders = "data/predefined_orders.csv";
 
+    /// <summary>Path of the price ladders table, added in release 1.74.99.</summary>
+    public const string PriceLadders = "data/price_ladders.csv";
+
     /// <summary>Path of the Processing Buildings asset.</summary>
     public const string ProcessingBuildings = "data/processing_buildings.csv";
 
@@ -734,6 +773,9 @@ public static partial class GameAssetFiles
 
     /// <summary>Path of the Puzzle Pieces asset.</summary>
     public const string PuzzlePieces = "data/puzzle_pieces.csv";
+
+    /// <summary>Path of the random drops table, added in release 1.74.99: the bonus reward groups of each collect counter by level, which replace the events table.</summary>
+    public const string RandomDrops = "data/random_drops.csv";
 
     /// <summary>Path of the Reengagement Config asset.</summary>
     public const string ReengagementConfiguration = "data/reengagement_config.csv";
@@ -755,6 +797,9 @@ public static partial class GameAssetFiles
 
     /// <summary>Path of the Roadside Shop asset.</summary>
     public const string RoadsideShop = "data/roadside_shop.csv";
+
+    /// <summary>Path of the roadside shop purchase modifiers table, added in release 1.74.99.</summary>
+    public const string RoadsideShopPurchaseModifiers = "data/roadside_shop_purchase_modifiers.csv";
 
     /// <summary>Path of the Rules asset.</summary>
     public const string Rules = "data/rules.csv";
@@ -813,6 +858,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Special Orders asset.</summary>
     public const string SpecialOrders = "data/special_orders.csv";
 
+    /// <summary>Path of the speech typing configurations table, added in release 1.74.99.</summary>
+    public const string SpeechTypingConfigs = "data/speech_typing_configs.csv";
+
     /// <summary>Path of the Starter Packages asset.</summary>
     public const string StarterPackages = "data/starter_packages.csv";
 
@@ -870,6 +918,12 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Train Stations asset.</summary>
     public const string TrainStations = "data/train_stations.csv";
 
+    /// <summary>Path of the treat maker table, added in release 1.74.99.</summary>
+    public const string TreatMaker = "data/treat_maker.csv";
+
+    /// <summary>Path of the treat maker goods table, added in release 1.74.99.</summary>
+    public const string TreatMakerGoods = "data/treat_maker_goods.csv";
+
     /// <summary>Path of the Truck Difficulties asset.</summary>
     public const string TruckDifficulties = "data/truck_difficulties.csv";
 
@@ -905,6 +959,9 @@ public static partial class GameAssetFiles
 
     /// <summary>Path of the Workbench Buildings asset.</summary>
     public const string WorkbenchBuildings = "data/workbench_buildings.csv";
+
+    /// <summary>Path of the workbench legacy perks table, added in release 1.74.99.</summary>
+    public const string WorkbenchLegacyPerks = "data/workbench_legacy_perks.csv";
 
     /// <summary>Path of the Workbench Materials asset.</summary>
     public const string WorkbenchMaterials = "data/workbench_materials.csv";

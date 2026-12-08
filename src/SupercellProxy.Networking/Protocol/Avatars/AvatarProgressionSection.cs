@@ -4,6 +4,7 @@ using SupercellProxy.Networking.Protocol.Avatars.Collections;
 using SupercellProxy.Networking.Protocol.Avatars.Derby;
 using SupercellProxy.Networking.Protocol.MapGame;
 using SupercellProxy.Networking.Protocol.Serialization;
+using SupercellProxy.Networking.Protocol.Versions;
 
 namespace SupercellProxy.Networking.Protocol.Avatars;
 
@@ -24,6 +25,7 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
     ImmutableArray<MapGameParticipant>? MapGameParticipants,
     int BirthTimestamp,
     string? AgeCountryCode,
+    string? AgeUnknownString,
     bool StorePromotionAllowed,
     string? UnknownString1,
     bool UnknownBoolean1,
@@ -59,7 +61,10 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
             section.Unknown4,
             section.MapGameParticipants),
         AgeBlock.Codec,
-        static section => new AgeBlock(section.BirthTimestamp, section.AgeCountryCode, section.StorePromotionAllowed),
+        static section => new AgeBlock(section.BirthTimestamp,
+            section.AgeCountryCode,
+            section.AgeUnknownString,
+            section.StorePromotionAllowed),
         Codecs.OptionalUtf8String,
         static section => section.UnknownString1,
         Codecs.Boolean,
@@ -99,6 +104,7 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
                 mapGame.Participants,
                 age.BirthTimestamp,
                 age.AgeCountryCode,
+                age.AgeUnknownString,
                 age.StorePromotionAllowed,
                 unknownString1,
                 unknownBoolean1,
@@ -106,16 +112,20 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
                 settings));
 
     // The age gate fields, read as one group to keep the field list within a composite.
-    private readonly record struct AgeBlock(int BirthTimestamp, string? AgeCountryCode, bool StorePromotionAllowed)
+    // Release 1.74.99 reads a second string right after the country code (native avatar decode, 0x1003ffa98).
+    private readonly record struct AgeBlock(int BirthTimestamp, string? AgeCountryCode, string? AgeUnknownString, bool StorePromotionAllowed)
     {
         public static ICodec<AgeBlock> Codec { get; } = Codecs.Composite(Codecs.VarInt,
             static block => block.BirthTimestamp,
             Codecs.OptionalUtf8String,
             static block => block.AgeCountryCode,
+            Codecs.Since(Release17499.Version, Codecs.OptionalUtf8String, absent: null),
+            static block => block.AgeUnknownString,
             Codecs.Boolean,
             static block => block.StorePromotionAllowed,
-            static (birthTimestamp, ageCountryCode, storePromotionAllowed) => new AgeBlock(birthTimestamp,
+            static (birthTimestamp, ageCountryCode, ageUnknownString, storePromotionAllowed) => new AgeBlock(birthTimestamp,
                 ageCountryCode,
+                ageUnknownString,
                 storePromotionAllowed));
     }
 

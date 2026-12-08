@@ -186,6 +186,11 @@ public static class GameDataTableParser
 
     private static List<string> Normalize(List<string> row, int expectedColumnCount, int rowIndex)
     {
+        // Native reads only the header's columns. Release 1.74.99 ends many rows with empty cells past the header, which carry nothing;
+        // a filled cell there still fails, since it would be data this parser cannot place.
+        if (row.Count > expectedColumnCount && row.Skip(expectedColumnCount).All(string.IsNullOrEmpty))
+            row.RemoveRange(expectedColumnCount, row.Count - expectedColumnCount);
+
         if (row.Count > expectedColumnCount)
         {
             throw new FormatException(string.Create(CultureInfo.InvariantCulture,

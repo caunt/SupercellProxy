@@ -60,7 +60,7 @@ internal sealed class ClientAuthenticator(ProtocolClient client, GameAssetCache 
         }
         catch (LoginException exception) when (exception.LoginFailedMessage is { ErrorCode: LoginFailureType.OutdatedContent } content)
         {
-            GameAssetFingerprint fingerprint = content.GameAssetFingerprint;
+            GameAssetFingerprint fingerprint = content.ParseGameAssetFingerprint();
 
             ImmutableArray<GameAsset> resources = await assets.GetAssetsAsync(fingerprint, content.AssetsUrlsFiltered, cancellationToken)
                 .ConfigureAwait(continueOnCapturedContext: false);
@@ -86,7 +86,7 @@ internal sealed class ClientAuthenticator(ProtocolClient client, GameAssetCache 
         }
         catch (LoginException exception) when (exception.LoginFailedMessage is { ErrorCode: LoginFailureType.OutdatedContent } content)
         {
-            ImmutableArray<GameAsset> resources = await assets.GetAssetsAsync(content.GameAssetFingerprint, content.AssetsUrlsFiltered, cancellationToken)
+            ImmutableArray<GameAsset> resources = await assets.GetAssetsAsync(content.ParseGameAssetFingerprint(), content.AssetsUrlsFiltered, cancellationToken)
                 .ConfigureAwait(continueOnCapturedContext: false);
 
             return new DataTableResolver(resources);

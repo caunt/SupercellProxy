@@ -3,6 +3,9 @@ using System.Runtime.InteropServices;
 
 using SupercellProxy.Networking.Protocol.Inventory;
 using SupercellProxy.Networking.Protocol.Serialization;
+using SupercellProxy.Networking.Protocol.Versions;
+
+using SupercellProxy.Networking.Assets.Tables;
 
 namespace SupercellProxy.Networking.Protocol.Avatars;
 
@@ -11,13 +14,15 @@ internal readonly record struct AvatarInventorySection(AvatarInventoryLayout Lay
     ImmutableArray<ImmutableArray<int>> Values,
     ImmutableArray<ImmutableArray<DataReferenceValue>> Maps,
     int DeprecatedDataCount,
-    int Unknown0)
+    int Unknown0,
+    int Unknown1)
     : ICodecProvider<AvatarInventorySection>
 {
     /// <inheritdoc />
     public static ICodec<AvatarInventorySection> Codec { get; } = Codecs.Create(static stream =>
     {
-        AvatarInventoryLayout layout = AvatarInventoryLayout.For(stream.GameVersion);
+        // Native registers the production goods tables from the game data, so the layout follows the bundle the connection loaded.
+        AvatarInventoryLayout layout = AvatarInventoryLayout.For(stream.GameVersion, (stream.CommandDataResolver as DataTableResolver)?.ProductionGoodsTableIds);
         ImmutableArray<int>[] values = new ImmutableArray<int>[layout.ArrayCount];
 
         for (int index = 0; index < values.Length; index++)
@@ -36,7 +41,8 @@ internal readonly record struct AvatarInventorySection(AvatarInventoryLayout Lay
                 ImmutableCollectionsMarshal.AsImmutableArray(values),
                 ImmutableCollectionsMarshal.AsImmutableArray(maps),
                 deprecatedDataCount,
-                stream.ReadVarInt());
+                stream.ReadVarInt(),
+                ClosingNumberCodec.Read(stream));
     },
         static (stream, section) =>
         {
@@ -54,7 +60,13 @@ internal readonly record struct AvatarInventorySection(AvatarInventoryLayout Lay
 
             stream.WriteVarInt(section.DeprecatedDataCount);
             stream.WriteVarInt(section.Unknown0);
+            ClosingNumberCodec.Write(stream, section.Unknown1);
         });
+
+    // Release 1.74.99 closes the section with a 32-bit number after Unknown0 (native inventory decode, 0x10042c1bc).
+    private static ICodec<int> ClosingNumberCodec => field ??= Codecs.Since(Release17499.Version,
+        Codecs.BigEndianInt32,
+        absent: 0);
 
     private static ICodec<ImmutableArray<DataReferenceValue>> MapCodec => field ??= Codecs.Array(DataReferenceValue.Codec, CollectionCount.Bounded);
     private static ICodec<ImmutableArray<int>> ValuesCodec => field ??= Codecs.Array(Codecs.VarInt, CollectionCount.Bounded);
