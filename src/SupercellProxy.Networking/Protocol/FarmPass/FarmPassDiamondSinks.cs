@@ -2,9 +2,14 @@ using System.Text.Json.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.FarmPass;
 
-/// <summary>Diamond options of a Farm Pass season: extra weekly goals the player can unlock with diamonds.</summary>
+/// <summary>Diamond options of a Farm Pass season: extra weekly goals the player can unlock with diamonds, and skipping a daily task's cooldown.</summary>
 public sealed record FarmPassDiamondSinks
 {
+    /// <summary>Gets or sets the diamonds needed to skip a thrown-away daily task's cooldown; 0 when the season offers no skip.</summary>
+    /// <value>A diamond price read from <c>dailyTaskCooldownDiamondCost</c>.</value>
+    [JsonPropertyName("dailyTaskCooldownDiamondCost")]
+    public int DailyTaskCooldownCost { get; init; }
+
     /// <summary>Gets or sets the diamonds needed to unlock the extra weekly goals; 0 when the season offers none.</summary>
     /// <value>A diamond price read from <c>seasonGoalUnlockDiamondCost</c>.</value>
     [JsonPropertyName("seasonGoalUnlockDiamondCost")]
