@@ -53,6 +53,11 @@ public sealed record ChronosEventSnapshot
     [JsonPropertyName("eventUIOpened")]
     public bool EventUserInterfaceOpened { get; init; }
 
+    /// <summary>Gets or sets whether the Hay Day Wrapped rewards were given for this event.</summary>
+    /// <value><see langword="true"/> if the board entry saved <c>hayDayWrappedRewardGiven</c>; otherwise, <see langword="false"/>.</value>
+    [JsonPropertyName("hayDayWrappedRewardGiven")]
+    public bool HayDayWrappedRewardGiven { get; init; }
+
     /// <summary>Gets or sets whether home-farm initialization has already completed for the event.</summary>
     /// <value><see langword="true"/> if the client already set the event up on the player's own farm (saved as <c>initDoneAtHomeFarm</c>); otherwise, <see langword="false"/>.</value>
     [JsonPropertyName("initDoneAtHomeFarm")]
