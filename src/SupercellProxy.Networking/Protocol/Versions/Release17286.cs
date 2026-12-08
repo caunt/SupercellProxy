@@ -539,7 +539,7 @@ internal static class Release17286
             Command(ClearMovieTicketShopNotificationsCommand.Codec, id: 564),
             Command(ToggleEventTypeLikeCommand.Codec, id: 565),
             Command(CollectSanctuaryVisitorGiftCommand.Codec, id: 566),
-            Command(ClaimSurveyRewardCommand.Codec, id: 568),
+            Command(SetSurveyStateCommand.Codec, id: 568),
             Command(FulfillFarmVisitorOrderCommand.Codec, id: 569),
             Command(SelectBoatOrderCommand.Codec, id: 570),
             Command(RefillDecorationVotesCommand.Codec, id: 571),

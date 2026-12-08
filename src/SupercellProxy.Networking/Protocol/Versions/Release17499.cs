@@ -166,7 +166,7 @@ internal static class Release17499
             Command(ClaimMiniPassRewardCommand.Codec, id: 917),
             Command(ClaimNeighborhoodObjectRewardCommand.Codec, id: 583),
             Command(ClaimNeighborhoodObjectVisualRewardCommand.Codec, id: 943),
-            Command(ClaimSurveyRewardCommand.Codec, id: 602),
+            Command(SetSurveyStateCommand.Codec, id: 602),
             Command(GiveVisitorFriendshipGiftCommand.Codec, id: 883),
             Command(ClearActiveDerbyTaskCommand.Codec, id: 1190),
             Command(ClearMovieTicketShopNotificationsCommand.Codec, id: 692),
