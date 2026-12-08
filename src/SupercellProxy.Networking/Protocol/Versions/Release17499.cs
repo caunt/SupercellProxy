@@ -27,7 +27,7 @@ using SupercellProxy.Networking.Protocol.Events.Chronos;
 using SupercellProxy.Networking.Protocol.Events.Counters;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
-using SupercellProxy.Networking.Protocol.Events.Decoration.Canvas;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Designs;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Gallery;
 using SupercellProxy.Networking.Protocol.Events.Decoration.StickerBook;
@@ -284,7 +284,7 @@ internal static class Release17499
             Command(RespondToBoatTimeExtensionCommand.Codec, id: 579),
             Command(MarkYarnPointsSeenCommand.Codec, id: 1048),
             Command(ReviveCountyFairStreakCommand.Codec, id: 654),
-            Command(SaveDecorationEventCanvasCommand.Codec, id: 683),
+            Command(ReportDecorationEventDesignCommand.Codec, id: 683),
             Command(SelectBoatOrderCommand.Codec, id: 848),
             Command(ResolveDailyStreakCommand.Codec, id: 954),
             Command(SelectWorkbenchPerkCommand.Codec, id: 795),

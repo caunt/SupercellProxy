@@ -47,7 +47,7 @@ using SupercellProxy.Networking.Protocol.Events.Chronos;
 using SupercellProxy.Networking.Protocol.Events.Counters;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
-using SupercellProxy.Networking.Protocol.Events.Decoration.Canvas;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Designs;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Gallery;
 using SupercellProxy.Networking.Protocol.Events.Decoration.StickerBook;
@@ -566,7 +566,7 @@ internal static class Release17286
             Command(MarkNeighborhoodTasksSeenCommand.Codec, id: 596),
             Command(MarkDecorationEventSeenCommand.Codec, id: 597),
             Command(OffloadMapGameAnimalsCommand.Codec, id: 598),
-            Command(SaveDecorationEventCanvasCommand.Codec, id: 599),
+            Command(ReportDecorationEventDesignCommand.Codec, id: 599),
             Command(MarkBoatSeenCommand.Codec, id: 600),
             Command(ShowDailyStreakRefillCostCommand.Codec, id: 604),
             Command(ClaimDecoStickerBookPageRewardCommand.Codec, id: 605),
