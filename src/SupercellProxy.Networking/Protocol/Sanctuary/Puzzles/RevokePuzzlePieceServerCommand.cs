@@ -3,12 +3,12 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Sanctuary.Puzzles;
 
-/// <summary>Removes a puzzle piece the server revoked.</summary>
-/// <param name="PuzzlePieceGlobalId">The puzzle piece data id.</param>
-public sealed record RevokePuzzlePieceServerCommand(int PuzzlePieceGlobalId) : CodecServerCommand<RevokePuzzlePieceServerCommand>, ICommandCodecProvider<RevokePuzzlePieceServerCommand>
+/// <summary>Takes back puzzle pieces the server revoked: the newest piece of the first unfinished puzzle, once per piece (native execute 0x1004e7dc8).</summary>
+/// <param name="Count">How many pieces to take back; native drops the command when it is not positive.</param>
+public sealed record RevokePuzzlePieceServerCommand(int Count) : CodecServerCommand<RevokePuzzlePieceServerCommand>, ICommandCodecProvider<RevokePuzzlePieceServerCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<RevokePuzzlePieceServerCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
-        static command => command.PuzzlePieceGlobalId,
-        static puzzlePieceGlobalId => new RevokePuzzlePieceServerCommand(puzzlePieceGlobalId)));
+        static command => command.Count,
+        static count => new RevokePuzzlePieceServerCommand(count)));
 }
