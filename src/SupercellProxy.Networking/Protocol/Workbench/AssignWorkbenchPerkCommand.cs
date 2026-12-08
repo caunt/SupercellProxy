@@ -4,35 +4,42 @@ using SupercellProxy.Networking.Protocol.Versions;
 
 namespace SupercellProxy.Networking.Protocol.Workbench;
 
-/// <summary>Assigns a perk material to a workbench building mastery.</summary>
-/// <param name="WorkbenchObjectGlobalId">Game object id of the workbench.</param>
-/// <param name="MaterialGlobalId">Global id of the perk material being assigned.</param>
-/// <param name="PerkGlobalId">Global id of the perk the material goes into.</param>
-/// <param name="UnknownBoolean0">A flag release 1.74.99 sends first; its meaning is not identified.</param>
-public sealed record AssignWorkbenchPerkCommand(int WorkbenchObjectGlobalId, int MaterialGlobalId, int PerkGlobalId, bool UnknownBoolean0 = false) : CodecCommand<AssignWorkbenchPerkCommand>, ICommandCodecProvider<AssignWorkbenchPerkCommand>
+/// <summary>
+/// Assigns a perk to a production building's workbench mastery at one of its perk levels; native checks the level lies between 1 and the
+/// building's highest perk level. From release 1.74.99 the command can instead only dismiss that slot's new-perk marker.
+/// </summary>
+/// <param name="PerkLevel">The building's perk level (slot) the perk goes into, 1 or more (native field +0x30).</param>
+/// <param name="PerkGlobalId">Data id of the perk being assigned (native field +0x38).</param>
+/// <param name="BuildingGlobalId">Data id of the production building whose workbench mastery receives the perk (native field +0x28).</param>
+/// <param name="DismissesNewPerk">
+/// Whether native only marks the slot's new-perk marker as dismissed (saved as <c>NewPerkDismissed</c>) instead of assigning the perk;
+/// release 1.74.99 added it, and the new-perk card sends it set.
+/// </param>
+public sealed record AssignWorkbenchPerkCommand(int PerkLevel, int PerkGlobalId, int BuildingGlobalId, bool DismissesNewPerk = false)
+    : CodecCommand<AssignWorkbenchPerkCommand>, ICommandCodecProvider<AssignWorkbenchPerkCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<AssignWorkbenchPerkCommand> Codec { get; } = Codecs.Command(Codecs.Versioned(Codecs.Composite(Codecs.VarInt,
-                static command => command.WorkbenchObjectGlobalId,
-                Codecs.VarInt,
-                static command => command.MaterialGlobalId,
+                static command => command.PerkLevel,
                 Codecs.VarInt,
                 static command => command.PerkGlobalId,
-                static (workbenchObjectGlobalId, materialGlobalId, perkGlobalId) => new AssignWorkbenchPerkCommand(workbenchObjectGlobalId,
-                    materialGlobalId,
-                    perkGlobalId)),
+                Codecs.VarInt,
+                static command => command.BuildingGlobalId,
+                static (perkLevel, perkGlobalId, buildingGlobalId) => new AssignWorkbenchPerkCommand(perkLevel,
+                    perkGlobalId,
+                    buildingGlobalId)),
             new ReleaseLayout<AssignWorkbenchPerkCommand>(Release17499.Version,
                 Codecs.Composite(Codecs.Boolean,
-                    static command => command.UnknownBoolean0,
-                    Codecs.VarInt,
-                    static command => command.MaterialGlobalId,
+                    static command => command.DismissesNewPerk,
                     Codecs.VarInt,
                     static command => command.PerkGlobalId,
                     Codecs.VarInt,
-                    static command => command.WorkbenchObjectGlobalId,
-                    static (unknownBoolean0, materialGlobalId, perkGlobalId, workbenchObjectGlobalId) => new AssignWorkbenchPerkCommand(workbenchObjectGlobalId,
-                        materialGlobalId,
+                    static command => command.BuildingGlobalId,
+                    Codecs.VarInt,
+                    static command => command.PerkLevel,
+                    static (dismissesNewPerk, perkGlobalId, buildingGlobalId, perkLevel) => new AssignWorkbenchPerkCommand(perkLevel,
                         perkGlobalId,
-                        unknownBoolean0)))),
+                        buildingGlobalId,
+                        dismissesNewPerk)))),
         CommandLayout.MetadataFirst);
 }

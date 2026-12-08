@@ -11,16 +11,16 @@ namespace SupercellProxy.Networking.Protocol.Advertisements;
 /// <param name="Placement">Ad SDK placement name of the in-game offer.</param>
 /// <param name="AdvertisementId">Ad identifier the ad SDK reported for this showing.</param>
 /// <param name="Precision">How exact the ad SDK says the revenue figure is, as its own label.</param>
-/// <param name="UnknownString0">A string release 1.74.99 sends first; its meaning is not identified.</param>
-/// <param name="Unknown0">A 32-bit number release 1.74.99 sends last; its meaning is not identified.</param>
+/// <param name="AdvertisementFormat">The advertisement format; release 1.74.99 added it and native always sends <c>rewarded</c>.</param>
+/// <param name="AdvertisementEvent">Which ad SDK lifecycle event the report is for, added in release 1.74.99: 1 when the ad started and 2 when it finished (both with zero revenue), 6 when it was paid (with the revenue).</param>
 public sealed record ReportAdvertisementRevenueMessage(string? Network,
     float Revenue,
     string? Currency,
     string? Placement,
     string? AdvertisementId,
     string? Precision,
-    string? UnknownString0 = null,
-    int Unknown0 = 0) : CodecMessage<ReportAdvertisementRevenueMessage>, ICodecProvider<ReportAdvertisementRevenueMessage>
+    string? AdvertisementFormat = null,
+    int AdvertisementEvent = 0) : CodecMessage<ReportAdvertisementRevenueMessage>, ICodecProvider<ReportAdvertisementRevenueMessage>
 {
     /// <inheritdoc />
     public static ICodec<ReportAdvertisementRevenueMessage> Codec { get; } = Codecs.Versioned(Codecs.Composite(Codecs.OptionalUtf8String,
@@ -43,7 +43,7 @@ public sealed record ReportAdvertisementRevenueMessage(string? Network,
                 precision)),
         new ReleaseLayout<ReportAdvertisementRevenueMessage>(Release17499.Version,
             Codecs.Composite(Codecs.OptionalUtf8String,
-                static message => message.UnknownString0,
+                static message => message.AdvertisementFormat,
                 Codecs.OptionalUtf8String,
                 static message => message.Network,
                 Codecs.BigEndianFloat,
@@ -57,13 +57,13 @@ public sealed record ReportAdvertisementRevenueMessage(string? Network,
                 Codecs.OptionalUtf8String,
                 static message => message.Precision,
                 Codecs.BigEndianInt32,
-                static message => message.Unknown0,
-                static (unknownString0, network, revenue, advertisementId, currency, placement, precision, unknown0) => new ReportAdvertisementRevenueMessage(network,
+                static message => message.AdvertisementEvent,
+                static (advertisementFormat, network, revenue, advertisementId, currency, placement, precision, advertisementEvent) => new ReportAdvertisementRevenueMessage(network,
                     revenue,
                     currency,
                     placement,
                     advertisementId,
                     precision,
-                    unknownString0,
-                    unknown0))));
+                    advertisementFormat,
+                    advertisementEvent))));
 }

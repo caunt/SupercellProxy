@@ -1,5 +1,6 @@
 using SupercellProxy.Networking.Protocol.Commands;
 using SupercellProxy.Networking.Protocol.Serialization;
+using SupercellProxy.Networking.Protocol.Versions;
 
 namespace SupercellProxy.Networking.Protocol.Boosters;
 
@@ -10,7 +11,8 @@ namespace SupercellProxy.Networking.Protocol.Boosters;
 /// <param name="DiamondCost">The quoted activation price, zero for a free active slot.</param>
 /// <param name="IsFree">Matches the stored booster slot's IsFree flag.</param>
 /// <param name="Unknown2">Retained native modifier; only <see langword="false"/> is proven.</param>
-public sealed record ActivateBoosterCommand(int BoosterDataGlobalId, int DiamondCost, bool IsFree, bool Unknown2) : CodecCommand<ActivateBoosterCommand>, ICommandCodecProvider<ActivateBoosterCommand>
+/// <param name="ActivatesPendingBooster">Whether the player activates a pending booster (one waiting for a free booster slot) rather than one from the booster shop; release 1.74.99 added it, and native then reports the activation as "Activate pending booster" instead of "Activate booster".</param>
+public sealed record ActivateBoosterCommand(int BoosterDataGlobalId, int DiamondCost, bool IsFree, bool Unknown2, bool ActivatesPendingBooster = false) : CodecCommand<ActivateBoosterCommand>, ICommandCodecProvider<ActivateBoosterCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<ActivateBoosterCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
@@ -21,8 +23,11 @@ public sealed record ActivateBoosterCommand(int BoosterDataGlobalId, int Diamond
         static command => command.IsFree,
         Codecs.Boolean,
         static command => command.Unknown2,
-        static (boosterDataGlobalId, diamondCost, isFree, unknown2) => new ActivateBoosterCommand(boosterDataGlobalId,
+        Codecs.Since(Release17499.Version, Codecs.Boolean, absent: false),
+        static command => command.ActivatesPendingBooster,
+        static (boosterDataGlobalId, diamondCost, isFree, unknown2, activatesPendingBooster) => new ActivateBoosterCommand(boosterDataGlobalId,
             diamondCost,
             isFree,
-            unknown2)));
+            unknown2,
+            activatesPendingBooster)));
 }

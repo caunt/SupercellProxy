@@ -459,7 +459,7 @@ internal static class Release17286
             Command(EventLeaderboardUpdateServerCommand.Codec, id: 366),
             Command(ClaimEventMilestoneRewardCommand.Codec, id: 367),
             Command(SubmitEventTaskCommand.Codec, id: 368),
-            Command(SetManagerValueCommand.Codec, id: 369),
+            Command(SetBoosterScreenFilterCommand.Codec, id: 369),
             Command(ClaimBirthdayEventLeaderboardRewardCommand.Codec, id: 370),
             Command(ClearEventLeaderboardNotificationCommand.Codec, id: 371),
             Command(OfferDeliveredServerCommand.Codec, id: 372),

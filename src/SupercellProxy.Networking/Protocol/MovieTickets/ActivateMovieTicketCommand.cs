@@ -16,14 +16,14 @@ namespace SupercellProxy.Networking.Protocol.MovieTickets;
 /// <param name="ObjectGlobalId">Game object the ticket was used on, for placements tied to an object.</param>
 /// <param name="DataGlobalId">Game data entry the ticket was used for, for placements tied to one.</param>
 /// <param name="SlotIndex">Slot within that object the ticket was used on, for placements tied to one.</param>
-/// <param name="Unknown0">A number release 1.74.99 sends right before <paramref name="SlotIndex"/> (native target field +0x14); its meaning is not identified.</param>
+/// <param name="ConsumableGlobalId">The consumable (consumable_boosters.csv) a consumable-refill ticket refills, added in release 1.74.99; native reads it for ticket placement 8 only, and every other placement sends 0.</param>
 public sealed record ActivateMovieTicketCommand([property: JsonPropertyName("RequestId")] string RequestId,
     int OrderIndex,
     int TicketIndex,
     [property: JsonPropertyName("ObjectGlobalId")] int ObjectGlobalId,
     [property: JsonPropertyName("DataGlobalId")] int DataGlobalId,
     int SlotIndex,
-    int Unknown0 = 0)
+    int ConsumableGlobalId = 0)
     : CodecCommand<ActivateMovieTicketCommand>, ICommandCodecProvider<ActivateMovieTicketCommand>
 {
     /// <inheritdoc />
@@ -76,15 +76,15 @@ public sealed record ActivateMovieTicketCommand([property: JsonPropertyName("Req
                     Codecs.VarInt,
                     static command => command.DataGlobalId,
                     Codecs.VarInt,
-                    static command => command.Unknown0,
+                    static command => command.ConsumableGlobalId,
                     Codecs.VarInt,
                     static command => command.SlotIndex,
-                    static (requestId, objectGlobalId, orderIndex, ticketIndex, dataGlobalId, unknown0, slotIndex) => new ActivateMovieTicketCommand(requestId,
+                    static (requestId, objectGlobalId, orderIndex, ticketIndex, dataGlobalId, consumableGlobalId, slotIndex) => new ActivateMovieTicketCommand(requestId,
                         orderIndex,
                         ticketIndex,
                         objectGlobalId,
                         dataGlobalId,
                         slotIndex,
-                        unknown0)))),
+                        consumableGlobalId)))),
         CommandLayout.MetadataFirst);
 }

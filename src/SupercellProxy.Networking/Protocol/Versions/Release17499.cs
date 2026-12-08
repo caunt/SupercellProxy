@@ -97,6 +97,19 @@ using SupercellProxy.Networking.Protocol.Visitors.Quests;
 using SupercellProxy.Networking.Protocol.Workbench;
 
 
+using SupercellProxy.Networking.Protocol.Achievements;
+using SupercellProxy.Networking.Protocol.FarmTogether;
+using SupercellProxy.Networking.Protocol.Fishing.Fishes;
+using SupercellProxy.Networking.Protocol.Fishing.Progression;
+using SupercellProxy.Networking.Protocol.GameObjects.Placement;
+
+using SupercellProxy.Networking.Protocol.Accounts.SupercellId;
+using SupercellProxy.Networking.Protocol.Boats.Help;
+using SupercellProxy.Networking.Protocol.Derby;
+using SupercellProxy.Networking.Protocol.FarmTogether.Invites;
+using SupercellProxy.Networking.Protocol.FarmTogether.Team;
+using SupercellProxy.Networking.Protocol.Neighborhoods.Help;
+
 using static SupercellProxy.Networking.Protocol.Versions.GameRelease;
 
 namespace SupercellProxy.Networking.Protocol.Versions;
@@ -312,6 +325,26 @@ internal static class Release17499
             Command(VisitedBoatStateServerCommand.Codec, id: 1334),
             Command(WakeBoyFromRestCommand.Codec, id: 872),
             RemovedCommand(SpinMapGameFuelWheelCommand.Codec),
+            Command(VisitedTreeRevivalServerCommand.Codec, id: 1356),
+            Command(FarmTogetherPointsServerCommand.Codec, id: 1348),
+            Command(MarkFishNewTagSeenCommand.Codec, id: 510),
+            Command(ClaimFishAchievementRewardCommand.Codec, id: 703),
+            Command(ClaimFishingXpConversionCommand.Codec, id: 705),
+            Command(MarkVisitorSeenCommand.Codec, id: 890),
+            Command(MarkAchievementsSeenCommand.Codec, id: 1065),
+            Command(PaintGameObjectsCommand.Codec, id: 702),
+            Command(BuyConsumableBundleCommand.Codec, id: 503),
+            Command(CollectOnFarmRewardBoxCommand.Codec, id: 701),
+            Command(ReorderProductionQueueCommand.Codec, id: 657),
+            Command(MarkGeneratedConsumablesSeenCommand.Codec, id: 862),
+            Command(MarkConsumableBundleSeenCommand.Codec, id: 577),
+            Command(MarkConsumablesInformationPopupSeenCommand.Codec, id: 836),
+            Command(ClaimFarmTogetherMilestoneRewardCommand.Codec, id: 560),
+            Command(DonateFarmTogetherProductCommand.Codec, id: 807),
+            Command(MarkFarmTogetherEmoteShownCommand.Codec, id: 1088),
+            Command(FinishConsumableTimerCommand.Codec, id: 715),
+            Command(ClearConsumableAdTicketNotificationCommand.Codec, id: 1033),
+            Command(MarkVisitorFriendshipLevelSeenCommand.Codec, id: 753),
         ],
         Messages:
         [
@@ -319,7 +352,28 @@ internal static class Release17499
             Message<ClaimAdvertisementRewardMessage>(id: 14730),
             Message<ConfirmPopupActionMessage>(id: 19309),
             Message<DecorationDesignMessage>(id: 26649),
-            Message<DeviceLinkNoticeMessage>(id: 14942),
+            Message<RequestFarmTogetherReceivedInvitesMessage>(id: 10246),
+            Message<RequestFarmTogetherSentInvitesMessage>(id: 10780),
+            Message<RequestFarmTogetherInvitablePlayersMessage>(id: 15022),
+            Message<FarmTogetherInvitablePlayersMessage>(id: 24360),
+            Message<SendFarmTogetherInviteMessage>(id: 16835),
+            Message<AcceptFarmTogetherInviteMessage>(id: 13434),
+            Message<DeclineFarmTogetherInviteMessage>(id: 19954),
+            Message<CancelFarmTogetherInviteMessage>(id: 11240),
+            Message<FarmTogetherInviteCountMessage>(id: 22182),
+            Message<FarmTogetherInvitesMessage>(id: 22476),
+            Message<RequestFarmTogetherStateMessage>(id: 16591),
+            Message<LeaveFarmTogetherTeamMessage>(id: 13675),
+            Message<SendFarmTogetherEmoteMessage>(id: 11144),
+            Message<FarmTogetherRequestResultMessage>(id: 29034),
+            Message<FarmTogetherStateMessage>(id: 20922),
+            RemovedMessage<DeviceLinkNoticeMessage>(),
+            RemovedMessage<RequestNeighborhoodDerbyComparisonMessage>(),
+            RemovedMessage<NeighborhoodHelpEntriesMessage>(),
+            RemovedMessage<RoadsideShopSlotUpdatedMessage>(),
+            RemovedMessage<NotifyOnBoatHelpRequestedMessage>(),
+            RemovedMessage<NotifyVisitorsOnBoatHelpReceivedMessage>(),
+            RemovedMessage<SupercellIdAccountAlreadyBoundMessage>(),
             Message<EndClientTurnMessage>(id: 15043),
             Message<FeaturingDesignListMessage>(id: 28211),
             Message<GameModeNoticeMessage>(id: 20800),
@@ -345,6 +399,10 @@ internal static class Release17499
             Message<StreamEntryReactionRemovedMessage>(id: 23073),
             Message<UploadDecorationDesignMessage>(id: 19241),
             Message<VoteForDecorationDesignMessage>(id: 14925),
-            RemovedMessage<RequestDailyRewardsMessage>(),
+            Message<FavouriteDecorationDesignMessage>(id: 13517),
+            Message<DismissVisitorOrderMessage>(id: 14933),
+            Message<ClientScreenEventMessage>(id: 12410),
+            Message<ReportSupercellIdAgeUnavailableMessage>(id: 14904),
+            Message<StreamEntryReactionAddedMessage>(id: 29537),
         ]);
 }

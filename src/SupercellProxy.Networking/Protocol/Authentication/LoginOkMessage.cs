@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using SupercellProxy.Networking.Protocol.Accounts.Permissions;
 using SupercellProxy.Networking.Protocol.MessageEncoding;
 using SupercellProxy.Networking.Protocol.Serialization;
+using SupercellProxy.Networking.Protocol.Versions;
 
 
 namespace SupercellProxy.Networking.Protocol.Authentication;
@@ -54,7 +55,9 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
         static message => new TrailingBlocks(message.SessionData,
             new Presence<string?>(message.HasTrailingText, message.TrailingText),
             message.OptionalTexts,
-            new Presence<PlayerPermissionSet?>(message.HasPermissionsBlock, message.Permissions)),
+            new Presence<PermissionsBlock>(message.HasPermissionsBlock,
+                new PermissionsBlock(message.Permissions, message.CreateCountryCode)),
+            message.SupportSettings),
         static (sessionCount,
             playTimeSeconds,
             loginVersion,
@@ -93,7 +96,9 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
                 TrailingText = trailingBlocks.Text.Value,
                 OptionalTexts = trailingBlocks.OptionalTexts,
                 HasPermissionsBlock = trailingBlocks.Permissions.IsPresent,
-                Permissions = trailingBlocks.Permissions.Value,
+                Permissions = trailingBlocks.Permissions.Value.Permissions,
+                CreateCountryCode = trailingBlocks.Permissions.Value.CreateCountryCode,
+                SupportSettings = trailingBlocks.SupportSettings,
             });
 
     /// <summary>
@@ -200,6 +205,17 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// </value>
     public LoginOkOptionalTexts? OptionalTexts { get; init; }
 
+    /// <summary>Gets or sets the support desk settings release 1.74.99 sends as its own trailing block after the permissions block.</summary>
+    /// <value>The support login token, help center address and channel key, or <see langword="null"/> when the payload ends before them, as it does for older releases.</value>
+    public SupportSettings? SupportSettings { get; init; }
+
+    /// <summary>Gets or sets the country the account was created in, which release 1.74.99 appends to the permissions block.</summary>
+    /// <value>
+    /// A country code such as <c>UA</c>; native checks it against per-country purchase and event restrictions. <see langword="null"/> when the
+    /// release does not send it.
+    /// </value>
+    public string? CreateCountryCode { get; init; }
+
     /// <summary>
     /// Gets or sets the secret the client must store with the account id and send in later logins to prove it owns the account.
     /// </summary>
@@ -287,11 +303,22 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
                 amazonId));
     }
 
+    // Native reads the creation country right after the permission set, with no end-of-payload check between them (release 1.74.99 on).
+    private readonly record struct PermissionsBlock(PlayerPermissionSet? Permissions, string? CreateCountryCode)
+    {
+        public static ICodec<PermissionsBlock> Codec { get; } = Codecs.Composite(Codecs.Optional(PlayerPermissionSet.Codec),
+            static block => block.Permissions,
+            Codecs.Since(Release17499.Version, Codecs.OptionalUtf8String, absent: null),
+            static block => block.CreateCountryCode,
+            static (permissions, createCountryCode) => new PermissionsBlock(permissions, createCountryCode));
+    }
+
     // Native reads each block only while payload bytes remain, so older servers end the message earlier.
     private readonly record struct TrailingBlocks(LoginOkSessionData? SessionData,
         Presence<string?> Text,
         LoginOkOptionalTexts? OptionalTexts,
-        Presence<PlayerPermissionSet?> Permissions)
+        Presence<PermissionsBlock> Permissions,
+        SupportSettings? SupportSettings)
     {
         public static ICodec<TrailingBlocks> Codec { get; } = Codecs.Composite(Codecs.Trailing(LoginOkSessionData.Codec),
             static blocks => blocks.SessionData,
@@ -299,13 +326,16 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
             static blocks => blocks.Text,
             Codecs.Trailing(LoginOkOptionalTexts.Codec),
             static blocks => blocks.OptionalTexts,
-            Codecs.Trailing(Codecs.Present(Codecs.Optional(PlayerPermissionSet.Codec)),
+            Codecs.Trailing(Codecs.Present(PermissionsBlock.Codec),
                 absent: default,
                 static permissions => permissions.IsPresent),
             static blocks => blocks.Permissions,
-            static (sessionData, text, optionalTexts, permissions) => new TrailingBlocks(sessionData,
+            Codecs.Trailing(SupportSettings.Codec),
+            static blocks => blocks.SupportSettings,
+            static (sessionData, text, optionalTexts, permissions, supportSettings) => new TrailingBlocks(sessionData,
                 text,
                 optionalTexts,
-                permissions));
+                permissions,
+                supportSettings));
     }
 }

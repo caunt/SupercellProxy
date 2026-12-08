@@ -14,6 +14,7 @@ using SupercellProxy.Networking.Protocol.Events.Decoration;
 using SupercellProxy.Networking.Protocol.Events.Decoration.StickerBook;
 using SupercellProxy.Networking.Protocol.Events.Derby;
 using SupercellProxy.Networking.Protocol.FarmPass;
+using SupercellProxy.Networking.Protocol.Fishing;
 using SupercellProxy.Networking.Protocol.Gifts;
 using SupercellProxy.Networking.Protocol.MapGame;
 using SupercellProxy.Networking.Protocol.MiniPass;
@@ -27,6 +28,7 @@ using SupercellProxy.Networking.Protocol.Reengagement;
 using SupercellProxy.Networking.Protocol.RoadsideShops;
 using SupercellProxy.Networking.Protocol.Sanctuary;
 using SupercellProxy.Networking.Protocol.Tutorials;
+using SupercellProxy.Networking.Protocol.Visitors.Friendship;
 
 namespace SupercellProxy.Networking.Protocol.Avatars;
 
@@ -153,6 +155,19 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The cancellation cooldown, cancellation count and opened mussel count read from the <c>LogicInventory</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("LogicInventory")]
     public RoadsideCancellationSnapshot? RoadsideCancellation { get; init; }
+
+    /// <summary>Gets or sets the saved fishing experience manager, which release 1.74.99 added.</summary>
+    /// <value>
+    /// The manager's version and conversion state read from the <c>LogicFishingXpManager</c> object, or <see langword="null"/> when the save
+    /// has no such object, as for older releases.
+    /// </value>
+    [JsonPropertyName("LogicFishingXpManager")]
+    public FishingExperienceSnapshot? FishingExperience { get; init; }
+
+    /// <summary>Gets or sets the saved visitor friendship book, which release 1.74.99 added.</summary>
+    /// <value>The friendship entries read from the <c>PeopleManager</c> object, or <see langword="null"/> when the save has no such object.</value>
+    [JsonPropertyName("PeopleManager")]
+    public PeopleManagerSnapshot? PeopleManager { get; init; }
 
     /// <summary>Gets or sets the saved Sanctuary puzzle progression.</summary>
     /// <value>The nonempty and completed animal puzzles read from the <c>SanctuaryManager</c> object, or <see langword="null"/> when the save has no such object.</value>

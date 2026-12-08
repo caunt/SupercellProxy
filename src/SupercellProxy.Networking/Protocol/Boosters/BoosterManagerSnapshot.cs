@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace SupercellProxy.Networking.Protocol.Boosters;
 
 /// <summary>Represents the decoded <c>BoosterManager</c> avatar-data document.</summary>
@@ -22,4 +24,9 @@ public sealed record BoosterManagerSnapshot
     /// <summary>Gets or sets the newly received boosters awaiting a storage decision.</summary>
     /// <value>The pending boosters the player must keep, swap or discard, or <see langword="null"/> when the save has no <c>PendingBoosters</c> object.</value>
     public PendingBoosterStorageSnapshot? PendingBoosters { get; init; }
+
+    /// <summary>Gets or sets the selected filter tab of the booster screen.</summary>
+    /// <value>The tab index saved as <c>boosterUIFilter</c>; 0 when the save has none.</value>
+    [JsonPropertyName("boosterUIFilter")]
+    public int ScreenFilter { get; init; }
 }

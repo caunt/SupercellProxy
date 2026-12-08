@@ -40,7 +40,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             avatar.InventoryMaps,
             avatar.DeprecatedInventoryDataCount,
             avatar.InventoryUnknown0,
-            avatar.InventoryUnknown1),
+            avatar.PearlRandomSeed),
         AvatarSocialSection.Codec,
         static avatar => new AvatarSocialSection(avatar.RoadsideShop,
             avatar.Neighborhood,
@@ -71,7 +71,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             avatar.MapGameParticipants,
             avatar.BirthTimestamp,
             avatar.AgeCountryCode,
-            avatar.AgeUnknownString,
+            avatar.CreateCountryCode,
             avatar.StorePromotionAllowed,
             avatar.UnknownString1,
             avatar.UnknownBoolean1,
@@ -91,7 +91,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             InventoryMaps = inventory.Maps,
             DeprecatedInventoryDataCount = inventory.DeprecatedDataCount,
             InventoryUnknown0 = inventory.Unknown0,
-            InventoryUnknown1 = inventory.Unknown1,
+            PearlRandomSeed = inventory.PearlRandomSeed,
             RoadsideShop = social.RoadsideShop,
             Neighborhood = social.Neighborhood,
             MailEntries = social.MailEntries,
@@ -120,7 +120,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             Unknown4 = progression.Unknown4,
             BirthTimestamp = progression.BirthTimestamp,
             AgeCountryCode = progression.AgeCountryCode,
-            AgeUnknownString = progression.AgeUnknownString,
+            CreateCountryCode = progression.CreateCountryCode,
             StorePromotionAllowed = progression.StorePromotionAllowed,
             UnknownString1 = progression.UnknownString1,
             UnknownBoolean1 = progression.UnknownBoolean1,
@@ -156,9 +156,12 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public string? AgeCountryCode { get; init; }
 
-    /// <summary>Gets or sets the string release 1.74.99 added to the age block after <see cref="AgeCountryCode"/>; its meaning is not identified.</summary>
-    /// <value>The optional string read right after <see cref="AgeCountryCode"/>; <see langword="null"/> for older releases or when the server sent none.</value>
-    public string? AgeUnknownString { get; init; }
+    /// <summary>Gets or sets the country the account was created in, which release 1.74.99 added to the age block after <see cref="AgeCountryCode"/>.</summary>
+    /// <value>
+    /// A country code native checks against per-country purchase and event restrictions; <see langword="null"/> for older releases or when the
+    /// server sent none.
+    /// </value>
+    public string? CreateCountryCode { get; init; }
 
     /// <summary>
     /// Gets or sets the Unix seconds at which the server last stored the avatar; in captures it sits a second or so before the load's
@@ -283,10 +286,11 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     public int InventoryUnknown0 { get; init; }
 
     /// <summary>
-    /// Gets or sets the 32-bit number release 1.74.99 added at the very end of the inventory section; its meaning is not identified.
+    /// Gets or sets the seed of the random generator that picks mussel pearl rewards, which release 1.74.99 added at the very end of the
+    /// inventory section.
     /// </summary>
-    /// <value>The number read after <see cref="InventoryUnknown0"/>; 0 for older releases, which do not send it.</value>
-    public int InventoryUnknown1 { get; init; }
+    /// <value>The seed native saves as <c>PearlRandomSeed</c> and advances each time it draws a pearl reward; 0 for older releases, which do not send it.</value>
+    public int PearlRandomSeed { get; init; }
 
     /// <summary>
     /// Gets or sets the help requests on the player's boat crates and, for crates already filled, who filled them.

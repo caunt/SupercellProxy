@@ -25,7 +25,7 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
     ImmutableArray<MapGameParticipant>? MapGameParticipants,
     int BirthTimestamp,
     string? AgeCountryCode,
-    string? AgeUnknownString,
+    string? CreateCountryCode,
     bool StorePromotionAllowed,
     string? UnknownString1,
     bool UnknownBoolean1,
@@ -63,7 +63,7 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
         AgeBlock.Codec,
         static section => new AgeBlock(section.BirthTimestamp,
             section.AgeCountryCode,
-            section.AgeUnknownString,
+            section.CreateCountryCode,
             section.StorePromotionAllowed),
         Codecs.OptionalUtf8String,
         static section => section.UnknownString1,
@@ -104,7 +104,7 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
                 mapGame.Participants,
                 age.BirthTimestamp,
                 age.AgeCountryCode,
-                age.AgeUnknownString,
+                age.CreateCountryCode,
                 age.StorePromotionAllowed,
                 unknownString1,
                 unknownBoolean1,
@@ -113,14 +113,14 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
 
     // The age gate fields, read as one group to keep the field list within a composite.
     // Release 1.74.99 reads a second string right after the country code (native avatar decode, 0x1003ffa98).
-    private readonly record struct AgeBlock(int BirthTimestamp, string? AgeCountryCode, string? AgeUnknownString, bool StorePromotionAllowed)
+    private readonly record struct AgeBlock(int BirthTimestamp, string? AgeCountryCode, string? CreateCountryCode, bool StorePromotionAllowed)
     {
         public static ICodec<AgeBlock> Codec { get; } = Codecs.Composite(Codecs.VarInt,
             static block => block.BirthTimestamp,
             Codecs.OptionalUtf8String,
             static block => block.AgeCountryCode,
             Codecs.Since(Release17499.Version, Codecs.OptionalUtf8String, absent: null),
-            static block => block.AgeUnknownString,
+            static block => block.CreateCountryCode,
             Codecs.Boolean,
             static block => block.StorePromotionAllowed,
             static (birthTimestamp, ageCountryCode, ageUnknownString, storePromotionAllowed) => new AgeBlock(birthTimestamp,

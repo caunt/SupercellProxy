@@ -53,6 +53,9 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
         static message => message.AssetsUrls,
         Codecs.OptionalUtf8String,
         static message => message.RedirectHost,
+        // Release 1.74.99 appends three strings; native reads them only while payload bytes remain.
+        Codecs.Trailing(SupportSettings.Codec),
+        static message => message.SupportSettings,
         static (errorCode,
             gameAssetFingerprintData,
             reason,
@@ -67,8 +70,10 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
             unknown8,
             unknown9,
             assetsUrls,
-            redirectHost) => new LoginFailedMessage
+            redirectHost,
+            supportSettings) => new LoginFailedMessage
             {
+                SupportSettings = supportSettings,
                 ErrorCode = errorCode,
                 GameAssetFingerprintData = gameAssetFingerprintData,
                 Reason = reason,
@@ -218,6 +223,10 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// value is written back as absent.
     /// </value>
     public string? Unknown9 { get; init; }
+
+    /// <summary>Gets or sets the support desk settings release 1.74.99 appends after <see cref="RedirectHost"/>.</summary>
+    /// <value>The support login token, help center address and channel key, or <see langword="null"/> when the payload ends before them, as it does for older releases.</value>
+    public SupportSettings? SupportSettings { get; init; }
 
     /// <summary>
     /// Gets or sets the store page the player is sent to when the refusal says the app itself is outdated.

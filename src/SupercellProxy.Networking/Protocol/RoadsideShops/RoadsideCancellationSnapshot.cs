@@ -20,4 +20,12 @@ public sealed record RoadsideCancellationSnapshot
     /// <summary>Gets or sets the inventory's mussel opening count.</summary>
     /// <value>The number of mussels opened so far, at most 2 in saves; 0 for a farm that has never opened one or a save without the field.</value>
     public int OpenedMusselCount { get; init; }
+
+    /// <summary>Gets or sets whether the achievements popup was opened since the last achievement completed (release 1.74.99).</summary>
+    /// <value>
+    /// <see langword="true"/> if the save holds <c>achievementsNotificationSeen</c> set, which hides the house's achievements notification until
+    /// the next achievement completes; otherwise, <see langword="false"/>.
+    /// </value>
+    [JsonPropertyName("achievementsNotificationSeen")]
+    public bool AchievementsNotificationSeen { get; init; }
 }

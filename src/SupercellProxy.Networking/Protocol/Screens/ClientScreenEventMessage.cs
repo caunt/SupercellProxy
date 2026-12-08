@@ -9,28 +9,26 @@ namespace SupercellProxy.Networking.Protocol.Screens;
 /// <param name="Action">What happened to the element, <c>open</c> or <c>close</c>; the second field from release 1.73.81 on and the last one before it.</param>
 /// <param name="Screen">The screen the element belongs to, such as <c>Other_Farm</c> while visiting another farm.</param>
 /// <param name="Value">A var-int sent with the event whose meaning is not identified; the farm-visit and roadside shop events carry 0.</param>
-/// <param name="Element">The element that was opened or closed, such as <c>Farm</c> or <c>roadsideshop</c>; the last field from release 1.73.81 on.</param>
-public sealed record ClientScreenEventMessage(string Origin, string Action, string Screen, int Value, string Element)
+/// <param name="Element">The element that was opened or closed, such as <c>Farm</c> or <c>roadsideshop</c>; the last field in release 1.73.81.</param>
+/// <param name="ContentId">Id of the offer, pass or event the screen shows, such as a chain offer id or a time-limited offer's data id; release 1.74.99 added it, and events without such content carry 0.</param>
+/// <param name="DataGlobalIds">Global ids of the goods the screen is about, such as the missing items of the not-enough-resources popup; release 1.74.99 added it, and other events send an empty list.</param>
+/// <param name="Counts">The amount for each entry of <paramref name="DataGlobalIds"/>, in the same order, such as how many of each item are still missing; release 1.74.99 added it.</param>
+public sealed record ClientScreenEventMessage(string Origin,
+    string Action,
+    string Screen,
+    int Value,
+    string Element,
+    int ContentId = 0,
+    ReadOnlyMemory<int> DataGlobalIds = default,
+    ReadOnlyMemory<int> Counts = default)
     : CodecMessage<ClientScreenEventMessage>, ICodecProvider<ClientScreenEventMessage>
 {
     /// <inheritdoc />
-    public static ICodec<ClientScreenEventMessage> Codec { get; } = Codecs.Versioned(Release17381.Version,
-        Codecs.Composite(Codecs.Utf8String,
-            static message => message.Origin,
-            Codecs.Utf8String,
-            static message => message.Action,
-            Codecs.Utf8String,
-            static message => message.Screen,
-            Codecs.VarInt,
-            static message => message.Value,
-            Codecs.Utf8String,
-            static message => message.Element,
-            static (origin, action, screen, value, element) => new ClientScreenEventMessage(origin,
-                action,
-                screen,
-                value,
-                element)),
-        Codecs.Composite(Codecs.Utf8String,
+    /// <remarks>
+    /// Release 1.72.86 sends origin, value, screen, element and action; release 1.73.81 sends origin, action, screen, value and element; release
+    /// 1.74.99 sends origin, counts, value, element, content id, data ids, screen and action.
+    /// </remarks>
+    public static ICodec<ClientScreenEventMessage> Codec { get; } = Codecs.Versioned(Codecs.Composite(Codecs.Utf8String,
             static message => message.Origin,
             Codecs.VarInt,
             static message => message.Value,
@@ -44,5 +42,46 @@ public sealed record ClientScreenEventMessage(string Origin, string Action, stri
                 action,
                 screen,
                 value,
-                element)));
+                element)),
+        new ReleaseLayout<ClientScreenEventMessage>(Release17381.Version,
+            Codecs.Composite(Codecs.Utf8String,
+                static message => message.Origin,
+                Codecs.Utf8String,
+                static message => message.Action,
+                Codecs.Utf8String,
+                static message => message.Screen,
+                Codecs.VarInt,
+                static message => message.Value,
+                Codecs.Utf8String,
+                static message => message.Element,
+                static (origin, action, screen, value, element) => new ClientScreenEventMessage(origin,
+                    action,
+                    screen,
+                    value,
+                    element))),
+        new ReleaseLayout<ClientScreenEventMessage>(Release17499.Version,
+            Codecs.Composite(Codecs.Utf8String,
+                static message => message.Origin,
+                Codecs.Memory(Codecs.VarInt),
+                static message => message.Counts,
+                Codecs.VarInt,
+                static message => message.Value,
+                Codecs.Utf8String,
+                static message => message.Element,
+                Codecs.VarInt,
+                static message => message.ContentId,
+                Codecs.Memory(Codecs.VarInt),
+                static message => message.DataGlobalIds,
+                Codecs.Utf8String,
+                static message => message.Screen,
+                Codecs.Utf8String,
+                static message => message.Action,
+                static (origin, counts, value, element, contentId, dataGlobalIds, screen, action) => new ClientScreenEventMessage(origin,
+                    action,
+                    screen,
+                    value,
+                    element,
+                    contentId,
+                    dataGlobalIds,
+                    counts))));
 }
