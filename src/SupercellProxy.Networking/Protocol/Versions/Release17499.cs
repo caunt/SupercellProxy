@@ -350,7 +350,7 @@ internal static class Release17499
         [
             Message<BuyFromNewspaperAdvertisementMessage>(id: 15024),
             Message<ClaimAdvertisementRewardMessage>(id: 14730),
-            Message<ConfirmPopupActionMessage>(id: 19309),
+            Message<RequestFeaturingDesignsMessage>(id: 19309),
             Message<DecorationDesignMessage>(id: 26649),
             Message<RequestFarmTogetherReceivedInvitesMessage>(id: 10246),
             Message<RequestFarmTogetherSentInvitesMessage>(id: 10780),
@@ -399,7 +399,7 @@ internal static class Release17499
             Message<StreamEntryReactionRemovedMessage>(id: 23073),
             Message<UploadDecorationDesignMessage>(id: 19241),
             Message<VoteForDecorationDesignMessage>(id: 14925),
-            Message<FavouriteDecorationDesignMessage>(id: 13517),
+            Message<RequestDecorationDesignMessage>(id: 13517),
             Message<DismissVisitorOrderMessage>(id: 14933),
             Message<ClientScreenEventMessage>(id: 12410),
             Message<ReportSupercellIdAgeUnavailableMessage>(id: 14904),
