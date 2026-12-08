@@ -3,13 +3,16 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Visitors.Friendship;
 
-/// <summary>Claims a visitor friendship-track reward.</summary>
-/// <param name="RewardGlobalId">The reward data id.</param>
-public sealed record ClaimVisitorFriendshipRewardCommand(int RewardGlobalId) : CodecCommand<ClaimVisitorFriendshipRewardCommand>, ICommandCodecProvider<ClaimVisitorFriendshipRewardCommand>
+/// <summary>Claims the reward of a friendship level the friend reached without gifts (native execute 0x1004d4ed8).</summary>
+/// <param name="Level">The friendship level whose reward is claimed.</param>
+/// <param name="VisitorGlobalId">The friend's people data id.</param>
+public sealed record ClaimVisitorFriendshipRewardCommand(int Level, int VisitorGlobalId) : CodecCommand<ClaimVisitorFriendshipRewardCommand>, ICommandCodecProvider<ClaimVisitorFriendshipRewardCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<ClaimVisitorFriendshipRewardCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
-            static command => command.RewardGlobalId,
-            static rewardGlobalId => new ClaimVisitorFriendshipRewardCommand(rewardGlobalId)),
+            static command => command.Level,
+            Codecs.VarInt,
+            static command => command.VisitorGlobalId,
+            static (level, visitorGlobalId) => new ClaimVisitorFriendshipRewardCommand(level, visitorGlobalId)),
         CommandLayout.MetadataFirst);
 }
