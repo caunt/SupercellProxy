@@ -4,7 +4,6 @@ using SupercellProxy.Networking.Protocol.Animals;
 using SupercellProxy.Networking.Protocol.Avatars.Names;
 using SupercellProxy.Networking.Protocol.Balloons;
 using SupercellProxy.Networking.Protocol.Boats;
-using SupercellProxy.Networking.Protocol.Boats.Orders;
 using SupercellProxy.Networking.Protocol.Boats.States;
 using SupercellProxy.Networking.Protocol.Boosters.FreshBeats;
 using SupercellProxy.Networking.Protocol.Characters;
@@ -271,7 +270,7 @@ internal static class Release17499
             Command(RejectBoyOfferCommand.Codec, id: 831),
             Command(RemoveShopBadgesCommand.Codec, id: 1024),
             Command(ReportHayDayWrappedCommand.Codec, id: 918),
-            Command(RequestBoatOrderHelpCommand.Codec, id: 1021),
+            Command(ClaimPendingLevelRewardsCommand.Codec, id: 1021),
             Command(RequestJoinMapGameCommand.Codec, id: 913),
             Command(RequestLeaveMapGameCommand.Codec, id: 1187),
             Command(RequestNewspaperCommand.Codec, id: 1001),
@@ -318,7 +317,7 @@ internal static class Release17499
             Command(SwapNeighborhoodObjectTaskCommand.Codec, id: 1123),
             Command(SynchronizeServerTimeCommand.Codec, id: 562),
             Command(ToggleEventTypeLikeCommand.Codec, id: 511),
-            Command(UnlockProductionSlotCommand.Codec, id: 939),
+            Command(CancelQueuedProductionCommand.Codec, id: 939),
             Command(UnlockRoadsideStandCommand.Codec, id: 897),
             Command(UseConsumableCommand.Codec, id: 1115),
             Command(UseCountyFairLuckyTicketCommand.Codec, id: 593),

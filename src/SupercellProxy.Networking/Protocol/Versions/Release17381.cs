@@ -3,7 +3,6 @@ using SupercellProxy.Networking.Protocol.Animals;
 using SupercellProxy.Networking.Protocol.Avatars.Names;
 using SupercellProxy.Networking.Protocol.Balloons;
 using SupercellProxy.Networking.Protocol.Boats;
-using SupercellProxy.Networking.Protocol.Boats.Orders;
 using SupercellProxy.Networking.Protocol.Boats.States;
 using SupercellProxy.Networking.Protocol.Boosters.FreshBeats;
 using SupercellProxy.Networking.Protocol.Characters;
@@ -111,7 +110,7 @@ internal static class Release17381
         [
             Command(SpeedUpMolluscCommand.Codec, id: 395),
             Command(FarmPassPurchaseServerCommand.Codec, id: 396),
-            Command(UnlockProductionSlotCommand.Codec, id: 575),
+            Command(CancelQueuedProductionCommand.Codec, id: 575),
             Command(MarkChronosEventUserInterfaceOpenedCommand.Codec, id: 514),
             Command(MarkInstagramAdClickedCommand.Codec, id: 691),
             Command(MarkFacebookAdClickedCommand.Codec, id: 539),
@@ -218,7 +217,7 @@ internal static class Release17381
             Command(ClaimDecoStickerBookCollectionRewardCommand.Codec, id: 693),
             Command(ClaimDailyTaskPatchCommand.Codec, id: 507),
             Command(DismissVisitorOrderWithGiftCommand.Codec, id: 529),
-            Command(RequestBoatOrderHelpCommand.Codec, id: 669),
+            Command(ClaimPendingLevelRewardsCommand.Codec, id: 669),
             Command(UnlockRoadsideStandCommand.Codec, id: 513),
             Command(RefillKnitStreakCommand.Codec, id: 564),
             Command(ClaimMapGameEndRewardsCommand.Codec, id: 649),

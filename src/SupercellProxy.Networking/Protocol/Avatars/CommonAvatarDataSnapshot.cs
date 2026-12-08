@@ -17,6 +17,7 @@ using SupercellProxy.Networking.Protocol.Events.Derby;
 using SupercellProxy.Networking.Protocol.FarmPass;
 using SupercellProxy.Networking.Protocol.Fishing;
 using SupercellProxy.Networking.Protocol.Gifts;
+using SupercellProxy.Networking.Protocol.Inventory;
 using SupercellProxy.Networking.Protocol.MapGame;
 using SupercellProxy.Networking.Protocol.MiniPass;
 using SupercellProxy.Networking.Protocol.MovieTickets;
@@ -26,7 +27,6 @@ using SupercellProxy.Networking.Protocol.Newspapers;
 using SupercellProxy.Networking.Protocol.Orders;
 using SupercellProxy.Networking.Protocol.Production;
 using SupercellProxy.Networking.Protocol.Reengagement;
-using SupercellProxy.Networking.Protocol.RoadsideShops;
 using SupercellProxy.Networking.Protocol.Sanctuary;
 using SupercellProxy.Networking.Protocol.Tutorials;
 using SupercellProxy.Networking.Protocol.Visitors.Friendship;
@@ -152,10 +152,10 @@ public sealed record CommonAvatarDataSnapshot
     [JsonPropertyName("LogicReEngagementFlowManager")]
     public ReengagementFlowSnapshot? ReengagementFlow { get; init; }
 
-    /// <summary>Gets or sets the inventory-owned roadside listing cancellation history.</summary>
-    /// <value>The cancellation cooldown, cancellation count and opened mussel count read from the <c>LogicInventory</c> object, or <see langword="null"/> when the save has no such object.</value>
+    /// <summary>Gets or sets the avatar inventory's own saved values: cancellation counters, pending level rewards and mussel progress.</summary>
+    /// <value>The <c>LogicInventory</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("LogicInventory")]
-    public RoadsideCancellationSnapshot? RoadsideCancellation { get; init; }
+    public LogicInventorySnapshot? LogicInventory { get; init; }
 
     /// <summary>Gets or sets the saved energy manager: regenerating energy and consumables and their seen marks.</summary>
     /// <value>The manager read from the <c>EnergyManager</c> object, or <see langword="null"/> when the save has no such object.</value>
