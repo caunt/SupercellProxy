@@ -156,6 +156,7 @@
 ## [Hay Day](https://decrypt.day/app/id506627515)
 | Game version | Key version | Key                                                                |
 | ------------ | ----------- | ------------------------------------------------------------------ |
+| 1.74.99      | 45          | `25ACCCFEA3B7E8F3C79FEEDFBE1331D5257F3162CA70BB345DBB2EEBE6206D06` |
 | 1.73.89      | 44          | `0CC1ADB0E826774E1CE2A24A85943F1CF9307B49171EA9EF6E53DF7D861A127D` |
 | 1.73.81      | 44          | `0CC1ADB0E826774E1CE2A24A85943F1CF9307B49171EA9EF6E53DF7D861A127D` |
 | 1.72.86      | 43          | `0F4A7FEB2B680C32967CBC1F505D7E9C1A1293F609324FB594BB34EA81E51B2D` |
