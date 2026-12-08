@@ -93,6 +93,7 @@ using SupercellProxy.Networking.Protocol.Helpers.Boy;
 using SupercellProxy.Networking.Protocol.Homes;
 using SupercellProxy.Networking.Protocol.Homes.Details;
 using SupercellProxy.Networking.Protocol.Homes.Requests;
+using SupercellProxy.Networking.Protocol.Inventory.Revocations;
 using SupercellProxy.Networking.Protocol.Inventory;
 using SupercellProxy.Networking.Protocol.Inventory.Currency;
 using SupercellProxy.Networking.Protocol.Inventory.Shop;
@@ -415,8 +416,8 @@ internal static class Release17286
             Command(UpdateMapGameQuestProgressCommand.Codec, id: 302),
             Command(ClaimMapGameQuestRewardCommand.Codec, id: 303),
             Command(ProcessBoatCrateHelpServerCommand.Codec, id: 304),
-            Command(BirthdayHugsServerCommand.Codec, id: 305),
-            Command(SetBirthdayHugsEnabledCommand.Codec, id: 306),
+            Command(RevokeNoticeServerCommand.Codec, id: 305),
+            Command(AcknowledgeRevokeNoticeCommand.Codec, id: 306),
             Command(RoadsidePurchaseRejectedServerCommand.Codec, id: 309),
             Command(MapGameTaskCommand.ContractCodecs[MapGameTaskKind.CollectSanctuaryAnimal], id: 310),
             Command(MapGameTaskCommand.ContractCodecs[MapGameTaskKind.CollectGasStation], id: 312),
