@@ -1,3 +1,4 @@
+using SupercellProxy.Networking.Protocol.Events.Decoration.Album;
 using SupercellProxy.Networking.Protocol.Accounts.DeviceLinking;
 using SupercellProxy.Networking.Protocol.Advertisements;
 using SupercellProxy.Networking.Protocol.Animals;
@@ -256,7 +257,7 @@ internal static class Release17499
             Command(PlantFieldCommand.Codec, id: 892),
             Command(PlayMiniPassFinaleCommand.Codec, id: 977),
             Command(PostmanStateCommand.Codec, id: 585),
-            Command(PublishDecorationEventDesignCommand.Codec, id: 523),
+            Command(HideDecorationEventPhotoCommand.Codec, id: 523),
             Command(PurchaseLivestockAnimalCommand.Codec, id: 1175),
             Command(PurchaseRoadsideAdvertisementCreditCommand.Codec, id: 1122),
             Command(ReceiveCircusTrainCommand.Codec, id: 1156),

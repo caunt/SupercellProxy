@@ -1,3 +1,4 @@
+using SupercellProxy.Networking.Protocol.Events.Decoration.Album;
 using System.Text.Json.Serialization;
 
 using SupercellProxy.Networking.Protocol.Accounts.Rewards;
@@ -98,6 +99,11 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The voting league, likes and current candidate pair read from the <c>DecoEventVotingMgr</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("DecoEventVotingMgr")]
     public DecorationVotingSnapshot? DecorationVoting { get; init; }
+
+    /// <summary>Gets or sets the decoration event photo album.</summary>
+    /// <value>The pinned and hidden photos read from the <c>DecoEventPhotoAlbumManager</c> object, or <see langword="null"/> when the save has no such object.</value>
+    [JsonPropertyName("DecoEventPhotoAlbumManager")]
+    public DecorationPhotoAlbumSnapshot? DecorationPhotoAlbum { get; init; }
 
     /// <summary>Gets or sets the saved active derby task and its progress.</summary>
     /// <value>The derby task flags, goal counters and limits read from the <c>DerbyManager</c> object, or <see langword="null"/> when the save has no such object.</value>

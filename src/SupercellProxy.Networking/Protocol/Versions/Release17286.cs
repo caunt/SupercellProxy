@@ -1,3 +1,4 @@
+using SupercellProxy.Networking.Protocol.Events.Decoration.Album;
 using SupercellProxy.Networking.Protocol.Accounts;
 using SupercellProxy.Networking.Protocol.Accounts.Binding;
 using SupercellProxy.Networking.Protocol.Accounts.DeviceLinking;
@@ -505,7 +506,7 @@ internal static class Release17286
             Command(MarkCountyFairOpenedCommand.Codec, id: 522),
             Command(ClaimDecoStickerBookRewardCommand.Codec, id: 523),
             Command(ClearNeighborhoodDonationNotificationCommand.Codec, id: 524),
-            Command(PublishDecorationEventDesignCommand.Codec, id: 525),
+            Command(HideDecorationEventPhotoCommand.Codec, id: 525),
             Command(MarkMapGameCompletedQuestsSeenCommand.Codec, id: 526),
             Command(MarkEditModeIntroSeenCommand.Codec, id: 527),
             Command(RequestLeaveMapGameCommand.Codec, id: 529),
