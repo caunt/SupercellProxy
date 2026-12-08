@@ -344,7 +344,7 @@ internal static class Release17286
             Command(DiscardBoosterCommand.Codec, id: 213),
             Command(ExchangeBoosterCommand.Codec, id: 214),
             Command(DiscardPendingBoosterCommand.Codec, id: 215),
-            Command(BuyBoosterCommand.Codec, id: 216),
+            Command(KeepPendingBoosterCommand.Codec, id: 216),
             Command(CallSanctuaryAnimalsToHabitatCommand.Codec, id: 217),
             Command(FeedSanctuaryHabitatCommand.Codec, id: 218),
             Command(WakeSanctuaryAnimalCommand.Codec, id: 219),
