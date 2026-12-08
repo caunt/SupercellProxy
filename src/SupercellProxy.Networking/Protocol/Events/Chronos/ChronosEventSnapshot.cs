@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
+using SupercellProxy.Networking.Protocol.FarmTogether;
 
 using SupercellProxy.Networking.Protocol.Events.Tasks;
 
@@ -18,6 +19,12 @@ public sealed record ChronosEventSnapshot
     /// <value>The saved task list and per-task progress of the event's task board.</value>
     [JsonPropertyName("birthdayTasks")]
     public TaskEventSnapshot? BirthdayTasks { get; init; }
+
+    /// <summary>Gets or sets the player's Farm Together state, saved only for a Farm Together event (type 52).</summary>
+    /// <value>The team, points, basket and claims of the event; <see langword="null"/> for every other event type.</value>
+    [JsonPropertyName("farmTogether")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public FarmTogetherSnapshot? FarmTogether { get; init; }
 
     /// <summary>Gets or sets whether home-farm completion has already run for the event.</summary>
     /// <value><see langword="true"/> if the client already ran the event's end handling on the player's own farm (saved as <c>finishedAtHomeFarm</c>); otherwise, <see langword="false"/>.</value>
