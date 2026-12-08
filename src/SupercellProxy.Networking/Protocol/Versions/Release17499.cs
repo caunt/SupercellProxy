@@ -12,7 +12,6 @@ using SupercellProxy.Networking.Protocol.Consumables;
 using SupercellProxy.Networking.Protocol.Creatures;
 using SupercellProxy.Networking.Protocol.CropFields;
 using SupercellProxy.Networking.Protocol.Currency;
-using SupercellProxy.Networking.Protocol.Customization;
 using SupercellProxy.Networking.Protocol.DailyTasks;
 using SupercellProxy.Networking.Protocol.DecorationEvents;
 using SupercellProxy.Networking.Protocol.Decorations;
@@ -277,7 +276,7 @@ internal static class Release17499
             Command(RequestRoadsidePurchaseCommand.Codec, id: 940),
             Command(RerollAiRoadsideShopCommand.Codec, id: 644),
             Command(MarkDailyStreakTasksSeenCommand.Codec, id: 630),
-            Command(ResetCustomizationSelectionCommand.Codec, id: 894),
+            Command(MarkScidReminderShownCommand.Codec, id: 894),
             Command(ResetDerbyRewardsCommand.Codec, id: 663),
             Command(ResetWheelCarCommand.Codec, id: 723),
             Command(RespondToBoatTimeExtensionCommand.Codec, id: 579),

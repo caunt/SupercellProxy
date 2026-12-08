@@ -494,7 +494,7 @@ internal static class Release17286
             Command(PlayMiniPassFinaleCommand.Codec, id: 512),
             Command(ClaimReactivateDerbyTaskPerkCommand.Codec, id: 513),
             Command(PlantFieldCommand.Codec, id: 514),
-            Command(ResetCustomizationSelectionCommand.Codec, id: 515),
+            Command(MarkScidReminderShownCommand.Codec, id: 515),
             Command(CollectCalendarGiftCommand.Codec, id: 516),
             Command(ResetWheelCarCommand.Codec, id: 517),
             Command(CollectBuildingProductCommand.Codec, id: 518),

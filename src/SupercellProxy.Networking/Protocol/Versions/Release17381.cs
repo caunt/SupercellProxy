@@ -11,7 +11,6 @@ using SupercellProxy.Networking.Protocol.Consumables;
 using SupercellProxy.Networking.Protocol.Creatures;
 using SupercellProxy.Networking.Protocol.CropFields;
 using SupercellProxy.Networking.Protocol.Currency;
-using SupercellProxy.Networking.Protocol.Customization;
 using SupercellProxy.Networking.Protocol.DailyTasks;
 using SupercellProxy.Networking.Protocol.DecorationEvents;
 using SupercellProxy.Networking.Protocol.Decorations;
@@ -121,7 +120,7 @@ internal static class Release17381
             Command(PlayMiniPassFinaleCommand.Codec, id: 553),
             Command(ClaimReactivateDerbyTaskPerkCommand.Codec, id: 641),
             Command(PlantFieldCommand.Codec, id: 565),
-            Command(ResetCustomizationSelectionCommand.Codec, id: 562),
+            Command(MarkScidReminderShownCommand.Codec, id: 562),
             Command(CollectCalendarGiftCommand.Codec, id: 645),
             Command(ResetWheelCarCommand.Codec, id: 686),
             Command(CollectBuildingProductCommand.Codec, id: 534),
