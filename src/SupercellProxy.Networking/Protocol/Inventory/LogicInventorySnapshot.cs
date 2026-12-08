@@ -12,6 +12,11 @@ namespace SupercellProxy.Networking.Protocol.Inventory;
 /// </summary>
 public sealed record LogicInventorySnapshot : ExtensibleDocument
 {
+    /// <summary>Gets or sets when the player last dismissed the inactive-neighbourhood notice, in seconds of level time.</summary>
+    /// <value>A level time; native saves it only once set and treats a missing key as the moment the farm loads.</value>
+    [JsonPropertyName("neighborhoodInactiveDismissedTimestamp")]
+    public long? NeighborhoodInactiveDismissedTimestamp { get; init; }
+
     /// <summary>Gets or sets whether the edit-mode introduction has been shown.</summary>
     /// <value><see langword="true"/> if the player has seen the edit-mode introduction (saved as <c>eraseModeTutorialShown</c>, set by command 613); otherwise, <see langword="false"/>.</value>
     [JsonPropertyName("eraseModeTutorialShown")]

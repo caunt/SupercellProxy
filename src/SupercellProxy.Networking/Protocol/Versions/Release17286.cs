@@ -631,7 +631,7 @@ internal static class Release17286
             Command(CollectAllLettersCommand.Codec, id: 672),
             Command(AcknowledgeBoatCommand.Codec, id: 674),
             Command(CollectFruitCommand.Codec, id: 675),
-            Command(SynchronizeServerTimeCommand.Codec, id: 676),
+            Command(DismissInactiveNeighborhoodNoticeCommand.Codec, id: 676),
             Command(CollectTruckDeliveryRewardsCommand.Codec, id: 677),
             Command(CollectPostmanDeliveryCommand.Codec, id: 678),
             Command(ReportHayDayWrappedCommand.Codec, id: 679),

@@ -55,6 +55,7 @@ using SupercellProxy.Networking.Protocol.MapGame.Seen;
 using SupercellProxy.Networking.Protocol.MapGame.Tasks;
 using SupercellProxy.Networking.Protocol.MiniPass;
 using SupercellProxy.Networking.Protocol.MovieTickets;
+using SupercellProxy.Networking.Protocol.Neighborhoods.Membership;
 using SupercellProxy.Networking.Protocol.Neighborhoods;
 using SupercellProxy.Networking.Protocol.Neighborhoods.Chat;
 using SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
@@ -84,7 +85,6 @@ using SupercellProxy.Networking.Protocol.Settings.Preferences;
 using SupercellProxy.Networking.Protocol.ShopEvents;
 using SupercellProxy.Networking.Protocol.Surveys;
 using SupercellProxy.Networking.Protocol.Telemetry;
-using SupercellProxy.Networking.Protocol.Timing;
 using SupercellProxy.Networking.Protocol.Town.Circus;
 using SupercellProxy.Networking.Protocol.Town.Trains;
 using SupercellProxy.Networking.Protocol.Turns;
@@ -314,7 +314,7 @@ internal static class Release17499
             Command(SubmitDecorationEventDesignCommand.Codec, id: 664),
             Command(SubmitDecorationVoteCommand.Codec, id: 624),
             Command(SwapNeighborhoodObjectTaskCommand.Codec, id: 1123),
-            Command(SynchronizeServerTimeCommand.Codec, id: 562),
+            Command(DismissInactiveNeighborhoodNoticeCommand.Codec, id: 562),
             Command(ToggleEventTypeLikeCommand.Codec, id: 511),
             Command(CancelQueuedProductionCommand.Codec, id: 939),
             Command(UnlockRoadsideStandCommand.Codec, id: 897),

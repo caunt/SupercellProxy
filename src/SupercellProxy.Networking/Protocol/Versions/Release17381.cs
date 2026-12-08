@@ -56,6 +56,7 @@ using SupercellProxy.Networking.Protocol.MapGame.Seen;
 using SupercellProxy.Networking.Protocol.MapGame.Tasks;
 using SupercellProxy.Networking.Protocol.MiniPass;
 using SupercellProxy.Networking.Protocol.MovieTickets;
+using SupercellProxy.Networking.Protocol.Neighborhoods.Membership;
 using SupercellProxy.Networking.Protocol.Neighborhoods;
 using SupercellProxy.Networking.Protocol.Neighborhoods.Chat;
 using SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
@@ -84,7 +85,6 @@ using SupercellProxy.Networking.Protocol.Settings.Preferences;
 using SupercellProxy.Networking.Protocol.ShopEvents;
 using SupercellProxy.Networking.Protocol.Surveys;
 using SupercellProxy.Networking.Protocol.Telemetry;
-using SupercellProxy.Networking.Protocol.Timing;
 using SupercellProxy.Networking.Protocol.Town.Circus;
 using SupercellProxy.Networking.Protocol.Town.Trains;
 using SupercellProxy.Networking.Protocol.Turns;
@@ -257,7 +257,7 @@ internal static class Release17381
             Command(CollectAllLettersCommand.Codec, id: 501),
             Command(AcknowledgeBoatCommand.Codec, id: 600),
             Command(CollectFruitCommand.Codec, id: 511),
-            Command(SynchronizeServerTimeCommand.Codec, id: 543),
+            Command(DismissInactiveNeighborhoodNoticeCommand.Codec, id: 543),
             Command(CollectTruckDeliveryRewardsCommand.Codec, id: 528),
             Command(CollectPostmanDeliveryCommand.Codec, id: 643),
             Command(ReportHayDayWrappedCommand.Codec, id: 635),
