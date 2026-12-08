@@ -15,6 +15,11 @@ public sealed record DecorationEventDefinition
     [JsonPropertyName("voteBatchSize")]
     public int? VoteBatchSize { get; init; }
 
+    /// <summary>Gets or sets the diamond price of skipping a whole voting cooldown.</summary>
+    /// <value>The price saved as <c>skipCoolDownFullPrice</c>; a refill pays its share for the time left, or <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("skipCoolDownFullPrice")]
+    public int? SkipCooldownFullPrice { get; init; }
+
     /// <summary>Gets or sets the cooldown in seconds after exhausting a voting batch.</summary>
     /// <value>A duration in seconds (saved as <c>votingCoolDown</c>), or <see langword="null"/> when omitted.</value>
     [JsonPropertyName("votingCoolDown")]

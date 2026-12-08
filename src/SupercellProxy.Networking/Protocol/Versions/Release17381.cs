@@ -169,7 +169,7 @@ internal static class Release17381
             Command(ClaimSurveyRewardCommand.Codec, id: 642),
             Command(FulfillFarmVisitorOrderCommand.Codec, id: 610),
             Command(SelectBoatOrderCommand.Codec, id: 585),
-            Command(MarkDecorationVoteTooltipSeenCommand.Codec, id: 567),
+            Command(RefillDecorationVotesCommand.Codec, id: 567),
             Command(MarkVouchersHintSeenCommand.Codec, id: 607),
             Command(CreateRoadsideListingCommand.Codec, id: 533),
             Command(EditDecorationEventDesignCommand.Codec, id: 689),

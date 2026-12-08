@@ -225,7 +225,7 @@ internal static class Release17499
             Command(MarkDailyTasksSeenCommand.Codec, id: 1108),
             Command(MarkDecoStickerBookOpenedCommand.Codec, id: 975),
             Command(MarkDecorationEventSeenCommand.Codec, id: 815),
-            Command(MarkDecorationVoteTooltipSeenCommand.Codec, id: 1183),
+            Command(RefillDecorationVotesCommand.Codec, id: 1183),
             Command(MarkEditModeIntroSeenCommand.Codec, id: 613),
             Command(MarkEmotesSeenCommand.Codec, id: 679),
             Command(MarkEventBoardOfferSeenCommand.Codec, id: 957),
