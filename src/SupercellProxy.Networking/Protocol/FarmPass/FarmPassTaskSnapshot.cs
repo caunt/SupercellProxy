@@ -25,7 +25,18 @@ public sealed record FarmPassTaskSnapshot
     [JsonPropertyName("TaskDataId")]
     public int TaskDataId { get; init; }
 
-    /// <summary>Gets or sets the task's state: 0 for an open task; 2 for an extra weekly task still locked behind diamonds.</summary>
-    /// <value>The saved state code; other values are not identified.</value>
+    /// <summary>
+    /// Gets or sets the task's state: 0 an open task, 1 a thrown-away daily task waiting for its replacement, 2 an extra weekly goal still locked
+    /// behind diamonds, 3 such a goal once unlocked.
+    /// </summary>
+    /// <value>The saved state code.</value>
     public int TaskState { get; init; }
+
+    /// <summary>Gets or sets when a thrown-away daily task may be replaced, in Unix seconds; 0 once the wait was skipped.</summary>
+    /// <value>A Unix time that only state 1 uses.</value>
+    public int TaskTimestamp { get; init; }
+
+    /// <summary>Gets or sets the Farm Points the task pays instead of its row's; native leaves it unset for ordinary tasks.</summary>
+    /// <value>A Farm Point count, or 0 when the row's FarmPoints apply.</value>
+    public int PointsOverride { get; init; }
 }
