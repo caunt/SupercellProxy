@@ -20,4 +20,12 @@ public sealed record WorkbenchBuildingSnapshot : ExtensibleDocument
     /// <summary>Gets or sets the purchased perk states.</summary>
     /// <value>One entry per perk installed at one of the building's mastery levels; empty by default.</value>
     public ImmutableArray<WorkbenchPerkSnapshot> PerkStates { get; init; } = [];
+
+    /// <summary>Gets or sets how many products the building has finished.</summary>
+    /// <value>The saved <c>ProductsCompleted</c> count.</value>
+    public int ProductsCompleted { get; init; }
+
+    /// <summary>Gets or sets how many products the building has finished at its current mastery level.</summary>
+    /// <value>The saved <c>ProductsCompletedInLevel</c> count; a mastery level-up resets it to 0.</value>
+    public int ProductsCompletedInLevel { get; init; }
 }

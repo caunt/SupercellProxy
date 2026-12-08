@@ -3,7 +3,10 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Workbench;
 
-/// <summary>Buys a building mastery level with coins.</summary>
+/// <summary>
+/// Starts a building mastery level-up (execute 0x1004bb0c4): native pays the next level's coins and runs a level-up job; the level rises when
+/// the job's countdown ends or the client finishes it with diamonds.
+/// </summary>
 /// <param name="BuildingGlobalId">The building data id.</param>
 public sealed record BuyBuildingMasteryCommand(int BuildingGlobalId) : CodecCommand<BuyBuildingMasteryCommand>, ICommandCodecProvider<BuyBuildingMasteryCommand>
 {
