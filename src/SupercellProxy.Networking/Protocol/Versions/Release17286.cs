@@ -414,7 +414,7 @@ internal static class Release17286
             Command(CollectMapGamePiggyBankCommand.Codec, id: 299),
             Command(ClaimAccountLinkRewardCommand.Codec, id: 300),
             Command(UpdateMapGameQuestProgressCommand.Codec, id: 302),
-            Command(ClaimMapGameQuestRewardCommand.Codec, id: 303),
+            Command(CollectMapGamePawnNotificationCommand.Codec, id: 303),
             Command(ProcessBoatCrateHelpServerCommand.Codec, id: 304),
             Command(RevokeNoticeServerCommand.Codec, id: 305),
             Command(AcknowledgeRevokeNoticeCommand.Codec, id: 306),
