@@ -25,6 +25,7 @@ using SupercellProxy.Networking.Protocol.Events.ChainOffers.Chapters;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Shop;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Designs;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Gallery;
@@ -249,7 +250,7 @@ internal static class Release17381
             Command(AdvanceBoatStateCommand.Codec, id: 588),
             Command(MarkYarnPointsSeenCommand.Codec, id: 556),
             Command(BuyCropSeedsCommand.Codec, id: 542),
-            Command(SkipDecorationEventChallengeCommand.Codec, id: 620),
+            Command(BuyDecorationEventShopItemCommand.Codec, id: 620),
             Command(OpenCalendarGiftBoxCommand.Codec, id: 630),
             Command(AddShopBadgesCommand.Codec, id: 668),
             Command(CatchCreatureCommand.Codec, id: 563),

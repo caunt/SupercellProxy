@@ -13,6 +13,7 @@ using SupercellProxy.Networking.Protocol.Events.Calendar;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Shop;
 using SupercellProxy.Networking.Protocol.Events.Decoration.StickerBook;
 using SupercellProxy.Networking.Protocol.Events.Derby;
 using SupercellProxy.Networking.Protocol.FarmPass;
@@ -39,6 +40,11 @@ namespace SupercellProxy.Networking.Protocol.Avatars;
 /// </summary>
 public sealed record CommonAvatarDataSnapshot
 {
+    /// <summary>Gets or sets the decoration-event shops' purchase records.</summary>
+    /// <value>The <c>DecoEventShopMgr</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("DecoEventShopMgr")]
+    public DecorationShopManagerSnapshot? DecorationShop { get; init; }
+
     /// <summary>Gets or sets the account-link reward claims retained by the native offer manager.</summary>
     /// <value>The Hay Day Pop and Supercell ID reward flags read from the <c>LogicOfferManager</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("LogicOfferManager")]

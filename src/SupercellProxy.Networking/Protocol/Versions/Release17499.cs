@@ -26,6 +26,7 @@ using SupercellProxy.Networking.Protocol.Events.ChainOffers.Chapters;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
 using SupercellProxy.Networking.Protocol.Events.CountyFair;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Shop;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Designs;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Gallery;
@@ -297,7 +298,7 @@ internal static class Release17499
             Command(SetPlayerNameCommand.Codec, id: 787),
             Command(SetSupercellStorePromotionAllowedCommand.Codec, id: 1114),
             Command(SettleBoatTrackPointsCommand.Codec, id: 869),
-            Command(SkipDecorationEventChallengeCommand.Codec, id: 1132),
+            Command(BuyDecorationEventShopItemCommand.Codec, id: 1132),
             Command(SpawnBalloonCommand.Codec, id: 870),
             Command(SpeedUpBoatCommand.Codec, id: 582),
             Command(SpeedUpCountyFairRegenerationCommand.Codec, id: 563),
