@@ -2,30 +2,30 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.MapGame.Tasks;
 
-/// <summary>A number followed by Valley tasks, as carried by command 321.</summary>
+/// <summary>A Valley node and the tasks on it, as carried by command 321.</summary>
 public sealed record MapGameTaskList : ICodecProvider<MapGameTaskList>
 {
     /// <summary>Initializes a new instance of the <see cref="MapGameTaskList"/> record. Creates a list from its decoded fields.</summary>
-    /// <param name="unknown0">Leading number; its meaning is not identified.</param>
+    /// <param name="nodeId">The map node the tasks are on.</param>
     /// <param name="tasks">Tasks in the list.</param>
-    public MapGameTaskList(int unknown0, ReadOnlyMemory<MapGameTask> tasks)
+    public MapGameTaskList(int nodeId, ReadOnlyMemory<MapGameTask> tasks)
     {
-        Unknown0 = unknown0;
+        NodeId = nodeId;
         Tasks = tasks.ToArray();
     }
 
     /// <inheritdoc />
     public static ICodec<MapGameTaskList> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-        static list => list.Unknown0,
+        static list => list.NodeId,
         Codecs.Memory(MapGameTask.Codec),
         static list => list.Tasks,
-        static (unknown0, tasks) => new MapGameTaskList(unknown0, tasks));
+        static (nodeId, tasks) => new MapGameTaskList(nodeId, tasks));
+
+    /// <summary>Gets the map node the tasks are on.</summary>
+    /// <value>The node id at wire position 0; native checks it is the player's pawn's current node.</value>
+    public int NodeId { get; }
 
     /// <summary>Gets the tasks in the list.</summary>
-    /// <value>The tasks in wire order, read after <see cref="Unknown0"/>; empty when the list carries none.</value>
+    /// <value>The tasks in wire order, read after <see cref="NodeId"/>; empty when the list carries none.</value>
     public ReadOnlyMemory<MapGameTask> Tasks { get; }
-
-    /// <summary>Gets the leading number of the list; its meaning is not identified.</summary>
-    /// <value>A variable-length integer at wire position 0, kept so the list re-encodes unchanged.</value>
-    public int Unknown0 { get; }
 }

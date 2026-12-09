@@ -9,8 +9,8 @@ namespace SupercellProxy.Networking.Protocol.MapGame.Tasks;
 /// <param name="DeliveryNodeType">The delivery node type (native JSON <c>DeliveryNodeType</c>).</param>
 /// <param name="AnimalGlobalId">The sanctuary-animal definition.</param>
 /// <param name="Collected">Whether a pawn has collected the animal (native JSON <c>Started</c>).</param>
-/// <param name="EmoteVisible">Whether the animal's emote is visible (native JSON <c>EmoteVisible</c>).</param>
-/// <param name="Escaped">Whether the collected animal has escaped.</param>
+/// <param name="Escaped">Whether the collected animal has escaped (native JSON <c>Escaped</c>, payload +0xa); every native carried-animal check tests it.</param>
+/// <param name="EmoteVisible">Whether the animal's emote is visible (native JSON <c>EmoteVisible</c>, payload +9).</param>
 /// <param name="EscapeNodeId">The node selected for the escape.</param>
 /// <param name="EscapeCount">The retained wrapping escape counter.</param>
 /// <param name="CollectorId">The collecting pawn's avatar id.</param>
@@ -18,8 +18,8 @@ public sealed record MapGameSanctuaryAnimalTaskStatePayload(int Pickup,
     int DeliveryNodeType,
     int AnimalGlobalId,
     bool Collected,
-    bool EmoteVisible,
     bool Escaped,
+    bool EmoteVisible,
     int EscapeNodeId,
     int EscapeCount,
     LongId? CollectorId) : MapGameTaskStatePayload, ICodecProvider<MapGameSanctuaryAnimalTaskStatePayload>
@@ -39,21 +39,21 @@ public sealed record MapGameSanctuaryAnimalTaskStatePayload(int Pickup,
         Codecs.Boolean,
         static value => value.Collected,
         Codecs.Boolean,
-        static value => value.EmoteVisible,
-        Codecs.Boolean,
         static value => value.Escaped,
+        Codecs.Boolean,
+        static value => value.EmoteVisible,
         Codecs.VarInt,
         static value => value.EscapeNodeId,
         Codecs.VarInt,
         static value => value.EscapeCount,
         Codecs.OptionalLongId,
         static value => value.CollectorId,
-        static (pickup, deliveryNodeType, animalGlobalId, collected, emoteVisible, escaped, escapeNodeId, escapeCount, collectorId) => new MapGameSanctuaryAnimalTaskStatePayload(pickup,
+        static (pickup, deliveryNodeType, animalGlobalId, collected, escaped, emoteVisible, escapeNodeId, escapeCount, collectorId) => new MapGameSanctuaryAnimalTaskStatePayload(pickup,
             deliveryNodeType,
             animalGlobalId,
             collected,
-            emoteVisible,
             escaped,
+            emoteVisible,
             escapeNodeId,
             escapeCount,
             collectorId));

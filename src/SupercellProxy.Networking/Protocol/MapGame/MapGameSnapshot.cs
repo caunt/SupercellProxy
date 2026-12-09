@@ -1,3 +1,4 @@
+using SupercellProxy.Networking.Protocol.Events.BonusRounds;
 using SupercellProxy.Networking.Protocol.MapGame.Fuel;
 using SupercellProxy.Networking.Protocol.MapGame.Notifications;
 using SupercellProxy.Networking.Protocol.MapGame.Quests;
@@ -11,6 +12,11 @@ namespace SupercellProxy.Networking.Protocol.MapGame;
 /// <summary>Valley state saved with a home: the season it belongs to, the board, quests, shop, wallet and notifications.</summary>
 public sealed record MapGameSnapshot
 {
+    /// <summary>Gets or sets the Valley's scratch-card bonus rounds, opened by quest-progression milestones.</summary>
+    /// <value>The <c>BonusRoundManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("BonusRoundManager")]
+    public BonusRoundManagerSnapshot? BonusRoundManager { get; init; }
+
     /// <summary>Gets or sets the id of the live event of the Valley season the state belongs to; 0 when none.</summary>
     /// <value>The event id of the running Valley live event.</value>
     public int Event { get; init; }

@@ -429,7 +429,7 @@ internal static class Release17286
             Command(MapGameTaskCommand.ContractCodecs[MapGameTaskKind.PurchaseGasStation], id: 314),
             Command(FinishBonusRoundCommand.Codec, id: 316),
             Command(AdvanceBonusRoundCommand.Codec, id: 317),
-            Command(ClaimMapGameDailyQuestRewardCommand.Codec, id: 318),
+            Command(StartMapGameProgressionBonusRoundCommand.Codec, id: 318),
             Command(BuyBonusRoundContinueCommand.Codec, id: 319),
             Command(MapGamePawnTaskCommand.Codec, id: 321),
             Command(SetModularDecorationOptionsCommand.Codec, id: 322),
