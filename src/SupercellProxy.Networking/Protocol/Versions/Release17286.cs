@@ -159,6 +159,7 @@ using SupercellProxy.Networking.Protocol.SeasonalCollectibles;
 using SupercellProxy.Networking.Protocol.Settings;
 using SupercellProxy.Networking.Protocol.Settings.Ads;
 using SupercellProxy.Networking.Protocol.Settings.Preferences;
+using SupercellProxy.Networking.Protocol.ShopEvents.Offers;
 using SupercellProxy.Networking.Protocol.ShopEvents;
 using SupercellProxy.Networking.Protocol.ShopEvents.Purchases;
 using SupercellProxy.Networking.Protocol.SpeedUps;
@@ -481,8 +482,8 @@ internal static class Release17286
             Command(BoatCrateHelpedServerCommand.OwnHomeCodec, id: 387),
             Command(VisitedBoatHelpRequestServerCommand.Codec, id: 388),
             Command(BoatCrateHelpResponseServerCommand.Codec, id: 389),
-            Command(OpenHayDayWrappedCommand.Codec, id: 390),
-            Command(CloseHayDayWrappedCommand.Codec, id: 391),
+            Command(SetLastTargetedOfferCommand.Codec, id: 390),
+            Command(ClearLastTargetedOfferCommand.Codec, id: 391),
             Command(FarmPassSubscriptionStateServerCommand.Codec, id: 392),
             Command(UpgradeMolluscBedCommand.Codec, id: 394),
             Command(CancelQueuedProductionCommand.Codec, id: 501),

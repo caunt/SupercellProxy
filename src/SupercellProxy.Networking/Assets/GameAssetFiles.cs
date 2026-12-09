@@ -606,6 +606,9 @@ public static partial class GameAssetFiles
     /// <summary>Path of the Neighborhood Join Delays asset.</summary>
     public const string NeighborhoodJoinDelays = "data/neighborhood_join_delays.csv";
 
+    /// <summary>Path of the Neighborhood Member Rights asset.</summary>
+    public const string NeighborhoodMemberRights = "data/neighborhood_member_rights.csv";
+
     /// <summary>Path of the Neighborhood Object Perks asset.</summary>
     public const string NeighborhoodObjectPerks = "data/neighborhood_object_perks.csv";
 
