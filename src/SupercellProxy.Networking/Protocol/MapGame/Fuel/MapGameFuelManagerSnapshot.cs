@@ -13,6 +13,10 @@ public sealed record MapGameFuelManagerSnapshot
     /// <value>Global ids of today's sun-point task rows, paired by index with <see cref="Counters"/>. Empty by default.</value>
     public ImmutableArray<int> CurrentTasks { get; init; } = [];
 
+    /// <summary>Gets or sets the extra fuel the Farm Pass adds to each daily grant.</summary>
+    /// <value>The fuel amount of the active Farm Pass fuel perk when the grant started or the perk arrived; 0 without one.</value>
+    public int FarmPassFuelAmount { get; init; }
+
     /// <summary>Gets or sets a value indicating whether a Farm Pass fuel spin is available.</summary>
     /// <value><see langword="true"/> if the Farm Pass <c>ExtraFuelSpin</c> perk gave a spin today that is still unused; otherwise, <see langword="false"/>.</value>
     public bool FarmPassSpin { get; init; }
@@ -28,6 +32,10 @@ public sealed record MapGameFuelManagerSnapshot
     /// <summary>Gets or sets the retained fuel random seed.</summary>
     /// <value>A random generator state saved with the fuel wheel.</value>
     public int FuelRandomSeed { get; init; }
+
+    /// <summary>Gets or sets the Valley day whose free fuel was last granted.</summary>
+    /// <value>Days since 1970-01-01 counted from the Valley's daily reset hour; negative while the daily grant has not started.</value>
+    public int LastDailyFuelDay { get; init; } = -1;
 
     /// <summary>Gets or sets the next Valley sun-point task ids.</summary>
     /// <value>Task row global ids prepared for the day in <see cref="NextValidTasksDayIndex"/>. Empty by default.</value>
