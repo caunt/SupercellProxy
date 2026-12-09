@@ -414,7 +414,7 @@ internal static class Release17286
             Command(MapGameTaskCommand.ContractCodecs[MapGameTaskKind.FindSharedTaskChicken], id: 295),
             Command(BuyMapGameShopRewardCommand.Codec, id: 296),
             Command(MarkMapGameEventSeenCommand.Codec, id: 297),
-            Command(CollectMapGamePiggyBankCommand.Codec, id: 299),
+            Command(BankMapGameWalletCommand.Codec, id: 299),
             Command(ClaimAccountLinkRewardCommand.Codec, id: 300),
             Command(AddMapGameNotificationCommand.Codec, id: 302),
             Command(CollectMapGamePawnNotificationCommand.Codec, id: 303),
