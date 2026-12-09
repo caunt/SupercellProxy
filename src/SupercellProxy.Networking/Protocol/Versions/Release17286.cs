@@ -141,6 +141,7 @@ using SupercellProxy.Networking.Protocol.Orders.Remote;
 using SupercellProxy.Networking.Protocol.Pets;
 using SupercellProxy.Networking.Protocol.PrizeWheels;
 using SupercellProxy.Networking.Protocol.Production;
+using SupercellProxy.Networking.Protocol.Production.Mastery;
 using SupercellProxy.Networking.Protocol.Production.TimeCuts;
 using SupercellProxy.Networking.Protocol.Progression;
 using SupercellProxy.Networking.Protocol.Rankings;
@@ -250,7 +251,7 @@ internal static class Release17286
             Command(ExpandLandCommand.Codec, id: 90),
             Command(RequestBoatCrateHelpCommand.Codec, id: 91),
             Command(StoreGameObjectCommand.Codec, id: 93),
-            Command(SpeedUpProductionCommand.Codec, id: 96),
+            Command(CompleteBuildingMasteryStarCommand.Codec, id: 96),
             Command(BuyToolOfferCommand.Codec, id: 97),
             Command(PopBalloonCommand.Codec, id: 98),
             Command(BuyCashPackageCommand.Codec, id: 100),
