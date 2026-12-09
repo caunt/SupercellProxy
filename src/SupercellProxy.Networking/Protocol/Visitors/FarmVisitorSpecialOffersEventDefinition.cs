@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Events;
+
 namespace SupercellProxy.Networking.Protocol.Visitors;
 
 /// <summary>Special farm-visitor trades supplied by an active game event.</summary>
@@ -25,4 +27,9 @@ public sealed record FarmVisitorSpecialOffersEventDefinition
     /// <remarks>The flag defaults to <see langword="false"/>.</remarks>
     [JsonPropertyName("showOnlyOnce")]
     public bool ShowOnlyOnce { get; init; }
+
+    /// <summary>Gets or sets the level a player needs before the event starts for them.</summary>
+    /// <value>Saved as <c>requirements</c>; <see langword="null"/> when the event has no requirement.</value>
+    [JsonPropertyName("requirements")]
+    public EventLevelRequirements? Requirements { get; init; }
 }

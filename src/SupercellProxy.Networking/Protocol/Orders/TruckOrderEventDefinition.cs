@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Events;
+
 namespace SupercellProxy.Networking.Protocol.Orders;
 
 /// <summary>Defines native truck-order generation and delivery event settings.</summary>
@@ -57,6 +59,19 @@ public sealed record TruckOrderEventDefinition
     /// <value>Saved as <c>seasonalCurrency</c>; a seasonal currency row name, or <see langword="null"/> or empty when the event pays none.</value>
     [JsonPropertyName("seasonalCurrency")]
     public string? SeasonalCurrency { get; init; }
+
+    /// <summary>Gets or sets the chance that a generated order swaps one of its goods for a seasonal good.</summary>
+    /// <value>
+    /// Saved as <c>seasonalGoodsChance</c>; a percentage, 0 when the event omits it. At 0 the seasonal goods join the goods an order is
+    /// drawn from instead.
+    /// </value>
+    [JsonPropertyName("seasonalGoodsChance")]
+    public int SeasonalGoodsChance { get; init; }
+
+    /// <summary>Gets or sets the level a player needs before the event starts for them.</summary>
+    /// <value>Saved as <c>requirements</c>; <see langword="null"/> when the event has no requirement.</value>
+    [JsonPropertyName("requirements")]
+    public EventLevelRequirements? Requirements { get; init; }
 
     /// <summary>Gets or sets the explicit seasonal quantity.</summary>
     /// <value>
