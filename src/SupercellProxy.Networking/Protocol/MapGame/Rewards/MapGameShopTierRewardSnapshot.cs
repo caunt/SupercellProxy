@@ -26,6 +26,13 @@ public sealed record MapGameShopTierRewardSnapshot
     [JsonPropertyName("rewardTitle")]
     public string? Title { get; init; }
 
+    /// <summary>Gets or sets the offer's row in mapgame_shop_rewards.csv.</summary>
+    /// <value>The row's global id, saved as <c>shopRewardGlobalId</c>; 0 for an offer without a row. When set, native reads the
+    /// offer's goods and prices from the row's Reward/Amount and Coin/Price columns and not from <see cref="Rewards"/> and
+    /// <see cref="Prices"/>.</value>
+    [JsonPropertyName("shopRewardGlobalId")]
+    public int ShopRewardGlobalId { get; init; }
+
     /// <summary>Gets or sets the ordered token prices.</summary>
     /// <value>Valley coin ids and amounts the offer costs, in definition order; empty by default.</value>
     [JsonPropertyName("prices")]

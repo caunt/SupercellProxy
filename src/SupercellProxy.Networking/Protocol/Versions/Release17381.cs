@@ -55,6 +55,7 @@ using SupercellProxy.Networking.Protocol.Mail;
 using SupercellProxy.Networking.Protocol.MapGame.Animals;
 using SupercellProxy.Networking.Protocol.MapGame.Membership;
 using SupercellProxy.Networking.Protocol.MapGame.Seen;
+using SupercellProxy.Networking.Protocol.MapGame.Wallets;
 using SupercellProxy.Networking.Protocol.MapGame.Tasks;
 using SupercellProxy.Networking.Protocol.MiniPass;
 using SupercellProxy.Networking.Protocol.MovieTickets;
@@ -222,7 +223,7 @@ internal static class Release17381
             Command(ClaimPendingLevelRewardsCommand.Codec, id: 669),
             Command(UnlockRoadsideStandCommand.Codec, id: 513),
             Command(BuyDailyTaskPatchesCommand.Codec, id: 564),
-            Command(ClaimMapGameEndRewardsCommand.Codec, id: 649),
+            Command(BreakMapGamePiggyBankCommand.Codec, id: 649),
             Command(FillBoatCrateCommand.Codec, id: 551),
             Command(MarkWeiboAdClickedCommand.Codec, id: 540),
             Command(SetNeighborhoodObjectLeaderboardScoresCommand.Codec, id: 679),

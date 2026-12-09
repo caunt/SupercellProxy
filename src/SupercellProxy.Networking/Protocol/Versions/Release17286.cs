@@ -597,7 +597,7 @@ internal static class Release17286
             Command(ClaimPendingLevelRewardsCommand.Codec, id: 630),
             Command(UnlockRoadsideStandCommand.Codec, id: 631),
             Command(BuyDailyTaskPatchesCommand.Codec, id: 632),
-            Command(ClaimMapGameEndRewardsCommand.Codec, id: 633),
+            Command(BreakMapGamePiggyBankCommand.Codec, id: 633),
             Command(FillBoatCrateCommand.Codec, id: 634),
             Command(MarkWeiboAdClickedCommand.Codec, id: 635),
             Command(SetNeighborhoodObjectLeaderboardScoresCommand.Codec, id: 636),

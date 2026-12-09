@@ -2,37 +2,37 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.MapGame.Rewards;
 
-/// <summary>A reward bought in the Valley shop, with what it cost and what it gives.</summary>
-/// <param name="RewardGlobalId">Global id of the shop reward's table entry.</param>
-/// <param name="Price">Price of the reward in the shop.</param>
-/// <param name="Amount">How many of the reward were bought.</param>
-/// <param name="Costs">Resources the purchase spends.</param>
-/// <param name="Rewards">Resources the purchase gives.</param>
-/// <param name="RewardSetName">Name of the reward set the contents were drawn from; <see langword="null"/> when none.</param>
-public sealed record MapGameShopPurchase(int RewardGlobalId,
-    int Price,
-    int Amount,
-    ReadOnlyMemory<MapGameShopGood> Costs,
+/// <summary>A Valley shop offer as the client sends it to buy it (decode 0x1005ecbcc), the wire form of a saved offer.</summary>
+/// <param name="ShopRewardGlobalId">The offer's row in mapgame_shop_rewards.csv; 0 for an offer without a row.</param>
+/// <param name="Tier">The offer's tier: 1 for an ordinary daily offer, 2 for an exclusive one.</param>
+/// <param name="UnlockDay">The shop day of an ordinary offer; -1 for an exclusive one.</param>
+/// <param name="Rewards">The goods the offer gives; native reads the row's Reward/Amount columns instead when the row is set.</param>
+/// <param name="Prices">The Valley coins the offer costs; native reads the row's Coin/Price columns instead when the row is set.</param>
+/// <param name="Title">The offer's title text id; <see langword="null"/> when none.</param>
+public sealed record MapGameShopPurchase(int ShopRewardGlobalId,
+    int Tier,
+    int UnlockDay,
     ReadOnlyMemory<MapGameShopGood> Rewards,
-    string? RewardSetName) : ICodecProvider<MapGameShopPurchase>
+    ReadOnlyMemory<MapGameShopGood> Prices,
+    string? Title) : ICodecProvider<MapGameShopPurchase>
 {
     /// <inheritdoc />
     public static ICodec<MapGameShopPurchase> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-        static value => value.RewardGlobalId,
+        static value => value.ShopRewardGlobalId,
         Codecs.VarInt,
-        static value => value.Price,
+        static value => value.Tier,
         Codecs.VarInt,
-        static value => value.Amount,
-        Codecs.Memory(MapGameShopGood.Codec),
-        static value => value.Costs,
+        static value => value.UnlockDay,
         Codecs.Memory(MapGameShopGood.Codec),
         static value => value.Rewards,
+        Codecs.Memory(MapGameShopGood.Codec),
+        static value => value.Prices,
         Codecs.OptionalUtf8String,
-        static value => value.RewardSetName,
-        static (rewardGlobalId, price, amount, costs, rewards, rewardSetName) => new MapGameShopPurchase(rewardGlobalId,
-            price,
-            amount,
-            costs,
+        static value => value.Title,
+        static (shopRewardGlobalId, tier, unlockDay, rewards, prices, title) => new MapGameShopPurchase(shopRewardGlobalId,
+            tier,
+            unlockDay,
             rewards,
-            rewardSetName));
+            prices,
+            title));
 }

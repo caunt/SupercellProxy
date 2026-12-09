@@ -3,10 +3,10 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.MapGame.Rewards;
 
-/// <summary>Buys a reward from the valley shop.</summary>
-/// <param name="MapGameId">Id of the Valley board whose shop is used.</param>
-/// <param name="RewardIndex">Position of the bought reward in the shop.</param>
-/// <param name="Reward">The bought reward with its price and contents; <see langword="null"/> when not sent.</param>
+/// <summary>Buys an offer from a Valley game's shop with that game's wallet (execute 0x1004d0214).</summary>
+/// <param name="MapGameId">Id of the Valley game whose shop and wallet are used.</param>
+/// <param name="RewardIndex">The shop day of an ordinary offer (the key of its tier-1 group); -1 for an exclusive offer.</param>
+/// <param name="Reward">The offer as the client shows it, matched against the shop's offers; <see langword="null"/> when not sent.</param>
 /// <param name="Promotion">Promotion box sent with the purchase; <see langword="null"/> when there is none.</param>
 public sealed record BuyMapGameShopRewardCommand(LongId MapGameId, int RewardIndex, MapGameShopPurchase? Reward, MapGameShopPromotion? Promotion) : CodecCommand<BuyMapGameShopRewardCommand>, ICommandCodecProvider<BuyMapGameShopRewardCommand>
 {

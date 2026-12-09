@@ -54,6 +54,7 @@ using SupercellProxy.Networking.Protocol.Mail;
 using SupercellProxy.Networking.Protocol.MapGame.Animals;
 using SupercellProxy.Networking.Protocol.MapGame.Membership;
 using SupercellProxy.Networking.Protocol.MapGame.Seen;
+using SupercellProxy.Networking.Protocol.MapGame.Wallets;
 using SupercellProxy.Networking.Protocol.MapGame.Tasks;
 using SupercellProxy.Networking.Protocol.MiniPass;
 using SupercellProxy.Networking.Protocol.MovieTickets;
@@ -163,7 +164,7 @@ internal static class Release17499
             Command(ClaimFarmPassLoopRewardCommand.Codec, id: 1192),
             Command(ClaimFreeDiamondsCommand.Codec, id: 659),
             Command(CollectMapGameDailyQuestChickenCommand.Codec, id: 873),
-            Command(ClaimMapGameEndRewardsCommand.Codec, id: 838),
+            Command(BreakMapGamePiggyBankCommand.Codec, id: 838),
             Command(ClaimMapGameFuelPrizeCommand.Codec, id: 844),
             Command(ClaimMiniPassRewardCommand.Codec, id: 917),
             Command(ClaimNeighborhoodObjectRewardCommand.Codec, id: 583),
