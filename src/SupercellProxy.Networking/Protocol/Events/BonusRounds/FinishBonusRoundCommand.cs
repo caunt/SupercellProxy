@@ -3,21 +3,27 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Events.BonusRounds;
 
-/// <summary>Finishes the current bonus round, optionally moving its rewards to the piggy bank.</summary>
-/// <param name="RoundId">The bonus round id.</param>
-/// <param name="ToPiggyBank">Whether the rewards go to the piggy bank.</param>
-/// <param name="Round">The finished round number.</param>
-/// <param name="EventId">The event that owns the bonus round.</param>
-public sealed record FinishBonusRoundCommand(int RoundId, bool ToPiggyBank, int Round, int EventId) : CodecCommand<FinishBonusRoundCommand>, ICommandCodecProvider<FinishBonusRoundCommand>
+/// <summary>
+/// Finishes a scratch-card bonus round (execute 0x1004bdc70): when collecting, native grants every revealed prize of every round, then marks
+/// the bonus round claimed.
+/// </summary>
+/// <param name="BonusRoundId">The bonus round's id in its manager.</param>
+/// <param name="CollectRewards">Whether the revealed prizes are granted; native refuses collecting after an unpaid bomb or with no prize.</param>
+/// <param name="Kind">The bonus round's host: 0 the Valley, 1 a County Fair, 2 a task event.</param>
+/// <param name="EventId">The live event of the bonus round's host; the Valley ignores it.</param>
+public sealed record FinishBonusRoundCommand(int BonusRoundId, bool CollectRewards, int Kind, int EventId) : CodecCommand<FinishBonusRoundCommand>, ICommandCodecProvider<FinishBonusRoundCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<FinishBonusRoundCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
-        static command => command.RoundId,
+        static command => command.BonusRoundId,
         Codecs.Boolean,
-        static command => command.ToPiggyBank,
+        static command => command.CollectRewards,
         Codecs.VarInt,
-        static command => command.Round,
+        static command => command.Kind,
         Codecs.VarInt,
         static command => command.EventId,
-        static (roundId, toPiggyBank, round, eventId) => new FinishBonusRoundCommand(roundId, toPiggyBank, round, eventId)));
+        static (bonusRoundId, collectRewards, kind, eventId) => new FinishBonusRoundCommand(bonusRoundId,
+            collectRewards,
+            kind,
+            eventId)));
 }

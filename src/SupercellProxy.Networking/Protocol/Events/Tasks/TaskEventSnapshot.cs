@@ -1,3 +1,5 @@
+using SupercellProxy.Networking.Protocol.Events.BonusRounds;
+
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
@@ -8,6 +10,11 @@ namespace SupercellProxy.Networking.Protocol.Events.Tasks;
 /// </summary>
 public sealed record TaskEventSnapshot
 {
+    /// <summary>Gets or sets the scratch-card bonus rounds the event's rewards opened.</summary>
+    /// <value>The <c>bonusRoundManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("bonusRoundManager")]
+    public BonusRoundManagerSnapshot? BonusRoundManager { get; init; }
+
     /// <summary>
     /// Gets or sets the number of tasks finished today, collected or replaced.
     /// </summary>
