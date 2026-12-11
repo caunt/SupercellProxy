@@ -29,6 +29,7 @@ using SupercellProxy.Networking.Protocol.Newspapers;
 using SupercellProxy.Networking.Protocol.Orders;
 using SupercellProxy.Networking.Protocol.Production;
 using SupercellProxy.Networking.Protocol.Reengagement;
+using SupercellProxy.Networking.Protocol.RoadsideShops.AiShop;
 using SupercellProxy.Networking.Protocol.Sanctuary;
 using SupercellProxy.Networking.Protocol.Tutorials;
 using SupercellProxy.Networking.Protocol.Visitors.Friendship;
@@ -49,6 +50,11 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The Hay Day Pop and Supercell ID reward flags read from the <c>LogicOfferManager</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("LogicOfferManager")]
     public AccountLinkRewardsSnapshot? AccountLinkRewards { get; init; }
+
+    /// <summary>Gets or sets Greg's roadside shop: its stands and the rerolls bought today.</summary>
+    /// <value>The <c>AIRoadsideShopManager</c> object, or <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("AIRoadsideShopManager")]
+    public AiRoadsideShopManagerSnapshot? AiRoadsideShop { get; init; }
 
     /// <summary>Gets or sets the retained boat difficulty pool.</summary>
     /// <value>The difficulty pool and its daily reset time read from the <c>BoatOrderManager</c> object, or <see langword="null"/> when the save has no such object.</value>
