@@ -21,6 +21,11 @@ public sealed record PendingDecisionBoxSnapshot
     /// <remarks>The flag defaults to <see langword="false"/>, under which the reward counts as earned currency.</remarks>
     public bool Paid { get; init; }
 
+    /// <summary>Gets or sets the seed the box was given with.</summary>
+    /// <value>The source's seed with the box's index among the boxes given together in bits 16 and up, saved as <c>RewardSeed</c>; 0 by
+    /// default.</value>
+    public int RewardSeed { get; init; }
+
     /// <summary>Gets or sets the native acquisition reason carried by this reward.</summary>
     /// <value>The numeric reward reason the picked reward is granted with, such as the order-track or chain-offer reason; 0 by default.</value>
     public int SourceTag { get; init; }

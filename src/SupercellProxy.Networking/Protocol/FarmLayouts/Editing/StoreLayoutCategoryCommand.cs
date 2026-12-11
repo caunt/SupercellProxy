@@ -1,7 +1,7 @@
 using SupercellProxy.Networking.Protocol.Commands;
 using SupercellProxy.Networking.Protocol.Serialization;
 
-namespace SupercellProxy.Networking.Protocol.FarmLayouts;
+namespace SupercellProxy.Networking.Protocol.FarmLayouts.Editing;
 
 /// <summary>Moves every edit-mode object of one category into storage.</summary>
 /// <param name="Category">The object category moved into storage.</param>

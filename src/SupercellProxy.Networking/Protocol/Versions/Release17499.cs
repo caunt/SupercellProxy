@@ -37,6 +37,7 @@ using SupercellProxy.Networking.Protocol.Events.Derby.Commands.Rewards;
 using SupercellProxy.Networking.Protocol.Events.Tasks;
 using SupercellProxy.Networking.Protocol.Events.Wrapped;
 using SupercellProxy.Networking.Protocol.FarmLayouts;
+using SupercellProxy.Networking.Protocol.FarmLayouts.Editing;
 using SupercellProxy.Networking.Protocol.FarmLayouts.Names;
 using SupercellProxy.Networking.Protocol.FarmPass.Rewards;
 using SupercellProxy.Networking.Protocol.FarmPass.Seen;
@@ -85,7 +86,6 @@ using SupercellProxy.Networking.Protocol.Screens;
 using SupercellProxy.Networking.Protocol.Settings;
 using SupercellProxy.Networking.Protocol.Settings.Ads;
 using SupercellProxy.Networking.Protocol.Settings.Preferences;
-using SupercellProxy.Networking.Protocol.ShopEvents;
 using SupercellProxy.Networking.Protocol.Surveys;
 using SupercellProxy.Networking.Protocol.Telemetry;
 using SupercellProxy.Networking.Protocol.Town.Circus;
@@ -267,7 +267,7 @@ internal static class Release17499
             Command(BuyDailyTaskPatchesCommand.Codec, id: 741),
             Command(RefreshBoatOrdersCommand.Codec, id: 614),
             Command(ClaimReactivateDerbyTaskPerkCommand.Codec, id: 830),
-            Command(RefreshShopBadgesCommand.Codec, id: 946),
+            Command(RestoreStoredLayoutObjectsCommand.Codec, id: 946),
             Command(RefreshTruckOrderCommand.Codec, id: 919),
             Command(RejectBoyOfferCommand.Codec, id: 831),
             Command(RemoveShopBadgesCommand.Codec, id: 1024),

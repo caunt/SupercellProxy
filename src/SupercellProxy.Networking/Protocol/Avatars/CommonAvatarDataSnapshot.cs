@@ -17,6 +17,7 @@ using SupercellProxy.Networking.Protocol.Events.Decoration.Shop;
 using SupercellProxy.Networking.Protocol.Events.Decoration.StickerBook;
 using SupercellProxy.Networking.Protocol.Events.Derby;
 using SupercellProxy.Networking.Protocol.FarmPass;
+using SupercellProxy.Networking.Protocol.FarmPass.Season;
 using SupercellProxy.Networking.Protocol.Fishing;
 using SupercellProxy.Networking.Protocol.Gifts;
 using SupercellProxy.Networking.Protocol.Inventory;
@@ -55,6 +56,10 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The <c>AIRoadsideShopManager</c> object, or <see langword="null"/> when the save has none.</value>
     [JsonPropertyName("AIRoadsideShopManager")]
     public AiRoadsideShopManagerSnapshot? AiRoadsideShop { get; init; }
+
+    /// <summary>Gets or sets the web subscription months the server reported.</summary>
+    /// <value>The <c>SubscriptionManager</c> object, or <see langword="null"/> when the save has none.</value>
+    public SubscriptionManagerSnapshot? SubscriptionManager { get; init; }
 
     /// <summary>Gets or sets the retained boat difficulty pool.</summary>
     /// <value>The difficulty pool and its daily reset time read from the <c>BoatOrderManager</c> object, or <see langword="null"/> when the save has no such object.</value>

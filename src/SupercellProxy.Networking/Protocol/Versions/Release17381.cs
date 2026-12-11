@@ -36,6 +36,7 @@ using SupercellProxy.Networking.Protocol.Events.Derby.Commands.Rewards;
 using SupercellProxy.Networking.Protocol.Events.Tasks;
 using SupercellProxy.Networking.Protocol.Events.Wrapped;
 using SupercellProxy.Networking.Protocol.FarmLayouts;
+using SupercellProxy.Networking.Protocol.FarmLayouts.Editing;
 using SupercellProxy.Networking.Protocol.FarmLayouts.Names;
 using SupercellProxy.Networking.Protocol.FarmPass.Rewards;
 using SupercellProxy.Networking.Protocol.FarmPass.Season;
@@ -85,7 +86,6 @@ using SupercellProxy.Networking.Protocol.Screens;
 using SupercellProxy.Networking.Protocol.Settings;
 using SupercellProxy.Networking.Protocol.Settings.Ads;
 using SupercellProxy.Networking.Protocol.Settings.Preferences;
-using SupercellProxy.Networking.Protocol.ShopEvents;
 using SupercellProxy.Networking.Protocol.Surveys;
 using SupercellProxy.Networking.Protocol.Telemetry;
 using SupercellProxy.Networking.Protocol.Town.Circus;
@@ -264,7 +264,7 @@ internal static class Release17381
             Command(CollectTruckDeliveryRewardsCommand.Codec, id: 528),
             Command(CollectPostmanDeliveryCommand.Codec, id: 643),
             Command(ReportHayDayWrappedCommand.Codec, id: 635),
-            Command(RefreshShopBadgesCommand.Codec, id: 690),
+            Command(RestoreStoredLayoutObjectsCommand.Codec, id: 690),
             Command(EnterEditModeCommand.Codec, id: 573),
             Command(MarkTermsOfServiceSeenCommand.Codec, id: 683),
             Command(AdvanceReengagementFlowCommand.Codec, id: 555),

@@ -12,4 +12,9 @@ public sealed record FarmLayoutsSnapshot : ExtensibleDocument
     /// <value>Up to five layout documents in slot order, each kept as its raw JSON; empty when the player has saved no layout.</value>
     [JsonPropertyName("Layouts")]
     public ImmutableArray<EncodedDocumentValue?> Layouts { get; init; } = [];
+
+    /// <summary>Gets or sets the unfinished edit the game can recover.</summary>
+    /// <value>The <c>RecoveredLayout</c> object, written while a layout is edited; <see langword="null"/> when there is nothing to recover.</value>
+    [JsonPropertyName("RecoveredLayout")]
+    public RecoveredLayoutSnapshot? RecoveredLayout { get; init; }
 }

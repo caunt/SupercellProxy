@@ -64,6 +64,7 @@ using SupercellProxy.Networking.Protocol.Events.TradingSeasons;
 using SupercellProxy.Networking.Protocol.Events.Wrapped;
 using SupercellProxy.Networking.Protocol.Expansion;
 using SupercellProxy.Networking.Protocol.FarmLayouts;
+using SupercellProxy.Networking.Protocol.FarmLayouts.Editing;
 using SupercellProxy.Networking.Protocol.FarmLayouts.Names;
 using SupercellProxy.Networking.Protocol.FarmPass;
 using SupercellProxy.Networking.Protocol.FarmPass.Rewards;
@@ -639,7 +640,7 @@ internal static class Release17286
             Command(CollectTruckDeliveryRewardsCommand.Codec, id: 677),
             Command(CollectPostmanDeliveryCommand.Codec, id: 678),
             Command(ReportHayDayWrappedCommand.Codec, id: 679),
-            Command(RefreshShopBadgesCommand.Codec, id: 681),
+            Command(RestoreStoredLayoutObjectsCommand.Codec, id: 681),
             Command(EnterEditModeCommand.Codec, id: 682),
             Command(MarkTermsOfServiceSeenCommand.Codec, id: 546),
             Command(AdvanceReengagementFlowCommand.Codec, id: 684),

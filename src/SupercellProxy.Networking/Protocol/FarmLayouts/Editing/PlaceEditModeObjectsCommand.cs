@@ -1,7 +1,7 @@
 using SupercellProxy.Networking.Protocol.Commands;
 using SupercellProxy.Networking.Protocol.Serialization;
 
-namespace SupercellProxy.Networking.Protocol.FarmLayouts;
+namespace SupercellProxy.Networking.Protocol.FarmLayouts.Editing;
 
 /// <summary>Places objects from edit mode storage.</summary>
 /// <param name="ObjectGlobalIds">Game object ids of the stored objects to put back on the farm.</param>

@@ -31,6 +31,39 @@ public sealed record FarmPassSeasonSnapshot
     [JsonPropertyName("levels")]
     public ImmutableArray<FarmPassLevelSnapshot> Levels { get; init; } = [];
 
+    /// <summary>Gets or sets the looping rewards claimed so far.</summary>
+    /// <value>The count saved as <c>LoopingRewardsClaimed</c>; a claim is refused once it reaches <see cref="LoopingRewardsEarned"/>.</value>
+    [JsonPropertyName("LoopingRewardsClaimed")]
+    public int LoopingRewardsClaimed { get; init; }
+
+    /// <summary>Gets or sets the looping rewards earned with points past the last level.</summary>
+    /// <value>The count saved as <c>LoopingRewardsEarned</c>; each one takes the next of the event's looping point requirements.</value>
+    [JsonPropertyName("LoopingRewardsEarned")]
+    public int LoopingRewardsEarned { get; init; }
+
+    /// <summary>Gets or sets the season points the next looping reward is counted from.</summary>
+    /// <value>The points saved as <c>LoopingRewardStartPoints</c>: the season total plus every requirement already met.</value>
+    [JsonPropertyName("LoopingRewardStartPoints")]
+    public int LoopingRewardStartPoints { get; init; }
+
+    /// <summary>Gets or sets the looping rewards the next pick skips.</summary>
+    /// <value>Names of farm_pass_loop_rewards rows saved as <c>LoopingRewardKnockoutNames</c>; the list empties once it would leave nothing
+    /// to pick. Empty when the save omits it.</value>
+    [JsonPropertyName("LoopingRewardKnockoutNames")]
+    public ImmutableArray<string> LoopingRewardKnockoutNames { get; init; } = [];
+
+    /// <summary>Gets or sets the looping rewards claimed this season, one entry per row.</summary>
+    /// <value>Names of farm_pass_loop_rewards rows saved as <c>LoopingRewardSeasonClaimNames</c>, in the order of
+    /// <see cref="LoopingRewardSeasonClaimCounts"/>; empty when the save omits it.</value>
+    [JsonPropertyName("LoopingRewardSeasonClaimNames")]
+    public ImmutableArray<string> LoopingRewardSeasonClaimNames { get; init; } = [];
+
+    /// <summary>Gets or sets how often each row of <see cref="LoopingRewardSeasonClaimNames"/> was claimed this season.</summary>
+    /// <value>Counts saved as <c>LoopingRewardSeasonClaimCounts</c>; a row stops being picked once its count reaches its SeasonMax. Empty when
+    /// the save omits it.</value>
+    [JsonPropertyName("LoopingRewardSeasonClaimCounts")]
+    public ImmutableArray<int> LoopingRewardSeasonClaimCounts { get; init; } = [];
+
     /// <summary>Gets or sets how many pass tiers the player bought: the premium pass is the first tier (native load 0x10041ef8c sets tier k when the count exceeds k).</summary>
     /// <value>0 for a player who bought no pass; native saves the index of the last bought tier plus one.</value>
     [JsonPropertyName("purchasedTiers")]
