@@ -3,8 +3,8 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Customization;
 
-/// <summary>Marks the renovator stand's offer of one customization (native offer state 2).</summary>
-/// <param name="CustomizationGlobalId">The customization data id.</param>
+/// <summary>Marks a part in the renovator stand's sticker book as seen (native sticker state 2).</summary>
+/// <param name="CustomizationGlobalId">The customization part's data id.</param>
 public sealed record MarkCustomizationOfferCommand(int CustomizationGlobalId) : CodecCommand<MarkCustomizationOfferCommand>, ICommandCodecProvider<MarkCustomizationOfferCommand>
 {
     /// <inheritdoc />

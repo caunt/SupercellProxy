@@ -3,13 +3,13 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Customization;
 
-/// <summary>Rerolls the renovator customization offers when rolls remain.</summary>
-/// <param name="OfferIndex">The offer slot.</param>
-public sealed record RerollCustomizationOffersCommand(int OfferIndex) : CodecCommand<RerollCustomizationOffersCommand>, ICommandCodecProvider<RerollCustomizationOffersCommand>
+/// <summary>Buys one more renovator offer for a part category with diamonds; the new part is added to the stock.</summary>
+/// <param name="Category">The part category, 0 to 8 (truck, house and roadside shop parts, three each).</param>
+public sealed record RerollCustomizationOffersCommand(int Category) : CodecCommand<RerollCustomizationOffersCommand>, ICommandCodecProvider<RerollCustomizationOffersCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<RerollCustomizationOffersCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
-            static command => command.OfferIndex,
-            static offerIndex => new RerollCustomizationOffersCommand(offerIndex)),
+            static command => command.Category,
+            static category => new RerollCustomizationOffersCommand(category)),
         CommandLayout.MetadataFirst);
 }
