@@ -20,6 +20,16 @@ public sealed record ChronosEventSnapshot
     [JsonPropertyName("birthdayTasks")]
     public TaskEventSnapshot? BirthdayTasks { get; init; }
 
+    /// <summary>Gets or sets the bonus count native keeps beside a global event's points.</summary>
+    /// <value>The saved <c>bonusCount</c> (native board entry +0x24); 0 by default.</value>
+    [JsonPropertyName("bonusCount")]
+    public int BonusCount { get; init; }
+
+    /// <summary>Gets or sets the player's points in a global event.</summary>
+    /// <value>The saved <c>counter</c> (native board entry +0x20), which the event's thresholds are measured against; 0 by default.</value>
+    [JsonPropertyName("counter")]
+    public int Counter { get; init; }
+
     /// <summary>Gets or sets the player's Farm Together state, saved only for a Farm Together event (type 52).</summary>
     /// <value>The team, points, basket and claims of the event; <see langword="null"/> for every other event type.</value>
     [JsonPropertyName("farmTogether")]
@@ -117,11 +127,17 @@ public sealed record ChronosEventSnapshot
     public long StartTime { get; init; }
 
     /// <summary>
-    /// Gets or sets the native event type number, which decides how the event behaves (for example 29 for a seasonal catalogue event).
+    /// Gets or sets the event's board category, which decides how the event behaves (for example 6 for a global event and 8 for a global
+    /// fishing event).
     /// </summary>
-    /// <value>The shop live-event type of the tracked event.</value>
+    /// <value>The category native copies from the event's data when it saves the entry (board entry +0x28); not the live event's type.</value>
     [JsonPropertyName("type")]
     public int Type { get; init; }
+
+    /// <summary>Gets or sets the rewards a global event pays at each of its thresholds, rolled when the event started.</summary>
+    /// <value>One reward per threshold in threshold order (saved as <c>thresholdRewards</c>); empty for every other event.</value>
+    [JsonPropertyName("thresholdRewards")]
+    public ImmutableArray<EventThresholdRewardSnapshot> ThresholdRewards { get; init; } = [];
 
     /// <summary>Gets or sets the retained event variant id.</summary>
     /// <value>The variant of the live event the player was given; shop purchases and neighbourhood event commands carry it.</value>

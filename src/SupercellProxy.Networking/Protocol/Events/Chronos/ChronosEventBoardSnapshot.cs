@@ -17,4 +17,14 @@ public sealed record ChronosEventBoardSnapshot
     /// <value>Element <c>n</c> is 1 when the player liked event type <c>n</c> and 0 otherwise; empty by default.</value>
     [JsonPropertyName("likedEventTypes")]
     public ImmutableArray<int> LikedEventTypes { get; init; } = [];
+
+    /// <summary>Gets or sets the state of the board's random generator, which draws one seed for every event the board starts.</summary>
+    /// <value>The generator state saved as <c>RandomSeed</c> (native board +0x78).</value>
+    [JsonPropertyName("RandomSeed")]
+    public int RandomSeed { get; init; }
+
+    /// <summary>Gets or sets whether the saved generator state is in use.</summary>
+    /// <value>The saved <c>RandomSeedFix</c>: above 0 when <see cref="RandomSeed"/> holds the generator; every real save has 1.</value>
+    [JsonPropertyName("RandomSeedFix")]
+    public int RandomSeedFix { get; init; }
 }
