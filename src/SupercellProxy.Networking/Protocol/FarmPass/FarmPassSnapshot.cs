@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.FarmPass.Rewards;
+
 namespace SupercellProxy.Networking.Protocol.FarmPass;
 
 /// <summary>Saved Farm Pass state of a home: its daily and weekly tasks, the joined season, and claimed perks.</summary>
@@ -42,6 +44,11 @@ public sealed record FarmPassSnapshot
     /// <value>The discarded daily tasks since the last reset; empty by default.</value>
     [JsonPropertyName("FarmPassDailyTasksTrashed")]
     public ImmutableArray<FarmPassTaskSnapshot> TrashedDailyTasks { get; init; } = [];
+
+    /// <summary>Gets or sets the chest of rewards the last season with a bought pass left unclaimed.</summary>
+    /// <value>The chest saved as <c>Chest</c>, or <see langword="null"/> when there is none.</value>
+    [JsonPropertyName("Chest")]
+    public FarmPassLeftoverChestSnapshot? LeftoverChest { get; init; }
 
     /// <summary>Gets or sets the perks the player claimed from the pass, active or not.</summary>
     /// <value>One entry per claimed perk, saved as <c>FarmPassPerks_v1</c>; empty by default.</value>

@@ -13,6 +13,7 @@ using SupercellProxy.Networking.Protocol.Events.Calendar;
 using SupercellProxy.Networking.Protocol.Events.ChainOffers;
 using SupercellProxy.Networking.Protocol.Events.Chronos;
 using SupercellProxy.Networking.Protocol.Events.Decoration;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Challenges;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Shop;
 using SupercellProxy.Networking.Protocol.Events.Decoration.StickerBook;
 using SupercellProxy.Networking.Protocol.Events.Derby;
@@ -60,6 +61,11 @@ public sealed record CommonAvatarDataSnapshot
     /// <summary>Gets or sets the web subscription months the server reported.</summary>
     /// <value>The <c>SubscriptionManager</c> object, or <see langword="null"/> when the save has none.</value>
     public SubscriptionManagerSnapshot? SubscriptionManager { get; init; }
+
+    /// <summary>Gets or sets the player's progress on the decoration event's challenges.</summary>
+    /// <value>The <c>DecoEventChallengesMgr</c> object, or <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("DecoEventChallengesMgr")]
+    public DecorationEventChallengesSnapshot? DecorationChallenges { get; init; }
 
     /// <summary>Gets or sets the retained boat difficulty pool.</summary>
     /// <value>The difficulty pool and its daily reset time read from the <c>BoatOrderManager</c> object, or <see langword="null"/> when the save has no such object.</value>

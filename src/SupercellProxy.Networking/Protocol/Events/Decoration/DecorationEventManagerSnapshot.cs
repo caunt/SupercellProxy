@@ -78,6 +78,11 @@ public sealed record DecorationEventManagerSnapshot
     [JsonPropertyName("submissionTime")]
     public int SubmissionTime { get; init; }
 
+    /// <summary>Gets or sets the design the player submitted to the current event.</summary>
+    /// <value>The canvas design saved as <c>submittedLayout</c>, or <see langword="null"/> before the first submission.</value>
+    [JsonPropertyName("submittedLayout")]
+    public DecorationCanvasDesignSnapshot? SubmittedLayout { get; init; }
+
     /// <summary>
     /// Gets or sets the progress through the decoration event's intro tutorial.
     /// </summary>
