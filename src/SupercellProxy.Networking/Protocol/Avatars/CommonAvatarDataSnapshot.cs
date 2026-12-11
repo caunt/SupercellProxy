@@ -1,3 +1,4 @@
+using SupercellProxy.Networking.Protocol.Decorations.Modular;
 using SupercellProxy.Networking.Protocol.Events.Decoration.Album;
 using System.Text.Json.Serialization;
 
@@ -66,6 +67,11 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The <c>DecoEventChallengesMgr</c> object, or <see langword="null"/> when the save has none.</value>
     [JsonPropertyName("DecoEventChallengesMgr")]
     public DecorationEventChallengesSnapshot? DecorationChallenges { get; init; }
+
+    /// <summary>Gets or sets the avatar's modular decorations, placed or in storage.</summary>
+    /// <value>The <c>ModularDecoManager</c> object, or <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("ModularDecoManager")]
+    public ModularDecorationManagerSnapshot? ModularDecorations { get; init; }
 
     /// <summary>Gets or sets the retained boat difficulty pool.</summary>
     /// <value>The difficulty pool and its daily reset time read from the <c>BoatOrderManager</c> object, or <see langword="null"/> when the save has no such object.</value>
