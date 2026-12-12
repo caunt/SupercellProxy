@@ -70,7 +70,7 @@ public sealed class LoginException : Exception
             LoginFailureType.InvalidToken => "pass token is invalid for this account",
             LoginFailureType.OutdatedContent
             or LoginFailureType.OutdatedVersion
-            or LoginFailureType.Unknown1
+            or LoginFailureType.Banned
             or LoginFailureType.Maintenance
             or LoginFailureType.TemporarilyBanned
             or LoginFailureType.Redirection

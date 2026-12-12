@@ -381,7 +381,7 @@ internal static class Release17499
             Message<HomeIntegerListsMessage>(id: 26261),
             Message<MarkStickerBookSeenMessage>(id: 11445),
             Message<OpenHamburgerMenuMessage>(id: 12310),
-            Message<PerformanceProfilingSettingsMessage>(id: 29155),
+            Message<QuagoSettingsMessage>(id: 29155),
             Message<ReactToStreamEntryMessage>(id: 12331),
             Message<RemoveStreamEntryReactionMessage>(id: 11620),
             Message<ReportAdvertisementRevenueMessage>(id: 12220),

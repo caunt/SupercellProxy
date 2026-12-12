@@ -27,11 +27,11 @@ public sealed record MapGamePawnTaskCommand : CodecCommand<MapGamePawnTaskComman
             static (pawn, taskList) => new MapGamePawnTaskCommand(pawn, taskList)),
         CommandLayout.MetadataFirst);
 
-    /// <summary>Gets the Valley car the command is about; <see langword="null"/> when not sent.</summary>
+    /// <summary>Gets the player's own Valley car.</summary>
     /// <value>The full car record, the first optional field after the command metadata; kept as received because the command's purpose is not identified.</value>
     public MapGamePawn? Pawn { get; }
 
-    /// <summary>Gets the Valley tasks sent with the car; <see langword="null"/> when not sent.</summary>
+    /// <summary>Gets the escaped sanctuary animal tasks to remove. Each must be on the car's node, owned by the player and completed.</summary>
     /// <value>The task collection that follows <see cref="Pawn"/> on the wire, kept as received for re-encoding.</value>
     public MapGameTaskList? TaskList { get; }
 }

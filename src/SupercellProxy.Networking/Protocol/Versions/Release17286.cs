@@ -829,7 +829,7 @@ internal static class Release17286
             Message<OtherTrainStationDataMessage>(id: 21179),
             Message<OutOfSyncMessage>(id: 23626),
             Message<OwnHomeDataMessage>(id: 24180),
-            Message<PerformanceProfilingSettingsMessage>(id: 26385),
+            Message<QuagoSettingsMessage>(id: 26385),
             Message<PickUpPassengerResponseMessage>(id: 25372),
             Message<PlayerPermissionsMessage>(id: 29901),
             Message<PlayerRankingsMessage>(id: 23443),

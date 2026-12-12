@@ -26,9 +26,9 @@ public enum LoginFailureType
     OutdatedVersion = 8,
 
     /// <summary>
-    /// Identifies the <c language="csharp">Unknown1</c> option.
+    /// The account is banned; the client shows the banned dialog.
     /// </summary>
-    Unknown1 = 9,
+    Banned = 9,
 
     /// <summary>
     /// Identifies the <c language="csharp">Maintenance</c> option.

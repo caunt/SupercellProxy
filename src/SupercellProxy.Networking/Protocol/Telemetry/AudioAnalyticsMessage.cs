@@ -4,136 +4,139 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Telemetry;
 
 /// <summary>Reports an audio analytics event such as an interrupted music track.</summary>
-/// <param name="Timestamp">Unix time in milliseconds when the event happened.</param>
+/// <param name="TimestampMilliseconds">Unix time in milliseconds when the report was made.</param>
 /// <param name="Value0">Number that is 1 in every capture; its meaning is not identified.</param>
-/// <param name="Value1">Number that is 7 or 8 in the captures; its meaning is not identified.</param>
-/// <param name="Value2">Number that is -1 in every capture; its meaning is not identified.</param>
-/// <param name="Flag0">Flag that is clear in every capture; its meaning is not identified.</param>
-/// <param name="Flag1">Second flag, sent right after <paramref name="Flag0"/>; clear in every capture, and its meaning is not identified.</param>
-/// <param name="Values0">Number list that is empty in every capture; its meaning is not identified.</param>
-/// <param name="Value3">First of the four 32-bit floats that follow <paramref name="Values0"/>; 1 in every capture, meaning not identified.</param>
-/// <param name="Value4">Second of those four floats; like <paramref name="Value3"/> it has been 1 in every capture, and its meaning is unknown.</param>
-/// <param name="Value5">Third of those four floats; captures always show -1, and what it measures is not identified.</param>
-/// <param name="Value6">Last of those four floats, written just before <paramref name="DeviceId"/>; -1 in every capture, meaning not identified.</param>
+/// <param name="EventKind">Kind of audio-session change that triggered the report: 0 a route change, 7 an interruption; 8 is also seen.</param>
+/// <param name="OutputVolume">System output volume from 0 to 1, rounded to three decimals; −1 when unknown.</param>
+/// <param name="Flag0">First flag of the audio state; clear in every capture, and its meaning is not identified.</param>
+/// <param name="Flag1">Second flag of the audio state; set in every 1.74.99 capture, and its meaning is not identified.</param>
+/// <param name="OutputRoutes">Route type code of each audio output in use.</param>
+/// <param name="MusicVolume">Game music volume from 0 to 1.</param>
+/// <param name="SoundEffectsVolume">Game sound-effect volume from 0 to 1.</param>
+/// <param name="Value5">Third audio level; −1 in every capture, and its meaning is not identified.</param>
+/// <param name="Value6">Fourth audio level; −1 in every capture, and its meaning is not identified.</param>
 /// <param name="DeviceId">The device's 16-digit hexadecimal identifier.</param>
-/// <param name="Texts">Text list that is empty in every capture; its meaning is not identified.</param>
-/// <param name="Value7">32-bit integer sent after the <paramref name="Texts"/> list; it has been -1 in every capture, and its meaning is not identified.</param>
-/// <param name="Values1">Second list of 32-bit integers, sent after <paramref name="Value7"/>; empty in every capture, meaning not identified.</param>
-/// <param name="Value8">32-bit integer that starts the values after <paramref name="Values1"/>; seen as -1 every time, with no identified meaning.</param>
-/// <param name="Value9">32-bit integer sent right after <paramref name="Value8"/>; also -1 whenever captured, and its role is unknown.</param>
-/// <param name="Flag2">Flag sent right after <paramref name="Value9"/> and just before <paramref name="EventName"/>; clear in every capture, meaning not identified.</param>
-/// <param name="EventName">What happened to the audio, such as active or interrupted; empty for a plain track report.</param>
+/// <param name="OutputDeviceNames">Name of each audio output in use.</param>
+/// <param name="RouteChangeReason">Platform reason code for the last audio route change; −1 unless the report is for a route change.</param>
+/// <param name="OutputChannelCounts">Number of channels of each audio output in use.</param>
+/// <param name="SampleRate">Output sample rate in hertz.</param>
+/// <param name="BufferSize">Output buffer size in frames.</param>
+/// <param name="IsOtherMediaPlaying">Whether another app was playing audio.</param>
+/// <param name="InterruptionState">Audio interruption state that triggered the report, such as interrupted or active; empty otherwise.</param>
 /// <param name="Properties">Named details of the event, such as music_track_file.</param>
-public sealed record AudioAnalyticsMessage(long Timestamp,
+public sealed record AudioAnalyticsMessage(long TimestampMilliseconds,
     int Value0,
-    int Value1,
-    float Value2,
+    int EventKind,
+    float OutputVolume,
     bool Flag0,
     bool Flag1,
-    ReadOnlyMemory<int> Values0,
-    float Value3,
-    float Value4,
+    ReadOnlyMemory<int> OutputRoutes,
+    float MusicVolume,
+    float SoundEffectsVolume,
     float Value5,
     float Value6,
     string? DeviceId,
-    ReadOnlyMemory<string?> Texts,
-    int Value7,
-    ReadOnlyMemory<int> Values1,
-    int Value8,
-    int Value9,
-    bool Flag2,
-    string? EventName,
+    ReadOnlyMemory<string?> OutputDeviceNames,
+    int RouteChangeReason,
+    ReadOnlyMemory<int> OutputChannelCounts,
+    int SampleRate,
+    int BufferSize,
+    bool IsOtherMediaPlaying,
+    string? InterruptionState,
     ReadOnlyMemory<AudioAnalyticsProperty> Properties) : CodecMessage<AudioAnalyticsMessage>, ICodecProvider<AudioAnalyticsMessage>
 {
     /// <inheritdoc />
     public static ICodec<AudioAnalyticsMessage> Codec { get; } = Codecs.Composite(Codecs.BigEndianInt64,
-        static message => message.Timestamp,
+        static message => message.TimestampMilliseconds,
         Codecs.BigEndianInt32,
         static message => message.Value0,
         Codecs.BigEndianInt32,
-        static message => message.Value1,
+        static message => message.EventKind,
         Codecs.BigEndianFloat,
-        static message => message.Value2,
+        static message => message.OutputVolume,
         Codecs.Boolean,
         static message => message.Flag0,
         Codecs.Boolean,
         static message => message.Flag1,
         Codecs.Memory(Codecs.BigEndianInt32),
-        static message => message.Values0,
+        static message => message.OutputRoutes,
         FloatValues.Codec,
-        static message => new FloatValues(message.Value3, message.Value4, message.Value5, message.Value6),
+        static message => new FloatValues(message.MusicVolume, message.SoundEffectsVolume, message.Value5, message.Value6),
         Codecs.OptionalUtf8String,
         static message => message.DeviceId,
         Codecs.Memory(Codecs.OptionalUtf8String),
-        static message => message.Texts,
+        static message => message.OutputDeviceNames,
         Codecs.BigEndianInt32,
-        static message => message.Value7,
+        static message => message.RouteChangeReason,
         Codecs.Memory(Codecs.BigEndianInt32),
-        static message => message.Values1,
+        static message => message.OutputChannelCounts,
         TailValues.Codec,
-        static message => new TailValues(message.Value8, message.Value9, message.Flag2),
+        static message => new TailValues(message.SampleRate, message.BufferSize, message.IsOtherMediaPlaying),
         Codecs.OptionalUtf8String,
-        static message => message.EventName,
+        static message => message.InterruptionState,
         Codecs.Memory(AudioAnalyticsProperty.Codec),
         static message => message.Properties,
-        static (timestamp,
+        static (timestampMilliseconds,
             value0,
-            value1,
-            value2,
+            eventKind,
+            outputVolume,
             flag0,
             flag1,
-            values0,
+            outputRoutes,
             floatValues,
             deviceId,
-            texts,
-            value7,
-            values1,
+            outputDeviceNames,
+            routeChangeReason,
+            outputChannelCounts,
             tailValues,
-            eventName,
-            properties) => new AudioAnalyticsMessage(timestamp,
+            interruptionState,
+            properties) => new AudioAnalyticsMessage(timestampMilliseconds,
                 value0,
-                value1,
-                value2,
+                eventKind,
+                outputVolume,
                 flag0,
                 flag1,
-                values0,
-                floatValues.Value3,
-                floatValues.Value4,
+                outputRoutes,
+                floatValues.MusicVolume,
+                floatValues.SoundEffectsVolume,
                 floatValues.Value5,
                 floatValues.Value6,
                 deviceId,
-                texts,
-                value7,
-                values1,
-                tailValues.Value8,
-                tailValues.Value9,
-                tailValues.Flag2,
-                eventName,
+                outputDeviceNames,
+                routeChangeReason,
+                outputChannelCounts,
+                tailValues.SampleRate,
+                tailValues.BufferSize,
+                tailValues.IsOtherMediaPlaying,
+                interruptionState,
                 properties));
 
     // The four float values native reads after the first list.
-    private readonly record struct FloatValues(float Value3, float Value4, float Value5, float Value6)
+    private readonly record struct FloatValues(float MusicVolume, float SoundEffectsVolume, float Value5, float Value6)
     {
         public static ICodec<FloatValues> Codec { get; } = Codecs.Composite(Codecs.BigEndianFloat,
-            static segment => segment.Value3,
+            static segment => segment.MusicVolume,
             Codecs.BigEndianFloat,
-            static segment => segment.Value4,
+            static segment => segment.SoundEffectsVolume,
             Codecs.BigEndianFloat,
             static segment => segment.Value5,
             Codecs.BigEndianFloat,
             static segment => segment.Value6,
-            static (value3, value4, value5, value6) => new FloatValues(value3, value4, value5, value6));
+            static (musicVolume, soundEffectsVolume, value5, value6) => new FloatValues(musicVolume,
+                soundEffectsVolume,
+                value5,
+                value6));
     }
 
     // The values native reads after the second list.
-    private readonly record struct TailValues(int Value8, int Value9, bool Flag2)
+    private readonly record struct TailValues(int SampleRate, int BufferSize, bool IsOtherMediaPlaying)
     {
         public static ICodec<TailValues> Codec { get; } = Codecs.Composite(Codecs.BigEndianInt32,
-            static segment => segment.Value8,
+            static segment => segment.SampleRate,
             Codecs.BigEndianInt32,
-            static segment => segment.Value9,
+            static segment => segment.BufferSize,
             Codecs.Boolean,
-            static segment => segment.Flag2,
-            static (value8, value9, flag2) => new TailValues(value8, value9, flag2));
+            static segment => segment.IsOtherMediaPlaying,
+            static (sampleRate, bufferSize, isOtherMediaPlaying) => new TailValues(sampleRate, bufferSize, isOtherMediaPlaying));
     }
 }

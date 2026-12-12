@@ -21,10 +21,8 @@ public sealed record ReengagementFlowSnapshot
     [JsonPropertyName("diamondReward")]
     public int DiamondReward { get; init; }
 
-    /// <summary>
-    /// Gets or sets how far the player has got through the welcome-back screens.
-    /// </summary>
+    /// <summary>Gets or sets the number of the welcome-back step the player is on, a row of the re-engagement table; 0 or less when no step is active. A saved step the table no longer allows is replaced by a freshly picked one.</summary>
     /// <value>The step number saved under <c>uiStep</c>, 0 when the key is missing; which number stands for which screen is not yet identified.</value>
     [JsonPropertyName("uiStep")]
-    public int UserInterfaceStep { get; init; }
+    public int CurrentStep { get; init; }
 }

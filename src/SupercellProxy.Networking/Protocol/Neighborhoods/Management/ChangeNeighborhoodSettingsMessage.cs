@@ -7,27 +7,25 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Management;
 /// <param name="EmblemBackground">Emblem background: a neighbourhood badge global id with the colour in the high byte.</param>
 /// <param name="EmblemPattern">Emblem pattern: a neighbourhood badge global id with the colour in the high byte.</param>
 /// <param name="EmblemSymbol">Emblem symbol: a neighbourhood badge global id with the colour in the high byte.</param>
-/// <param name="Type">Who may join, such as anyone or by request; its values are not identified.</param>
+/// <param name="JoinType">Who may join: anyone, or only by request.</param>
 /// <param name="RequiredLevel">Lowest farm level a player needs to join.</param>
 /// <param name="FamilyFriendly">Whether the neighbourhood is marked as suitable for all ages.</param>
 /// <param name="DerbyEnabled">Whether the neighbourhood takes part in the derby.</param>
 /// <param name="Motto">Short motto shown with the neighbourhood.</param>
 /// <param name="Description">Longer text describing the neighbourhood.</param>
 /// <param name="Language">Language the neighbourhood uses.</param>
-/// <param name="DerbyLeague">Derby league the neighbourhood plays in; its values are not identified.</param>
-/// <param name="Tags">Tags describing the neighbourhood's play style, packed into one number; the packing is not identified.</param>
+/// <param name="TagMask">Play-style tags as a bit mask: bit n is set when the tag in row n of the neighbourhood tag table is chosen. Sent as two 32-bit words, high word first.</param>
 public sealed record ChangeNeighborhoodSettingsMessage(int EmblemBackground,
     int EmblemPattern,
     int EmblemSymbol,
-    int Type,
+    int JoinType,
     int RequiredLevel,
     bool FamilyFriendly,
     bool DerbyEnabled,
     string? Motto,
     string? Description,
     string? Language,
-    int DerbyLeague,
-    int Tags) : CodecMessage<ChangeNeighborhoodSettingsMessage>, ICodecProvider<ChangeNeighborhoodSettingsMessage>
+    ulong TagMask) : CodecMessage<ChangeNeighborhoodSettingsMessage>, ICodecProvider<ChangeNeighborhoodSettingsMessage>
 {
     /// <inheritdoc />
     public static ICodec<ChangeNeighborhoodSettingsMessage> Codec { get; } = Codecs.Composite(Codecs.VarInt,
@@ -37,7 +35,7 @@ public sealed record ChangeNeighborhoodSettingsMessage(int EmblemBackground,
         Codecs.VarInt,
         static message => message.EmblemSymbol,
         Codecs.VarInt,
-        static message => message.Type,
+        static message => message.JoinType,
         Codecs.VarInt,
         static message => message.RequiredLevel,
         Codecs.Boolean,
@@ -50,31 +48,27 @@ public sealed record ChangeNeighborhoodSettingsMessage(int EmblemBackground,
         static message => message.Description,
         Codecs.OptionalUtf8String,
         static message => message.Language,
-        Codecs.BigEndianInt32,
-        static message => message.DerbyLeague,
-        Codecs.BigEndianInt32,
-        static message => message.Tags,
+        Codecs.BigEndianUInt64,
+        static message => message.TagMask,
         static (emblemBackground,
             emblemPattern,
             emblemSymbol,
-            type,
+            joinType,
             requiredLevel,
             familyFriendly,
             derbyEnabled,
             motto,
             description,
             language,
-            derbyLeague,
-            tags) => new ChangeNeighborhoodSettingsMessage(emblemBackground,
+            tagMask) => new ChangeNeighborhoodSettingsMessage(emblemBackground,
                 emblemPattern,
                 emblemSymbol,
-                type,
+                joinType,
                 requiredLevel,
                 familyFriendly,
                 derbyEnabled,
                 motto,
                 description,
                 language,
-                derbyLeague,
-                tags));
+                tagMask));
 }

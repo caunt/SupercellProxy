@@ -325,7 +325,7 @@ internal static class Release17381
             Message<HomeIntegerListsMessage>(id: 27850),
             Message<MarkStickerBookSeenMessage>(id: 18518),
             Message<OpenHamburgerMenuMessage>(id: 14059),
-            Message<PerformanceProfilingSettingsMessage>(id: 22324),
+            Message<QuagoSettingsMessage>(id: 22324),
             Message<ReactToStreamEntryMessage>(id: 11201),
             Message<RemoveStreamEntryReactionMessage>(id: 11079),
             Message<ReportAdvertisementRevenueMessage>(id: 14037),

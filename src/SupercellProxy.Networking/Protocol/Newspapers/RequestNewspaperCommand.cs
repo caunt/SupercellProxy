@@ -10,8 +10,8 @@ namespace SupercellProxy.Networking.Protocol.Newspapers;
 /// </summary>
 /// <param name="SpendDiamonds">Whether diamonds pay for an early refresh before the timer runs out.</param>
 /// <param name="CountryCode">Two-letter country code the advertisements are picked for, such as <c>US</c>.</param>
-/// <param name="Alternate">Flag the client sends with the request; its effect is not identified.</param>
-public sealed record RequestNewspaperCommand(bool SpendDiamonds, string CountryCode, bool Alternate)
+/// <param name="UsesSecondLayout">Whether the edition is sized for the newspaper table's second page layout (the PageM columns) instead of the first (PageA). The client always sends <see langword="false"/>.</param>
+public sealed record RequestNewspaperCommand(bool SpendDiamonds, string CountryCode, bool UsesSecondLayout)
     : CodecCommand<RequestNewspaperCommand>, ICommandCodecProvider<RequestNewspaperCommand>
 {
     /// <inheritdoc />
@@ -21,18 +21,18 @@ public sealed record RequestNewspaperCommand(bool SpendDiamonds, string CountryC
                 Codecs.Boolean,
                 static command => command.SpendDiamonds,
                 Codecs.Boolean,
-                static command => command.Alternate,
-                static (countryCode, spendDiamonds, alternate) => new RequestNewspaperCommand(spendDiamonds,
+                static command => command.UsesSecondLayout,
+                static (countryCode, spendDiamonds, usesSecondLayout) => new RequestNewspaperCommand(spendDiamonds,
                     countryCode,
-                    alternate)),
+                    usesSecondLayout)),
             Codecs.Composite(Codecs.Boolean,
                 static command => command.SpendDiamonds,
                 Codecs.Utf8String,
                 static command => command.CountryCode,
                 Codecs.Boolean,
-                static command => command.Alternate,
-                static (spendDiamonds, countryCode, alternate) => new RequestNewspaperCommand(spendDiamonds,
+                static command => command.UsesSecondLayout,
+                static (spendDiamonds, countryCode, usesSecondLayout) => new RequestNewspaperCommand(spendDiamonds,
                     countryCode,
-                    alternate))),
+                    usesSecondLayout))),
         CommandLayout.MetadataFirst);
 }

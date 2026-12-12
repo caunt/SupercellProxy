@@ -18,28 +18,28 @@ public sealed record MapGameEventsServerCommand : CodecServerCommand<MapGameEven
     /// <summary>
     /// Initializes a new instance of the <see cref="MapGameEventsServerCommand"/> record. Bundles a batch of Valley events for one Valley game.
     /// </summary>
-    /// <param name="unknownLongId0">Optional id sent first; which object it names is not identified.</param>
+    /// <param name="sourceId">Optional id sent first; the client ignores it.</param>
     /// <param name="mapGameId">Valley game the events belong to.</param>
     /// <param name="events">The events in the order they happened; at most <see cref="MaximumEventCount"/>.</param>
     /// <exception cref="InvalidDataException">More than <see cref="MaximumEventCount"/> events were given.</exception>
-    public MapGameEventsServerCommand(LongId? unknownLongId0, LongId? mapGameId, ReadOnlyMemory<MapGameEvent> events)
+    public MapGameEventsServerCommand(LongId? sourceId, LongId? mapGameId, ReadOnlyMemory<MapGameEvent> events)
     {
         if (events.Length > MaximumEventCount)
             throw new InvalidDataException(message: $"Invalid map-game event count: {events.Length}.");
 
-        UnknownLongId0 = unknownLongId0;
+        SourceId = sourceId;
         MapGameId = mapGameId;
         Events = events.ToArray();
     }
 
     /// <inheritdoc />
     public static CommandCodec<MapGameEventsServerCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.OptionalLongId,
-            static command => command.UnknownLongId0,
+            static command => command.SourceId,
             Codecs.OptionalLongId,
             static command => command.MapGameId,
             Codecs.Memory(MapGameEvent.Codec, CollectionCount.AtMost(MaximumEventCount)),
             static command => command.Events,
-            static (unknownLongId0, mapGameId, events) => new MapGameEventsServerCommand(unknownLongId0, mapGameId, events)),
+            static (sourceId, mapGameId, events) => new MapGameEventsServerCommand(sourceId, mapGameId, events)),
         CommandLayout.MetadataFirst);
 
     /// <summary>
@@ -54,10 +54,8 @@ public sealed record MapGameEventsServerCommand : CodecServerCommand<MapGameEven
     /// <value>The id of the Valley game the events apply to, sent second; <see langword="null"/> when the wire marks it absent.</value>
     public LongId? MapGameId { get; }
 
-    /// <summary>
-    /// Gets the optional id sent before the Valley game id; which object it names is not identified.
-    /// </summary>
+    /// <summary>Gets an optional id sent with the events. The client ignores it.</summary>
     /// <value>An optional 64-bit id at wire position 0, kept so the command re-encodes unchanged; <see langword="null"/> when the wire marks it absent.</value>
     [JsonPropertyName("UnknownLongId0")]
-    public LongId? UnknownLongId0 { get; }
+    public LongId? SourceId { get; }
 }

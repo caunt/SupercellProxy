@@ -262,17 +262,13 @@ public sealed record LoginMessage : CodecMessage<LoginMessage>, ICodecProvider<L
     [JsonPropertyName("UdId")]
     public string? UniqueDeviceId { get; set; }
 
-    /// <summary>
-    /// Gets or sets the text sent right after the device identity block, before the Android id; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the text sent after the device block; the client never fills it (empty in every capture).</summary>
     /// <value>
     /// A length-prefixed string written after <see cref="OsVersion"/>; the managed client sends an empty string.
     /// </value>
     public required string UnknownString0 { get; set; }
 
-    /// <summary>
-    /// Gets or sets the text sent after the preferred language; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the text sent after the preferred language; the client always sends it empty.</summary>
     /// <value>
     /// A length-prefixed string written between <see cref="PreferredLanguage"/> and <see cref="AdvertisingTrackingEnabled"/>; the managed client
     /// sends an empty string.

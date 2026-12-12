@@ -32,7 +32,7 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
         Codecs.BigEndianInt32,
         static message => message.EstimatedMaintenanceSeconds,
         Codecs.Boolean,
-        static message => message.Unknown2,
+        static message => message.CanContactSupport,
         Codecs.OptionalUtf8String,
         static message => message.UpdateAddress,
         Codecs.VarInt,
@@ -40,15 +40,15 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
         Codecs.VarInt,
         static message => message.Unknown4,
         Codecs.Flagged(Codecs.LongId, LongId.Empty, static value => value != LongId.Empty),
-        static message => message.Unknown5,
+        static message => message.AccountId,
         FlaggedString(),
-        static message => message.Unknown6,
+        static message => message.HelpshiftUserAuthenticationToken,
         FlaggedString(),
-        static message => message.Unknown7,
+        static message => message.HelpshiftPlatformId,
         FlaggedString(),
-        static message => message.Unknown8,
+        static message => message.HelpshiftDomain,
         FlaggedString(),
-        static message => message.Unknown9,
+        static message => message.HelpshiftApiKey,
         Codecs.Array(Codecs.OptionalUtf8String, CollectionCount.BigEndianInt32.WithNegativeAsEmpty()),
         static message => message.AssetsUrls,
         Codecs.OptionalUtf8String,
@@ -60,15 +60,15 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
             gameAssetFingerprintData,
             reason,
             estimatedMaintenanceSeconds,
-            unknown2,
+            canContactSupport,
             updateAddress,
             unknown3,
             unknown4,
-            unknown5,
-            unknown6,
-            unknown7,
-            unknown8,
-            unknown9,
+            accountId,
+            helpshiftUserAuthenticationToken,
+            helpshiftPlatformId,
+            helpshiftDomain,
+            helpshiftApiKey,
             assetsUrls,
             redirectHost,
             supportSettings) => new LoginFailedMessage
@@ -78,15 +78,15 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
                 GameAssetFingerprintData = gameAssetFingerprintData,
                 Reason = reason,
                 EstimatedMaintenanceSeconds = estimatedMaintenanceSeconds,
-                Unknown2 = unknown2,
+                CanContactSupport = canContactSupport,
                 UpdateAddress = updateAddress,
                 Unknown3 = unknown3,
                 Unknown4 = unknown4,
-                Unknown5 = unknown5,
-                Unknown6 = unknown6,
-                Unknown7 = unknown7,
-                Unknown8 = unknown8,
-                Unknown9 = unknown9,
+                AccountId = accountId,
+                HelpshiftUserAuthenticationToken = helpshiftUserAuthenticationToken,
+                HelpshiftPlatformId = helpshiftPlatformId,
+                HelpshiftDomain = helpshiftDomain,
+                HelpshiftApiKey = helpshiftApiKey,
                 AssetsUrls = assetsUrls,
                 RedirectHost = redirectHost,
             });
@@ -155,14 +155,12 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// </value>
     public string? RedirectHost { get; init; }
 
-    /// <summary>
-    /// Gets or sets the flag sent after the maintenance time; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets whether the ban dialog offers a button to contact player support.</summary>
     /// <value>
     /// <see langword="true"/> if the server set this flag; otherwise, <see langword="false"/>.
     /// </value>
     /// <remarks>The flag is the Boolean written between <see cref="EstimatedMaintenanceSeconds"/> and <see cref="UpdateAddress"/>, and it defaults to <see langword="false"/>.</remarks>
-    public bool Unknown2 { get; init; }
+    public bool CanContactSupport { get; init; }
 
     /// <summary>
     /// Gets or sets the first number after the update address; its meaning is not identified.
@@ -180,49 +178,39 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// </value>
     public int Unknown4 { get; init; }
 
-    /// <summary>
-    /// Gets or sets the optional id sent after those numbers (written only when it is not empty); its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the id of the refused account, given to the support tool as the player id.</summary>
     /// <value>
     /// A presence flag followed, when set, by a high/low id pair; <see cref="LongId.Empty"/> when the flag is clear, which is also the default.
     /// </value>
-    public LongId Unknown5 { get; init; }
+    public LongId AccountId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the first of four optional texts sent after that id; their meanings are not identified.
-    /// </summary>
+    /// <summary>Gets or sets the sign-in token for the in-game support desk, so a refused player can still reach support.</summary>
     /// <value>
     /// A presence flag followed, when set, by an optional string; <see langword="null"/> when the server sends none, and a blank value is written
     /// back with the flag cleared.
     /// </value>
-    public string? Unknown6 { get; init; }
+    public string? HelpshiftUserAuthenticationToken { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second of the four optional texts; not identified.
-    /// </summary>
+    /// <summary>Gets or sets the support-desk platform id.</summary>
     /// <value>
-    /// A flag-prefixed optional string written after <see cref="Unknown6"/>; <see langword="null"/> when the server sends none, and a blank value
+    /// A flag-prefixed optional string written after <see cref="HelpshiftUserAuthenticationToken"/>; <see langword="null"/> when the server sends none, and a blank value
     /// is written back as absent.
     /// </value>
-    public string? Unknown7 { get; init; }
+    public string? HelpshiftPlatformId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the third of the four optional texts; not identified.
-    /// </summary>
+    /// <summary>Gets or sets the support-desk domain.</summary>
     /// <value>
-    /// A flag-prefixed optional string written after <see cref="Unknown7"/>; <see langword="null"/> when the server sends none, and a blank value
+    /// A flag-prefixed optional string written after <see cref="HelpshiftPlatformId"/>; <see langword="null"/> when the server sends none, and a blank value
     /// is written back as absent.
     /// </value>
-    public string? Unknown8 { get; init; }
+    public string? HelpshiftDomain { get; init; }
 
-    /// <summary>
-    /// Gets or sets the fourth of the four optional texts; not identified.
-    /// </summary>
+    /// <summary>Gets or sets the support-desk API key.</summary>
     /// <value>
     /// A flag-prefixed optional string written just before <see cref="AssetsUrls"/>; <see langword="null"/> when the server sends none, and a blank
     /// value is written back as absent.
     /// </value>
-    public string? Unknown9 { get; init; }
+    public string? HelpshiftApiKey { get; init; }
 
     /// <summary>Gets or sets the support desk settings release 1.74.99 appends after <see cref="RedirectHost"/>.</summary>
     /// <value>The support login token, help center address and channel key, or <see langword="null"/> when the payload ends before them, as it does for older releases.</value>
@@ -232,7 +220,7 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// Gets or sets the store page the player is sent to when the refusal says the app itself is outdated.
     /// </summary>
     /// <value>
-    /// An address written as an optional string after <see cref="Unknown2"/>; <see langword="null"/> when the server sends none, and it is serialized
+    /// An address written as an optional string after <see cref="CanContactSupport"/>; <see langword="null"/> when the server sends none, and it is serialized
     /// to JSON as <c>UpdateUrl</c>.
     /// </value>
     [JsonPropertyName("UpdateUrl")]

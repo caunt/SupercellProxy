@@ -166,7 +166,7 @@ internal sealed class ClientAuthenticator(ProtocolClient client, GameAssetCache 
             FingerprintSha1 = fingerprintSha1,
             DeviceType = 2,
             AppStore = appStore,
-            Unknown1 = -1,
+            Attachment = null,
         };
     }
 

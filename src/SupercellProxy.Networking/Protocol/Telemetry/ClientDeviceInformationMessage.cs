@@ -42,7 +42,7 @@ namespace SupercellProxy.Networking.Protocol.Telemetry;
 /// <param name="Text25">Fourteenth text of the block after the flags; seen only as an empty string, purpose not identified.</param>
 /// <param name="Text26">Fifteenth text of the block after the flags; empty in the captures, and nothing is known about it.</param>
 /// <param name="Text27">Sixteenth and last text of the block after the flags; empty in every capture, meaning not identified.</param>
-/// <param name="Text28">First of the three optional texts sent before <paramref name="InstanceId"/>; captures show it empty, meaning not identified.</param>
+/// <param name="Text28">Optional text that 1.74.99 fills with a 36-character dashed identifier, different from the advertising id; empty in 1.73.81.</param>
 /// <param name="Text29">Second of the three texts before <paramref name="InstanceId"/>; it has always been empty and its role is not identified.</param>
 /// <param name="Text30">Text sent immediately before <paramref name="InstanceId"/>; empty in every capture, with no identified meaning.</param>
 /// <param name="InstanceId">Identifier of the app installation: a Unix time in milliseconds, a dash and a random number.</param>

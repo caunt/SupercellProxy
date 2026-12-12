@@ -3,28 +3,18 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Telemetry;
 
-/// <summary>Reports that the player followed a link out to the app store for a product.</summary>
-/// <param name="Placement">Where in the game the offer was shown; its values are not identified.</param>
-/// <param name="ProductId">Offered product; its id space is not identified.</param>
-/// <param name="Price">Price shown for the product.</param>
-/// <param name="Amount">How much of the product the offer gives.</param>
-/// <param name="Source">What led to the offer; its values are not identified.</param>
-public sealed record ReportStoreLinkOutMessage(int Placement, int ProductId, int Price, int Amount, int Source) : CodecMessage<ReportStoreLinkOutMessage>, ICodecProvider<ReportStoreLinkOutMessage>
+/// <summary>Reports that the player followed a link out to the store.</summary>
+/// <param name="RecipientId">Player the store purchase is for; the client skips the report when it is the player's own id.</param>
+/// <param name="SecondaryId">Second id the store link carries; zero when there is none. What it identifies is not traced.</param>
+/// <param name="Source">Which confirmation sent the player to the store: 1 or 2.</param>
+public sealed record ReportStoreLinkOutMessage(LongId RecipientId, LongId SecondaryId, int Source) : CodecMessage<ReportStoreLinkOutMessage>, ICodecProvider<ReportStoreLinkOutMessage>
 {
     /// <inheritdoc />
-    public static ICodec<ReportStoreLinkOutMessage> Codec { get; } = Codecs.Composite(Codecs.BigEndianInt32,
-        static message => message.Placement,
-        Codecs.BigEndianInt32,
-        static message => message.ProductId,
-        Codecs.BigEndianInt32,
-        static message => message.Price,
-        Codecs.BigEndianInt32,
-        static message => message.Amount,
+    public static ICodec<ReportStoreLinkOutMessage> Codec { get; } = Codecs.Composite(Codecs.LongId,
+        static message => message.RecipientId,
+        Codecs.LongId,
+        static message => message.SecondaryId,
         Codecs.VarInt,
         static message => message.Source,
-        static (placement, productId, price, amount, source) => new ReportStoreLinkOutMessage(placement,
-            productId,
-            price,
-            amount,
-            source));
+        static (recipientId, secondaryId, source) => new ReportStoreLinkOutMessage(recipientId, secondaryId, source));
 }

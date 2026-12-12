@@ -25,9 +25,9 @@ public sealed record ClientHelloMessage : CodecMessage<ClientHelloMessage>, ICod
         static message => message.DeviceType,
         Codecs.Enum<AppStore>(Codecs.BigEndianInt32),
         static message => message.AppStore,
-        Codecs.BigEndianInt32,
-        static message => message.Unknown1,
-        static (protocolVersion, keyVersion, majorVersion, minorVersion, patchVersion, fingerprintSha1, deviceType, appStore, unknown1) => new ClientHelloMessage
+        Codecs.OptionalByteArray,
+        static message => message.Attachment,
+        static (protocolVersion, keyVersion, majorVersion, minorVersion, patchVersion, fingerprintSha1, deviceType, appStore, attachment) => new ClientHelloMessage
         {
             ProtocolVersion = protocolVersion,
             KeyVersion = keyVersion,
@@ -37,7 +37,7 @@ public sealed record ClientHelloMessage : CodecMessage<ClientHelloMessage>, ICod
             FingerprintSha1 = fingerprintSha1,
             DeviceType = deviceType,
             AppStore = appStore,
-            Unknown1 = unknown1
+            Attachment = attachment
         });
 
     /// <summary>
@@ -106,10 +106,10 @@ public sealed record ClientHelloMessage : CodecMessage<ClientHelloMessage>, ICod
     public required int ProtocolVersion { get; set; }
 
     /// <summary>
-    /// Gets or sets the last field of the hello, whose meaning is not identified.
+    /// Gets or sets the byte array that closes the hello; the iOS client never fills it.
     /// </summary>
     /// <value>
-    /// A 32-bit integer written after <see cref="AppStore"/>; the managed client always sends -1, and it defaults to 0 when not set.
+    /// A length-prefixed byte array written after <see cref="AppStore"/>; <see langword="null"/> (length -1) in every native capture and in what this client sends.
     /// </value>
-    public int Unknown1 { get; set; }
+    public ReadOnlyMemory<byte>? Attachment { get; set; }
 }

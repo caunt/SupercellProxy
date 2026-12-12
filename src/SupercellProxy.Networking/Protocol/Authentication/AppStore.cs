@@ -6,9 +6,9 @@ namespace SupercellProxy.Networking.Protocol.Authentication;
 public enum AppStore
 {
     /// <summary>
-    /// Identifies the <c language="csharp">Unknown</c> option.
+    /// No store given.
     /// </summary>
-    Unknown = 0,
+    None = 0,
 
     /// <summary>
     /// Identifies the <c language="csharp">AppleAppStore</c> option.

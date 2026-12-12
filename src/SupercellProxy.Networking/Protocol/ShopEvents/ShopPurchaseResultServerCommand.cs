@@ -7,11 +7,11 @@ namespace SupercellProxy.Networking.Protocol.ShopEvents;
 /// <param name="EventId">Shop event the purchase request named, as a 32-bit integer; 0 for the plain store.</param>
 /// <param name="Variant">Variant of that shop event the request named, as a 32-bit integer.</param>
 /// <param name="PackageGlobalId">Package table entry the request was for, as a 32-bit integer.</param>
-/// <param name="Index">A var-int sent after the package id; its meaning is not yet identified.</param>
+/// <param name="FailureReason">Kind of refusal, handed to the purchase-failed callback together with the error code and text; negative values are read as 5. Ignored for an accepted purchase.</param>
 /// <param name="Succeeded">Whether the server accepted the purchase; when <see langword="true"/> the wire carries no error code or text.</param>
 /// <param name="ErrorCode">Server error code of a refused purchase, sent only when <paramref name="Succeeded"/> is <see langword="false"/>; 0 for a success.</param>
 /// <param name="ErrorText">Server error text of a refused purchase, or <see langword="null"/> for a success; a missing text is written as an empty string.</param>
-public sealed record ShopPurchaseResultServerCommand(int EventId, int Variant, int PackageGlobalId, int Index, bool Succeeded, int ErrorCode, string? ErrorText) : CodecServerCommand<ShopPurchaseResultServerCommand>, ICommandCodecProvider<ShopPurchaseResultServerCommand>
+public sealed record ShopPurchaseResultServerCommand(int EventId, int Variant, int PackageGlobalId, int FailureReason, bool Succeeded, int ErrorCode, string? ErrorText) : CodecServerCommand<ShopPurchaseResultServerCommand>, ICommandCodecProvider<ShopPurchaseResultServerCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<ShopPurchaseResultServerCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.BigEndianInt32,
@@ -21,7 +21,7 @@ public sealed record ShopPurchaseResultServerCommand(int EventId, int Variant, i
         Codecs.BigEndianInt32,
         static command => command.PackageGlobalId,
         Codecs.VarInt,
-        static command => command.Index,
+        static command => command.FailureReason,
         Outcome.Codec,
         static command => new Outcome(command.Succeeded, command.ErrorCode, command.ErrorText),
         static (eventId, variant, packageGlobalId, index, outcome) => new ShopPurchaseResultServerCommand(eventId,

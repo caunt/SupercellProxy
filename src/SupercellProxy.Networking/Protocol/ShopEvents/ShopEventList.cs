@@ -14,24 +14,22 @@ public sealed record ShopEventList : ICodecProvider<ShopEventList>
 
     /// <inheritdoc />
     public static ICodec<ShopEventList> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-        static list => list.Unknown0,
+        static list => list.ResultCode,
         Codecs.Memory(ShopEvent.Codec, CollectionCount.AtMost(MaximumEventCount)),
         static list => list.Events,
-        static (unknown0, events) => new ShopEventList
+        static (resultCode, events) => new ShopEventList
         {
-            Unknown0 = unknown0,
+            ResultCode = resultCode,
             Events = events,
         });
 
     /// <summary>
     /// Gets or sets the live event definitions the server delivers: shop offers, seasonal events and similar, at most <see cref="MaximumEventCount"/>.
     /// </summary>
-    /// <value>The events in wire order, sent after <see cref="Unknown0"/> behind a var-int count; empty by default.</value>
+    /// <value>The events in wire order, sent after <see cref="ResultCode"/> behind a var-int count; empty by default.</value>
     public ReadOnlyMemory<ShopEvent> Events { get; init; }
 
-    /// <summary>
-    /// Gets or sets the number sent before the events; its meaning is not identified (-1 when the list is built locally).
-    /// </summary>
+    /// <summary>Gets or sets 0 for a usable list. Native ignores the whole list when it is anything else. A list built locally starts at -1.</summary>
     /// <value>The leading var-int of the list, read and written unchanged; nothing in the code interprets it.</value>
-    public int Unknown0 { get; init; } = -1;
+    public int ResultCode { get; init; } = -1;
 }

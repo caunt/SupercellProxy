@@ -22,7 +22,7 @@ internal sealed class ProxyHomeVisitor(ProxyConnection connection)
             await connection
                 .WriteAsync(new VisitHomeTargetMessage
                 {
-                    Unknown0 = 0x00,
+                    LanguageIndex = 0x00,
                     Target = target
                 },
                     MessageDirection.Serverbound,

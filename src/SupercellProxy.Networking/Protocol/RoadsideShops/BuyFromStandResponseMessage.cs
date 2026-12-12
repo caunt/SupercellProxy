@@ -11,14 +11,11 @@ namespace SupercellProxy.Networking.Protocol.RoadsideShops;
 /// </summary>
 /// <param name="BuyerId">Home of the player who bought the stand; <see langword="null"/> when nobody did.</param>
 /// <param name="HomeOwnerId">Home that owns the shop.</param>
-/// <param name="Status">
-/// Outcome: <see cref="SuccessfulStatus"/> when the purchase went through, <see cref="BuyerUpdateStatus"/> when the message only
-/// reports that the stand got a buyer; other values are refusals whose meanings are not identified.
-/// </param>
+/// <param name="Status">Add: 1 is ignored silently; 2 is a server error (logs RESPONSE_CODE_SERVER_ERROR); 4 opens a popup; any other value is only logged ("response code: %d").</param>
 /// <param name="Quantity">How many goods the stand holds.</param>
 /// <param name="Price">Coin price of the whole stand.</param>
 /// <param name="SlotIndex">Stand position in the shop.</param>
-/// <param name="ContextValue">Extra number the server sends; the client does not read it and its meaning is not identified.</param>
+/// <param name="DiamondPrice">Diamonds the purchase cost, or -1 when it cost none. Native only reports it to analytics, next to the coin price.</param>
 /// <param name="ItemGlobalId">Global id of the goods on the stand.</param>
 public sealed record BuyFromStandResponseMessage([property: JsonPropertyName("BuyerId")] LongId? BuyerId,
     [property: JsonPropertyName("HomeOwnerId")] LongId? HomeOwnerId,
@@ -26,7 +23,7 @@ public sealed record BuyFromStandResponseMessage([property: JsonPropertyName("Bu
     int Quantity,
     int Price,
     int SlotIndex,
-    int ContextValue,
+    int DiamondPrice,
     [property: JsonPropertyName("ItemGlobalId")] int ItemGlobalId) : CodecMessage<BuyFromStandResponseMessage>, ICodecProvider<BuyFromStandResponseMessage>
 {
     /// <summary>Status of a message that only reports that a stand got a buyer, sent to the shop's visitors.</summary>
@@ -49,16 +46,16 @@ public sealed record BuyFromStandResponseMessage([property: JsonPropertyName("Bu
             Codecs.VarInt,
             static message => message.SlotIndex,
             Codecs.VarInt,
-            static message => message.ContextValue,
+            static message => message.DiamondPrice,
             Codecs.VarInt,
             static message => message.ItemGlobalId,
-            static (buyerId, homeOwnerId, status, quantity, price, slotIndex, contextValue, itemGlobalId) => new BuyFromStandResponseMessage(buyerId,
+            static (buyerId, homeOwnerId, status, quantity, price, slotIndex, diamondPrice, itemGlobalId) => new BuyFromStandResponseMessage(buyerId,
                 homeOwnerId,
                 status,
                 quantity,
                 price,
                 slotIndex,
-                contextValue,
+                diamondPrice,
                 itemGlobalId)),
         trailingDataMessage: "Roadside purchase result has trailing data.");
 }

@@ -27,24 +27,24 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
         Text.Codec,
         static entry => new Text(entry.Subject, entry.Body),
         Codecs.VarInt,
-        static entry => entry.Unknown8,
+        static entry => entry.GameObjectId,
         LinkedAccounts.Codec,
         static entry => new LinkedAccounts(entry.FacebookId, entry.GameCenterId),
         UnknownValues.Codec,
-        static entry => new UnknownValues(entry.Unknown9,
-            entry.Unknown10,
-            entry.Unknown11,
-            entry.Unknown12,
-            entry.Unknown13,
-            entry.Unknown14),
+        static entry => new UnknownValues(entry.RewardCoins,
+            entry.RewardDiamonds,
+            entry.RewardVoucher1Count,
+            entry.RewardVoucher2Count,
+            entry.RewardVoucher3Count,
+            entry.RewardVoucher4Count),
         CustomText.Codec,
         static entry => new CustomText(entry.CustomSubject, entry.CustomBody),
         Reward.Codec,
         static entry => new Reward(entry.RewardGlobalId, entry.RewardCount),
         Codecs.OptionalUtf8String,
-        static entry => entry.UnknownString0,
+        static entry => entry.CustomImageAddress,
         Codecs.OptionalUtf8String,
-        static entry => entry.UnknownString1,
+        static entry => entry.CustomMobileImageAddress,
         static (rewardState,
             category,
             id,
@@ -52,13 +52,13 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
             recipient,
             unknown7,
             text,
-            unknown8,
+            gameObjectId,
             linkedAccounts,
             unknownValues,
             customText,
             reward,
-            unknownString0,
-            unknownString1) => new MailEntry
+            customImageAddress,
+            customMobileImageAddress) => new MailEntry
             {
                 RewardState = rewardState,
                 Category = category,
@@ -71,21 +71,21 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
                 Unknown7 = unknown7,
                 Subject = text.Subject,
                 Body = text.Body,
-                Unknown8 = unknown8,
+                GameObjectId = gameObjectId,
                 FacebookId = linkedAccounts.FacebookId,
                 GameCenterId = linkedAccounts.GameCenterId,
-                Unknown9 = unknownValues.Unknown9,
-                Unknown10 = unknownValues.Unknown10,
-                Unknown11 = unknownValues.Unknown11,
-                Unknown12 = unknownValues.Unknown12,
-                Unknown13 = unknownValues.Unknown13,
-                Unknown14 = unknownValues.Unknown14,
+                RewardCoins = unknownValues.RewardCoins,
+                RewardDiamonds = unknownValues.RewardDiamonds,
+                RewardVoucher1Count = unknownValues.RewardVoucher1Count,
+                RewardVoucher2Count = unknownValues.RewardVoucher2Count,
+                RewardVoucher3Count = unknownValues.RewardVoucher3Count,
+                RewardVoucher4Count = unknownValues.RewardVoucher4Count,
                 CustomSubject = customText.CustomSubject,
                 CustomBody = customText.CustomBody,
                 RewardGlobalId = reward.RewardGlobalId,
                 RewardCount = reward.RewardCount,
-                UnknownString0 = unknownString0,
-                UnknownString1 = unknownString1,
+                CustomImageAddress = customImageAddress,
+                CustomMobileImageAddress = customMobileImageAddress,
             });
 
     /// <summary>
@@ -109,13 +109,13 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     /// <summary>
     /// Gets or sets the title that goes with <see cref="CustomBody"/>; <see langword="null"/> when absent.
     /// </summary>
-    /// <value>An optional string sent right after <see cref="Unknown14"/>, opening the custom text block.</value>
+    /// <value>An optional string sent right after <see cref="RewardVoucher4Count"/>, opening the custom text block.</value>
     public string? CustomSubject { get; init; }
 
     /// <summary>
     /// Gets or sets the Facebook id linked to the letter's sender; <see langword="null"/> when none.
     /// </summary>
-    /// <value>The sender's Facebook account id as text, sent after <see cref="Unknown8"/>; it is personal data and should not be logged.</value>
+    /// <value>The sender's Facebook account id as text, sent after <see cref="GameObjectId"/>; it is personal data and should not be logged.</value>
     [JsonPropertyName("FacebookId")]
     public string? FacebookId { get; init; }
 
@@ -186,35 +186,25 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     /// <value>An optional string sent after <see cref="Unknown7"/>, opening the letter's text block; <see langword="null"/> when absent.</value>
     public string? Subject { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second of six numbers sent after the sender's linked accounts; its meaning is not identified.
-    /// </summary>
-    /// <value>A variable-length integer read right after <see cref="Unknown9"/>, kept so the letter re-encodes unchanged.</value>
-    public int Unknown10 { get; init; }
+    /// <summary>Gets or sets the diamonds the gift letter grants; checked before any other reward.</summary>
+    /// <value>A variable-length integer read right after <see cref="RewardCoins"/>, kept so the letter re-encodes unchanged.</value>
+    public int RewardDiamonds { get; init; }
 
-    /// <summary>
-    /// Gets or sets the third of those six numbers; not identified.
-    /// </summary>
-    /// <value>A variable-length integer read right after <see cref="Unknown10"/>, kept as received.</value>
-    public int Unknown11 { get; init; }
+    /// <summary>Gets or sets how many first-tier vouchers the gift letter grants.</summary>
+    /// <value>A variable-length integer read right after <see cref="RewardDiamonds"/>, kept as received.</value>
+    public int RewardVoucher1Count { get; init; }
 
-    /// <summary>
-    /// Gets or sets the fourth of those six numbers; not identified.
-    /// </summary>
-    /// <value>A variable-length integer read right after <see cref="Unknown11"/>, kept as received.</value>
-    public int Unknown12 { get; init; }
+    /// <summary>Gets or sets how many second-tier vouchers the gift letter grants.</summary>
+    /// <value>A variable-length integer read right after <see cref="RewardVoucher1Count"/>, kept as received.</value>
+    public int RewardVoucher2Count { get; init; }
 
-    /// <summary>
-    /// Gets or sets the fifth of those six numbers; not identified.
-    /// </summary>
-    /// <value>A variable-length integer read right after <see cref="Unknown12"/>, kept as received.</value>
-    public int Unknown13 { get; init; }
+    /// <summary>Gets or sets how many third-tier vouchers the gift letter grants.</summary>
+    /// <value>A variable-length integer read right after <see cref="RewardVoucher2Count"/>, kept as received.</value>
+    public int RewardVoucher3Count { get; init; }
 
-    /// <summary>
-    /// Gets or sets the sixth of those six numbers; not identified.
-    /// </summary>
-    /// <value>A variable-length integer read right after <see cref="Unknown13"/> and just before <see cref="CustomSubject"/>, kept as received.</value>
-    public int Unknown14 { get; init; }
+    /// <summary>Gets or sets how many fourth-tier vouchers the gift letter grants.</summary>
+    /// <value>A variable-length integer read right after <see cref="RewardVoucher3Count"/> and just before <see cref="CustomSubject"/>, kept as received.</value>
+    public int RewardVoucher4Count { get; init; }
 
     /// <summary>
     /// Gets or sets the number sent between the recipient and the letter's text; its meaning is not identified.
@@ -222,29 +212,21 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     /// <value>A variable-length integer read after <see cref="RecipientAvatarIdLow"/>, kept so the letter re-encodes unchanged.</value>
     public int Unknown7 { get; init; }
 
-    /// <summary>
-    /// Gets or sets the number sent between the letter's text and the sender's linked accounts; not identified.
-    /// </summary>
+    /// <summary>Gets or sets the game object the letter is about, such as the building of a helper letter. The client removes the letter when that object's letter is handled.</summary>
     /// <value>A variable-length integer read after <see cref="Body"/> and before <see cref="FacebookId"/>, kept as received.</value>
-    public int Unknown8 { get; init; }
+    public int GameObjectId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the first of six numbers sent after the sender's linked accounts; not identified.
-    /// </summary>
+    /// <summary>Gets or sets the coins the gift letter grants.</summary>
     /// <value>A variable-length integer read right after <see cref="GameCenterId"/>, kept as received.</value>
-    public int Unknown9 { get; init; }
+    public int RewardCoins { get; init; }
 
-    /// <summary>
-    /// Gets or sets the first of two texts that close the letter, after the reward; not identified.
-    /// </summary>
+    /// <summary>Gets or sets the address of the picture a gift letter shows.</summary>
     /// <value>An optional string read after <see cref="RewardCount"/>, kept so the letter re-encodes unchanged; <see langword="null"/> when absent.</value>
-    public string? UnknownString0 { get; init; }
+    public string? CustomImageAddress { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second of the two closing texts; not identified.
-    /// </summary>
-    /// <value>An optional string, the last field of the letter, read after <see cref="UnknownString0"/>; <see langword="null"/> when absent.</value>
-    public string? UnknownString1 { get; init; }
+    /// <summary>Gets or sets the address of the picture a gift letter shows on phones.</summary>
+    /// <value>An optional string, the last field of the letter, read after <see cref="CustomImageAddress"/>; <see langword="null"/> when absent.</value>
+    public string? CustomMobileImageAddress { get; init; }
 
     // The custom subject and body.
     private readonly record struct CustomText(string? CustomSubject, string? CustomBody)
@@ -311,25 +293,30 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     }
 
     // The six unnamed values native reads after the linked ids.
-    private readonly record struct UnknownValues(int Unknown9, int Unknown10, int Unknown11, int Unknown12, int Unknown13, int Unknown14)
+    private readonly record struct UnknownValues(int RewardCoins,
+        int RewardDiamonds,
+        int RewardVoucher1Count,
+        int RewardVoucher2Count,
+        int RewardVoucher3Count,
+        int RewardVoucher4Count)
     {
         public static ICodec<UnknownValues> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-            static segment => segment.Unknown9,
+            static segment => segment.RewardCoins,
             Codecs.VarInt,
-            static segment => segment.Unknown10,
+            static segment => segment.RewardDiamonds,
             Codecs.VarInt,
-            static segment => segment.Unknown11,
+            static segment => segment.RewardVoucher1Count,
             Codecs.VarInt,
-            static segment => segment.Unknown12,
+            static segment => segment.RewardVoucher2Count,
             Codecs.VarInt,
-            static segment => segment.Unknown13,
+            static segment => segment.RewardVoucher3Count,
             Codecs.VarInt,
-            static segment => segment.Unknown14,
-            static (unknown9, unknown10, unknown11, unknown12, unknown13, unknown14) => new UnknownValues(unknown9,
-                unknown10,
-                unknown11,
-                unknown12,
-                unknown13,
-                unknown14));
+            static segment => segment.RewardVoucher4Count,
+            static (rewardCoins, rewardDiamonds, rewardVoucher1Count, rewardVoucher2Count, rewardVoucher3Count, rewardVoucher4Count) => new UnknownValues(rewardCoins,
+                rewardDiamonds,
+                rewardVoucher1Count,
+                rewardVoucher2Count,
+                rewardVoucher3Count,
+                rewardVoucher4Count));
     }
 }

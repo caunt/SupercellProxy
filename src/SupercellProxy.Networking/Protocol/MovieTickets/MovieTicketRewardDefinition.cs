@@ -25,7 +25,7 @@ public sealed record MovieTicketRewardDefinition
     [JsonPropertyName("SeasonalCurrency")]
     public MovieTicketRewardValue? SeasonalCurrency { get; init; }
 
-    /// <summary>Gets or sets which of the reward kinds applies, as text: 0 money, 1 decorations, 2 goods, 4 seasonal currency.</summary>
+    /// <summary>Gets or sets the reward kind as written in the table. Native ignores it and picks the reward from whichever reward key is present.</summary>
     /// <value>One of the strings <c>"0"</c>, <c>"1"</c>, <c>"2"</c> or <c>"4"</c>; the meaning of any other value, including <see langword="null"/>, is not yet identified.</value>
     [JsonPropertyName("Type")]
     public string? Type { get; init; }

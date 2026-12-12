@@ -27,7 +27,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
         Codecs.VarInt,
         static message => message.LoginVersion,
         Codecs.VarInt,
-        static message => message.ServerBuild,
+        static message => message.PlayerTier,
         Codecs.Boolean,
         static message => message.Unknown1,
         Codecs.LongId,
@@ -53,7 +53,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
         static message => message.ContentUrls,
         TrailingBlocks.Codec,
         static message => new TrailingBlocks(message.SessionData,
-            new Presence<string?>(message.HasTrailingText, message.TrailingText),
+            new Presence<string?>(message.HasTrailingText, message.QuagoAdditionalId),
             message.OptionalTexts,
             new Presence<PermissionsBlock>(message.HasPermissionsBlock,
                 new PermissionsBlock(message.Permissions, message.CreateCountryCode)),
@@ -61,7 +61,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
         static (sessionCount,
             playTimeSeconds,
             loginVersion,
-            serverBuild,
+            playerTier,
             unknown1,
             accountId,
             homeId,
@@ -77,7 +77,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
                 SessionCount = sessionCount,
                 PlayTimeSeconds = playTimeSeconds,
                 LoginVersion = loginVersion,
-                ServerBuild = serverBuild,
+                PlayerTier = playerTier,
                 Unknown1 = unknown1,
                 AccountId = accountId,
                 HomeId = homeId,
@@ -93,7 +93,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
                 ContentUrls = contentUrls,
                 SessionData = trailingBlocks.SessionData,
                 HasTrailingText = trailingBlocks.Text.IsPresent,
-                TrailingText = trailingBlocks.Text.Value,
+                QuagoAdditionalId = trailingBlocks.Text.Value,
                 OptionalTexts = trailingBlocks.OptionalTexts,
                 HasPermissionsBlock = trailingBlocks.Permissions.IsPresent,
                 Permissions = trailingBlocks.Permissions.Value.Permissions,
@@ -203,7 +203,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// <value>
     /// Four texts of unidentified meaning, each behind its own presence flag; <see langword="null"/> when the payload ends before the block.
     /// </value>
-    public LoginOkOptionalTexts? OptionalTexts { get; init; }
+    public HelpshiftSettings? OptionalTexts { get; init; }
 
     /// <summary>Gets or sets the support desk settings release 1.74.99 sends as its own trailing block after the permissions block.</summary>
     /// <value>The support login token, help center address and channel key, or <see langword="null"/> when the payload ends before them, as it does for older releases.</value>
@@ -239,13 +239,11 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// </value>
     public required int PlayTimeSeconds { get; init; }
 
-    /// <summary>
-    /// Gets or sets the number sent after the game release; captured logins carry 1, and its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the player's support tier, sent to the support desk as a "tier" tag.</summary>
     /// <value>
     /// A variable-length integer written after <see cref="LoginVersion"/>; despite its name it has not been tied to a server build.
     /// </value>
-    public required int ServerBuild { get; init; }
+    public required int PlayerTier { get; init; }
 
     /// <summary>
     /// Gets or sets the server's clock at login, as Unix milliseconds written in text.
@@ -270,12 +268,12 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// </value>
     public LoginOkSessionData? SessionData { get; init; }
 
-    /// <summary>Gets or sets the second trailing block's text, present only when the server sent more bytes.</summary>
+    /// <summary>Gets or sets the id the client passes to the Quago anti-cheat SDK as its additional id.</summary>
     /// <value>
     /// An optional string whose meaning is not identified; <see langword="null"/> both when the block is missing and when the server sent a
     /// <see langword="null"/> text, which <see cref="HasTrailingText"/> tells apart.
     /// </value>
-    public string? TrailingText { get; init; }
+    public string? QuagoAdditionalId { get; init; }
 
     /// <summary>
     /// Gets or sets the flag sent after the server build number; its meaning is not identified.
@@ -283,7 +281,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// <value>
     /// <see langword="true"/> if the server set this flag; otherwise, <see langword="false"/>.
     /// </value>
-    /// <remarks>The flag is the Boolean written between <see cref="ServerBuild"/> and <see cref="AccountId"/>; nothing in this library reads it.</remarks>
+    /// <remarks>The flag is the Boolean written between <see cref="PlayerTier"/> and <see cref="AccountId"/>; nothing in this library reads it.</remarks>
     public required bool Unknown1 { get; init; }
 
     // The linked third-party account ids, read as one group to keep the field list within a composite.
@@ -316,7 +314,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     // Native reads each block only while payload bytes remain, so older servers end the message earlier.
     private readonly record struct TrailingBlocks(LoginOkSessionData? SessionData,
         Presence<string?> Text,
-        LoginOkOptionalTexts? OptionalTexts,
+        HelpshiftSettings? OptionalTexts,
         Presence<PermissionsBlock> Permissions,
         SupportSettings? SupportSettings)
     {
@@ -324,7 +322,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
             static blocks => blocks.SessionData,
             Codecs.Trailing(Codecs.Present(Codecs.OptionalUtf8String), absent: default, static text => text.IsPresent),
             static blocks => blocks.Text,
-            Codecs.Trailing(LoginOkOptionalTexts.Codec),
+            Codecs.Trailing(HelpshiftSettings.Codec),
             static blocks => blocks.OptionalTexts,
             Codecs.Trailing(Codecs.Present(PermissionsBlock.Codec),
                 absent: default,

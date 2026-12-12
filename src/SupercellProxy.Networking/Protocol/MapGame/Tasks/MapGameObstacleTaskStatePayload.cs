@@ -14,13 +14,13 @@ public sealed record MapGameObstacleTaskStatePayload : MapGameTaskStatePayload, 
     internal const string NativeTaskType = "Obstacle";
 
     /// <summary>Initializes a new instance of the <see cref="MapGameObstacleTaskStatePayload"/> record. Creates the state from its decoded fields.</summary>
-    /// <param name="positive">The native <c>Positive</c> flag; its meaning is not identified.</param>
+    /// <param name="isPositive">Whether the obstacle rolled the good outcome; see <see cref="IsPositive"/>.</param>
     /// <param name="helpRequestSent">Whether help was asked for the task.</param>
     /// <param name="helperAvatarId">Account of the player who helped; <see langword="null"/> when nobody did.</param>
     /// <param name="rewardData">Reward of the task; <see langword="null"/> when not drawn yet.</param>
-    public MapGameObstacleTaskStatePayload(bool positive, bool helpRequestSent, LongId? helperAvatarId, ReadOnlyMemory<CommandDataReferenceVarIntPair>? rewardData)
+    public MapGameObstacleTaskStatePayload(bool isPositive, bool helpRequestSent, LongId? helperAvatarId, ReadOnlyMemory<CommandDataReferenceVarIntPair>? rewardData)
     {
-        Positive = positive;
+        IsPositive = isPositive;
         HelpRequestSent = helpRequestSent;
         HelperAvatarId = helperAvatarId;
         RewardData = rewardData is null ? null : (ReadOnlyMemory<CommandDataReferenceVarIntPair>?)rewardData.Value.ToArray();
@@ -28,14 +28,14 @@ public sealed record MapGameObstacleTaskStatePayload : MapGameTaskStatePayload, 
 
     /// <inheritdoc />
     public static ICodec<MapGameObstacleTaskStatePayload> Codec { get; } = Codecs.Composite(Codecs.Boolean,
-        static value => value.Positive,
+        static value => value.IsPositive,
         Codecs.Boolean,
         static value => value.HelpRequestSent,
         Codecs.OptionalLongId,
         static value => value.HelperAvatarId,
         Codecs.OptionalValue(Codecs.Memory(CommandDataReferenceVarIntPair.Codec, CommandVarIntPair.ArrayCount)),
         static value => value.RewardData,
-        static (positive, helpRequestSent, helperAvatarId, rewardData) => new MapGameObstacleTaskStatePayload(positive,
+        static (isPositive, helpRequestSent, helperAvatarId, rewardData) => new MapGameObstacleTaskStatePayload(isPositive,
             helpRequestSent,
             helperAvatarId,
             rewardData));
@@ -53,12 +53,10 @@ public sealed record MapGameObstacleTaskStatePayload : MapGameTaskStatePayload, 
     [JsonPropertyName("HelperAvatarId")]
     public LongId? HelperAvatarId { get; init; }
 
-    /// <summary>
-    /// Gets the native <c>Positive</c> flag.
-    /// </summary>
+    /// <summary>Gets whether the obstacle rolled the good outcome. A positive obstacle pays the obstacle's positive reward set; a negative one pays the negative set and needs help from another player.</summary>
     /// <value><see langword="true"/> if the flag is set; otherwise, <see langword="false"/>.</value>
-    /// <remarks>Its meaning is not yet identified.</remarks>
-    public bool Positive { get; }
+    [JsonPropertyName("Positive")]
+    public bool IsPositive { get; }
 
     /// <summary>
     /// Gets the reward granted for the task (native JSON <c>RewardData</c>).

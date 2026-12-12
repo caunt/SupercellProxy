@@ -10,11 +10,11 @@ namespace SupercellProxy.Networking.Protocol.Telemetry.Analytics;
 /// <param name="Counters">The fourth part.</param>
 /// <param name="Timestamp">The fifth part.</param>
 /// <param name="ThirdStatistics">The sixth part.</param>
-public sealed record AnalyticsContext(AnalyticsContextValues? Values,
+public sealed record AnalyticsContext(AnalyticsBatteryLevel? Values,
     AnalyticsContextStatistics? FirstStatistics,
     AnalyticsContextStatistics? SecondStatistics,
-    AnalyticsContextCounters? Counters,
-    AnalyticsContextTimestamp? Timestamp,
+    AnalyticsThermalState? Counters,
+    AnalyticsContextDuration? Timestamp,
     AnalyticsContextStatistics? ThirdStatistics) : ICodecProvider<AnalyticsContext>
 {
     /// <inheritdoc />
@@ -32,7 +32,7 @@ public sealed record AnalyticsContext(AnalyticsContextValues? Values,
         bool hasThirdStatistics = stream.ReadBoolean();
 
         // Each present section follows in flag order; an absent one takes no bytes.
-        AnalyticsContextValues? values = hasValues ? AnalyticsContextValues.Codec.Read(stream) : null;
+        AnalyticsBatteryLevel? values = hasValues ? AnalyticsBatteryLevel.Codec.Read(stream) : null;
         AnalyticsContextStatistics? firstStatistics = hasFirstStatistics ? AnalyticsContextStatistics.Codec.Read(stream) : null;
 
         AnalyticsContextStatistics? secondStatistics = hasSecondStatistics
@@ -40,8 +40,8 @@ public sealed record AnalyticsContext(AnalyticsContextValues? Values,
             : null;
 
         // The counters and timestamp; the third statistics are read last, when the record is built.
-        AnalyticsContextCounters? counters = hasCounters ? AnalyticsContextCounters.Codec.Read(stream) : null;
-        AnalyticsContextTimestamp? timestamp = hasTimestamp ? AnalyticsContextTimestamp.Codec.Read(stream) : null;
+        AnalyticsThermalState? counters = hasCounters ? AnalyticsThermalState.Codec.Read(stream) : null;
+        AnalyticsContextDuration? timestamp = hasTimestamp ? AnalyticsContextDuration.Codec.Read(stream) : null;
 
         return new AnalyticsContext(values,
             firstStatistics,
@@ -63,13 +63,13 @@ public sealed record AnalyticsContext(AnalyticsContextValues? Values,
             stream.WriteBoolean(context.ThirdStatistics is not null);
 
             // Only present sections are written, in the same order as their flags.
-            WriteIfPresent(stream, AnalyticsContextValues.Codec, context.Values);
+            WriteIfPresent(stream, AnalyticsBatteryLevel.Codec, context.Values);
             WriteIfPresent(stream, AnalyticsContextStatistics.Codec, context.FirstStatistics);
             WriteIfPresent(stream, AnalyticsContextStatistics.Codec, context.SecondStatistics);
 
             // The counters, timestamp and third statistics close the context.
-            WriteIfPresent(stream, AnalyticsContextCounters.Codec, context.Counters);
-            WriteIfPresent(stream, AnalyticsContextTimestamp.Codec, context.Timestamp);
+            WriteIfPresent(stream, AnalyticsThermalState.Codec, context.Counters);
+            WriteIfPresent(stream, AnalyticsContextDuration.Codec, context.Timestamp);
             WriteIfPresent(stream, AnalyticsContextStatistics.Codec, context.ThirdStatistics);
         });
 

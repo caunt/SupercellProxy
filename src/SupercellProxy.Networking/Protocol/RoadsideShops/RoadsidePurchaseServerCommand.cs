@@ -11,14 +11,14 @@ namespace SupercellProxy.Networking.Protocol.RoadsideShops;
 /// </summary>
 /// <param name="BuyerId">Home of the player who bought the stand; other homes ignore the command.</param>
 /// <param name="ShopOwnerId">Home that owns the shop.</param>
-/// <param name="ContextId">Third home or account id of the command; the client does not read it and its meaning is not identified.</param>
+/// <param name="ShopOwnerAccountId">Account of the shop's owner. The client does not read it; it repeats ShopOwnerId in every capture.</param>
 /// <param name="ItemGlobalId">Global id of the bought goods.</param>
 /// <param name="SlotIndex">Position of the bought stand in the shop.</param>
 /// <param name="Quantity">How many goods the buyer gets.</param>
 /// <param name="Price">Coins the buyer pays.</param>
 public sealed record RoadsidePurchaseServerCommand([property: JsonPropertyName("BuyerId")] LongId BuyerId,
     [property: JsonPropertyName("ShopOwnerId")] LongId ShopOwnerId,
-    [property: JsonPropertyName("ContextId")] LongId ContextId,
+    [property: JsonPropertyName("ContextId")] LongId ShopOwnerAccountId,
     [property: JsonPropertyName("ItemGlobalId")] int ItemGlobalId,
     int SlotIndex,
     int Quantity,
@@ -33,7 +33,7 @@ public sealed record RoadsidePurchaseServerCommand([property: JsonPropertyName("
         Codecs.LongId,
         static command => command.ShopOwnerId,
         Codecs.LongId,
-        static command => command.ContextId,
+        static command => command.ShopOwnerAccountId,
         Codecs.BigEndianInt32,
         static command => command.ItemGlobalId,
         Codecs.BigEndianInt32,
