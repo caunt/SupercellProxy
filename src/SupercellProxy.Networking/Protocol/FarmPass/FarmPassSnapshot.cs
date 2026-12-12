@@ -3,6 +3,10 @@ using System.Text.Json.Serialization;
 
 using SupercellProxy.Networking.Protocol.FarmPass.Rewards;
 
+using SupercellProxy.Networking.Protocol.FarmPass.Seen;
+
+using SupercellProxy.Networking.Protocol.Timing;
+
 namespace SupercellProxy.Networking.Protocol.FarmPass;
 
 /// <summary>Saved Farm Pass state of a home: its daily and weekly tasks, the joined season, and claimed perks.</summary>
@@ -99,4 +103,40 @@ public sealed record FarmPassSnapshot
     /// <summary>Gets or sets the season whose subscription popup the player saw.</summary>
     /// <value>A Farm Pass live event id, saved as <c>SubscriptionPopupSeenSeasonId</c>; -1 for none.</value>
     public int SubscriptionPopupSeenSeasonId { get; init; } = -1;
+
+    /// <summary>Gets or sets the countdown to the end of the current Farm Pass season.</summary>
+    /// <value>The countdown saved as <c>Timer</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("Timer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public TimerSnapshot? SeasonTimer { get; init; }
+
+    /// <summary>Gets or sets when the current Farm Pass season started.</summary>
+    /// <value>Seconds saved as <c>SeasonStartTime</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("SeasonStartTime")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SeasonStartTime { get; init; }
+
+    /// <summary>Gets or sets when the current Farm Pass season ends.</summary>
+    /// <value>Seconds saved as <c>SeasonEndTime</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("SeasonEndTime")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SeasonEndTime { get; init; }
+
+    /// <summary>Gets or sets the experience level the season's tasks were picked for.</summary>
+    /// <value>The level saved as <c>ExpLevel</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("ExpLevel")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ExperienceLevel { get; init; }
+
+    /// <summary>Gets or sets the Farm Pass points the player has already seen counted.</summary>
+    /// <value>The points saved as <c>FarmPointsSeen</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("FarmPointsSeen")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? FarmPointsSeen { get; init; }
+
+    /// <summary>Gets or sets the Farm Pass notifications waiting for the player.</summary>
+    /// <value>One entry per notification, saved as <c>Notifications</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("Notifications")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<FarmPassNotificationSnapshot>? Notifications { get; init; }
 }

@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Timing;
+
 namespace SupercellProxy.Networking.Protocol.MiniPass;
 
 /// <summary>Saved identity and progress for the current Mini Pass.</summary>
@@ -64,4 +66,22 @@ public sealed record MiniPassInstanceSnapshot
     /// <summary>Gets or sets whether the player has seen the pass's introduction.</summary>
     /// <value><see langword="true"/> if a <see cref="SetMiniPassStateFlagsCommand"/> has set flag bit 0 (value 1); otherwise, <see langword="false"/>.</value>
     public bool TutorialSeen { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the pass has ended.</summary>
+    /// <value><see langword="true"/> once ended, saved as <c>Ended</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("Ended")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Ended { get; init; }
+
+    /// <summary>Gets or sets the countdown until the celebration stops waiting.</summary>
+    /// <value>The countdown saved as <c>CelebrationTimeout</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("CelebrationTimeout")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public TimerSnapshot? CelebrationTimeout { get; init; }
+
+    /// <summary>Gets or sets the countdown until the end screen stops waiting.</summary>
+    /// <value>The countdown saved as <c>EndScreenTimeout</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("EndScreenTimeout")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public TimerSnapshot? EndScreenTimeout { get; init; }
 }

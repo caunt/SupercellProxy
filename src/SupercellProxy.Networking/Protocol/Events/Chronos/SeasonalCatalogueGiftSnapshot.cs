@@ -41,4 +41,10 @@ public sealed record SeasonalCatalogueGiftSnapshot
     /// <value>A data-table global id that identifies both the table and the row of the granted resource.</value>
     [JsonPropertyName("d")]
     public int RewardGlobalId { get; init; }
+
+    /// <summary>Gets or sets the gift's <c>edc</c> counter.</summary>
+    /// <value>The number saved as <c>edc</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("edc")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Edc { get; init; }
 }

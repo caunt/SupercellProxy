@@ -1,5 +1,7 @@
 using System.Collections.Immutable;
 
+using SupercellProxy.Networking.Protocol.GameObjects;
+
 namespace SupercellProxy.Networking.Protocol.Avatars;
 
 /// <summary>
@@ -20,24 +22,24 @@ public sealed record AvatarDataObjectsSnapshot
     /// <value>
     /// The decoration canvas's entries; empty when the document lists none.
     /// </value>
-    public ImmutableArray<FarmObjectSnapshot> Decoration { get; init; } = [];
+    public ImmutableArray<GameObjectSnapshot> Decoration { get; init; } = [];
 
     /// <summary>Gets or sets the avatar-owned farm object metadata.</summary>
     /// <value>
-    /// One entry per avatar-tracked object of the farm layout; the entries of each data id correspond, in order, to the layout's
-    /// objects of that id. Empty when the document lists none.
+    /// One entry per avatar-tracked object of the farm layout, saved by the same native object as its layout entry, so it uses the same keys;
+    /// the entries of each data id correspond, in order, to the layout's objects of that id. Empty when the document lists none.
     /// </value>
-    public ImmutableArray<FarmObjectSnapshot> Farm { get; init; } = [];
+    public ImmutableArray<GameObjectSnapshot> Farm { get; init; } = [];
 
     /// <summary>Gets or sets the avatar-owned fishing-area object metadata.</summary>
     /// <value>
     /// The fishing lake's entries; empty when the document lists none.
     /// </value>
-    public ImmutableArray<FarmObjectSnapshot> Fishing { get; init; } = [];
+    public ImmutableArray<GameObjectSnapshot> Fishing { get; init; } = [];
 
     /// <summary>Gets or sets the avatar-owned town object metadata.</summary>
     /// <value>
     /// The town's entries; empty when the document lists none.
     /// </value>
-    public ImmutableArray<FarmObjectSnapshot> Town { get; init; } = [];
+    public ImmutableArray<GameObjectSnapshot> Town { get; init; } = [];
 }

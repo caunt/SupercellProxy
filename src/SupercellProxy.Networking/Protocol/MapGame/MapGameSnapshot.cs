@@ -7,6 +7,8 @@ using SupercellProxy.Networking.Protocol.MapGame.Wallets;
 
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Timing;
+
 namespace SupercellProxy.Networking.Protocol.MapGame;
 
 /// <summary>Valley state saved with a home: the season it belongs to, the board, quests, shop, wallet and notifications.</summary>
@@ -57,4 +59,10 @@ public sealed record MapGameSnapshot
     /// <summary>Gets or sets the retained Valley wallet and piggy-bank state.</summary>
     /// <value>One coin wallet per Valley game plus the optional piggy bank; <see langword="null"/> when no wallet state was saved.</value>
     public MapGameWalletManagerSnapshot? WalletManager { get; init; }
+
+    /// <summary>Gets or sets the Valley manager's countdown.</summary>
+    /// <value>The countdown saved as <c>Timer</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("Timer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public TimerSnapshot? Timer { get; init; }
 }

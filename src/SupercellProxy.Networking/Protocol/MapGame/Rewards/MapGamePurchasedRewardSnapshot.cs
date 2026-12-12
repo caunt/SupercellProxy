@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.MapGame.Rewards.Purchased;
+
 namespace SupercellProxy.Networking.Protocol.MapGame.Rewards;
 
 /// <summary>An offer bought from a Valley game's shop, saved in its <c>PurchasedRewards</c> list.</summary>
@@ -15,6 +17,6 @@ public sealed record MapGamePurchasedRewardSnapshot
     public int RewardGlobalId { get; init; }
 
     /// <summary>Gets or sets a copy of the bought offer.</summary>
-    /// <value>The offer as the player bought it; <see langword="null"/> when not saved.</value>
-    public MapGameShopTierRewardSnapshot? TierReward { get; init; }
+    /// <value>The wrapper saved as <c>TierReward</c> that holds the offer as the player bought it; <see langword="null"/> when not saved.</value>
+    public MapGamePurchasedTierRewardSnapshot? TierReward { get; init; }
 }

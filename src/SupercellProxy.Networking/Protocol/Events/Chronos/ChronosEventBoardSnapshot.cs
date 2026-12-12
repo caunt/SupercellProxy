@@ -27,4 +27,16 @@ public sealed record ChronosEventBoardSnapshot
     /// <value>The saved <c>RandomSeedFix</c>: above 0 when <see cref="RandomSeed"/> holds the generator; every real save has 1.</value>
     [JsonPropertyName("RandomSeedFix")]
     public int RandomSeedFix { get; init; }
+
+    /// <summary>Gets or sets the notification state of each event board notification.</summary>
+    /// <value>One state per notification, saved as <c>notificationStates</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("notificationStates")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? NotificationStates { get; init; }
+
+    /// <summary>Gets or sets the finished events that still wait for their end to be handled.</summary>
+    /// <value>Events in the same form as <see cref="Events"/>, saved as <c>PendingFinishedEvents</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("PendingFinishedEvents")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<ChronosEventSnapshot>? PendingFinishedEvents { get; init; }
 }

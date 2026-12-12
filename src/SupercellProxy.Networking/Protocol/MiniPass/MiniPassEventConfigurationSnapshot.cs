@@ -14,4 +14,16 @@ public sealed record MiniPassEventConfigurationSnapshot
     /// <value>Saved as <c>passType</c>; the name of the Mini Pass table row the event selects, or <see langword="null"/> when absent.</value>
     [JsonPropertyName("passType")]
     public string? PassType { get; init; }
+
+    /// <summary>Gets or sets how long the pass runs for the player once started.</summary>
+    /// <value>Seconds saved as <c>personalDuration</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("personalDuration")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PersonalDuration { get; init; }
+
+    /// <summary>Gets or sets the seed the pass's random choices start from.</summary>
+    /// <value>The seed saved as <c>propRandomSeed</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("propRandomSeed")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? RandomSeed { get; init; }
 }

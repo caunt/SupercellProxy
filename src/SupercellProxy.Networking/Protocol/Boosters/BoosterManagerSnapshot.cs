@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Boosters.FreshBeats;
+
 namespace SupercellProxy.Networking.Protocol.Boosters;
 
 /// <summary>Represents the decoded <c>BoosterManager</c> avatar-data document.</summary>
@@ -29,4 +31,40 @@ public sealed record BoosterManagerSnapshot
     /// <value>The tab index saved as <c>boosterUIFilter</c>; 0 when the save has none.</value>
     [JsonPropertyName("boosterUIFilter")]
     public int ScreenFilter { get; init; }
+
+    /// <summary>Gets or sets the boosters the player has thrown away.</summary>
+    /// <value>A list in the same form as <see cref="BoosterList"/>, saved as <c>BoosterDeleted</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("BoosterDeleted")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BoosterListSnapshot? DeletedBoosters { get; init; }
+
+    /// <summary>Gets or sets the fresh beats the player has thrown away.</summary>
+    /// <value>A list in the same form as <see cref="BeatList"/>, saved as <c>BeatDeleted</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("BeatDeleted")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BoosterListSnapshot? DeletedBeats { get; init; }
+
+    /// <summary>Gets or sets the progress toward the conditions that unlock boosters.</summary>
+    /// <value>The progress saved as <c>Conditions</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("Conditions")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BoosterConditionsSnapshot? Conditions { get; init; }
+
+    /// <summary>Gets or sets the replays of the animal fresh beat.</summary>
+    /// <value>The replay state saved as <c>BeatReplayAnimal</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("BeatReplayAnimal")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BeatReplaySnapshot? AnimalBeatReplay { get; init; }
+
+    /// <summary>Gets or sets the replays of the field fresh beat.</summary>
+    /// <value>The replay state saved as <c>BeatReplayField</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("BeatReplayField")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BeatReplaySnapshot? FieldBeatReplay { get; init; }
+
+    /// <summary>Gets or sets the replays of the production fresh beat.</summary>
+    /// <value>The replay state saved as <c>BeatReplayProd</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("BeatReplayProd")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BeatReplaySnapshot? ProductionBeatReplay { get; init; }
 }

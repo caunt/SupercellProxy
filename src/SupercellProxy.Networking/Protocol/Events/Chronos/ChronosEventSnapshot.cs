@@ -6,6 +6,8 @@ using SupercellProxy.Networking.Protocol.FarmTogether;
 
 using SupercellProxy.Networking.Protocol.Events.Tasks;
 
+using SupercellProxy.Networking.Protocol.Events.Chronos.Leaderboards;
+
 namespace SupercellProxy.Networking.Protocol.Events.Chronos;
 
 /// <summary>
@@ -143,4 +145,112 @@ public sealed record ChronosEventSnapshot
     /// <value>The variant of the live event the player was given; shop purchases and neighbourhood event commands carry it.</value>
     [JsonPropertyName("variantId")]
     public int VariantId { get; init; }
+
+    /// <summary>Gets or sets the version of the event the state was saved for.</summary>
+    /// <value>The version saved as <c>eventVersion</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("eventVersion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? EventVersion { get; init; }
+
+    /// <summary>Gets or sets when the event appears on the board.</summary>
+    /// <value>Seconds saved as <c>visibleStartTime</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("visibleStartTime")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? VisibleStartTime { get; init; }
+
+    /// <summary>Gets or sets when the event leaves the board.</summary>
+    /// <value>Seconds saved as <c>visibleEndTime</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("visibleEndTime")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? VisibleEndTime { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the event-end notification has been shown.</summary>
+    /// <value><see langword="true"/> once shown, saved as <c>eventEndNotificationShown</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("eventEndNotificationShown")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? EventEndNotificationShown { get; init; }
+
+    /// <summary>Gets or sets the title of the letter that carries the event's leftover reward.</summary>
+    /// <value>The title saved as <c>rewardTitle</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("rewardTitle")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RewardTitle { get; init; }
+
+    /// <summary>Gets or sets the text of the letter that carries the event's leftover reward.</summary>
+    /// <value>The text saved as <c>rewardText</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("rewardText")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RewardText { get; init; }
+
+    /// <summary>Gets or sets the seasonal object of the event.</summary>
+    /// <value>The object's data id, saved as <c>seasonalObject</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("seasonalObject")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SeasonalObjectGlobalId { get; init; }
+
+    /// <summary>Gets or sets the seasonal goods also turned into coins when the event ends.</summary>
+    /// <value>Good data ids, saved as <c>additionalSeasonalGoodsToConvertAtEventEnd</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("additionalSeasonalGoodsToConvertAtEventEnd")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? AdditionalSeasonalGoodsToConvert { get; init; }
+
+    /// <summary>Gets or sets how many coins one seasonal currency is worth when the event ends.</summary>
+    /// <value>The value saved as <c>seasonalCurrencyGoldValue</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("seasonalCurrencyGoldValue")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SeasonalCurrencyCoinValue { get; init; }
+
+    /// <summary>Gets or sets the event leaderboard the player is on.</summary>
+    /// <value>The leaderboard id saved as <c>leaderboardId</c>; 0 when none, <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("leaderboardId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? LeaderboardId { get; init; }
+
+    /// <summary>Gets or sets the lowest level that takes part in the leaderboard.</summary>
+    /// <value>The level saved as <c>leaderboardLvlMin</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("leaderboardLvlMin")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LeaderboardLowestLevel { get; init; }
+
+    /// <summary>Gets or sets the player's last known leaderboard rank.</summary>
+    /// <value>The rank saved as <c>latestKnownLeaderboardRank</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("latestKnownLeaderboardRank")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LatestKnownLeaderboardRank { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the leaderboard rank is final.</summary>
+    /// <value><see langword="true"/> once final, saved as <c>leaderboardRankIsFinal</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("leaderboardRankIsFinal")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LeaderboardRankIsFinal { get; init; }
+
+    /// <summary>Gets or sets the leaderboard tiers whose rewards the player has claimed.</summary>
+    /// <value>Tier numbers saved as <c>claimedLeaderboardRewards</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("claimedLeaderboardRewards")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? ClaimedLeaderboardRewards { get; init; }
+
+    /// <summary>Gets or sets the rewards of each leaderboard tier.</summary>
+    /// <value>One entry per tier, saved as <c>leaderboardTierRewards</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("leaderboardTierRewards")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<EventLeaderboardTierRewardSnapshot>? LeaderboardTierRewards { get; init; }
+
+    /// <summary>Gets or sets the leaderboard ranks known before the latest update.</summary>
+    /// <value>Ranks saved as <c>prevKnownLeaderboardRanks</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("prevKnownLeaderboardRanks")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<long>? PreviousKnownLeaderboardRanks { get; init; }
+
+    /// <summary>Gets or sets the leaderboard ranks known after the latest update.</summary>
+    /// <value>Ranks saved as <c>latestKnownLeaderboardRanks</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("latestKnownLeaderboardRanks")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<long>? LatestKnownLeaderboardRanks { get; init; }
+
+    /// <summary>Gets or sets the list native saves as <c>revardi</c>.</summary>
+    /// <value>Numbers saved as <c>revardi</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("revardi")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? Revardi { get; init; }
 }

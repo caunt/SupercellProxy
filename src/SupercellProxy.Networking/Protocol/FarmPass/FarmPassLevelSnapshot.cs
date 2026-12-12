@@ -47,4 +47,28 @@ public sealed record FarmPassLevelSnapshot
     /// <value>The premium baby pet reward groups as the event names them; empty when the level gives no premium baby pet.</value>
     [JsonPropertyName("premiumBabyPetRewards")]
     public ImmutableArray<FarmPassBabyPetRewardGroup> PremiumBabyPetRewards { get; init; } = [];
+
+    /// <summary>Gets or sets the premium patch rewards of the level.</summary>
+    /// <value>Reward groups in the same form as <see cref="PremiumRewards"/>, saved as <c>premiumPatchRewards</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("premiumPatchRewards")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<FarmPassRewardGroup>? PremiumPatchRewards { get; init; }
+
+    /// <summary>Gets or sets the free patch rewards of the level.</summary>
+    /// <value>Reward groups in the same form as <see cref="FreeRewards"/>, saved as <c>freePatchRewards</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("freePatchRewards")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<FarmPassRewardGroup>? FreePatchRewards { get; init; }
+
+    /// <summary>Gets or sets how the level's rewards are animated on the pass road.</summary>
+    /// <value>One entry per animated reward, saved as <c>rewardAnimationData</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("rewardAnimationData")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<FarmPassRewardAnimationSnapshot>? RewardAnimations { get; init; }
+
+    /// <summary>Gets or sets how the level's rewards are animated in the shop.</summary>
+    /// <value>One entry per animated reward, saved as <c>shopAnimationData</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("shopAnimationData")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<FarmPassRewardAnimationSnapshot>? ShopAnimations { get; init; }
 }

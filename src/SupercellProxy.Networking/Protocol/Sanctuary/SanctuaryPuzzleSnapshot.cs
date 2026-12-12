@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
 
+using System.Collections.Immutable;
+
 namespace SupercellProxy.Networking.Protocol.Sanctuary;
 
 /// <summary>Saved animal identity and the compact per-piece acquisition state.</summary>
@@ -23,4 +25,16 @@ public sealed record SanctuaryPuzzleSnapshot
     [JsonPropertyName("PiecesV2")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? PieceStates { get; init; }
+
+    /// <summary>Gets or sets the Sanctuary animal data id in the older save form.</summary>
+    /// <value>The id saved as <c>SanctuaryAnimalDataGlobalID</c>, which native still reads in place of <see cref="AnimalGlobalId"/>; <see langword="null"/> in the current form.</value>
+    [JsonPropertyName("SanctuaryAnimalDataGlobalID")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LegacyAnimalGlobalId { get; init; }
+
+    /// <summary>Gets or sets the pieces in the older save form.</summary>
+    /// <value>One entry per piece, saved as <c>Pieces</c>, which native still reads in place of <see cref="PieceStates"/>; <see langword="null"/> in the current form.</value>
+    [JsonPropertyName("Pieces")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<SanctuaryPuzzlePieceSnapshot>? LegacyPieces { get; init; }
 }

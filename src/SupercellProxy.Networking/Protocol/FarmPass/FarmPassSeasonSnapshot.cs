@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.FarmPass.Rewards;
+
 namespace SupercellProxy.Networking.Protocol.FarmPass;
 
 /// <summary>Saved state of the season the player joined: its levels, the points earned, and the passes bought.</summary>
@@ -83,4 +85,34 @@ public sealed record FarmPassSeasonSnapshot
     /// <value><see langword="true"/> if the stage holding <see cref="SeenPoints"/> was bought when the points were last marked seen; otherwise, <see langword="false"/>.</value>
     [JsonPropertyName("seenPurchased")]
     public bool SeenPurchased { get; init; }
+
+    /// <summary>Gets or sets the decorations along the season's pass road.</summary>
+    /// <value>Decoration data ids in road order, saved as <c>roadDecorations</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("roadDecorations")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? RoadDecorations { get; init; }
+
+    /// <summary>Gets or sets the chest of rewards the season left unclaimed.</summary>
+    /// <value>The chest saved as <c>chest</c>; native saves it only when it holds something, so <see langword="null"/> otherwise.</value>
+    [JsonPropertyName("chest")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public FarmPassLeftoverChestSnapshot? LeftoverChest { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the season's pass membership was taken back.</summary>
+    /// <value><see langword="true"/> when revoked, saved as <c>MembershipRevoked</c>; native saves it only when set, so <see langword="null"/> means not revoked.</value>
+    [JsonPropertyName("MembershipRevoked")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? MembershipRevoked { get; init; }
+
+    /// <summary>Gets or sets when the player was last reminded about the Farm Pass.</summary>
+    /// <value>Seconds saved as <c>lastFarmPassReminderTime</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("lastFarmPassReminderTime")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LastReminderTime { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the pass was bought, in older saves.</summary>
+    /// <value><see langword="true"/> when bought, saved as <c>purchased</c>; native still reads it but saves <see cref="PurchasedTiers"/> instead, so <see langword="null"/> in newer saves.</value>
+    [JsonPropertyName("purchased")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Purchased { get; init; }
 }

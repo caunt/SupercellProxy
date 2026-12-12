@@ -27,4 +27,10 @@ public sealed record FarmPassPerkSnapshot
     /// <value><see langword="true"/> if the save marks the perk as a subscription perk; otherwise, <see langword="false"/>.</value>
     /// <remarks>The flag defaults to <see langword="false"/>.</remarks>
     public bool SubscriptionPerk { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the perk is a premium perk, in the older save form.</summary>
+    /// <value>The flag saved as <c>Premium</c>, which native still reads before <see cref="PremiumMultiple"/>; <see langword="null"/> in the current save form.</value>
+    [JsonPropertyName("Premium")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LegacyPremium { get; init; }
 }

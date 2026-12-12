@@ -87,4 +87,10 @@ public sealed record BoatOrderSnapshot
     /// <value>The global id of one voucher granted on completion, saved as <c>VoucherRewardGlobalID</c>; 0 when the order pays no voucher.</value>
     [JsonPropertyName("VoucherRewardGlobalID")]
     public int VoucherRewardGlobalId { get; init; }
+
+    /// <summary>Gets or sets the seed the order's reward is drawn from.</summary>
+    /// <value>The seed saved as <c>RewardSeed</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("RewardSeed")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? RewardSeed { get; init; }
 }

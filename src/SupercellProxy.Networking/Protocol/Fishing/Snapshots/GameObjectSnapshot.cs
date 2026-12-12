@@ -34,4 +34,23 @@ public sealed partial record GameObjectSnapshot
     [JsonPropertyName("CatchWeightOverCompleted")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ImmutableArray<int>? CatchWeightOverCompleted { get; init; }
+
+    /// <summary>Reads a fish's entry in the fishing hut's fish book, which native saves under the fish's data name.</summary>
+    /// <param name="fishName">The fish's name in the fishes table, such as <c>Fish_1</c>.</param>
+    /// <returns>The value saved under the fish's name, 1 in every save seen so far; <see langword="null"/> when the hut has no entry for the fish.</returns>
+    public int? FishBookEntry(string fishName)
+    {
+        return TryGetRetainedInt32(fishName, out int entry) ? entry : null;
+    }
+
+    /// <summary>Reads a fish's trophy bits in the fishing hut's fish book, which native saves under the fish's data name followed by <c>Trophies</c>.</summary>
+    /// <param name="fishName">The fish's name in the fishes table, such as <c>Fish_1</c>.</param>
+    /// <returns>
+    /// The bits saved as <c>&lt;FishName&gt;Trophies</c>: bits 0 to 3 the medals earned, 8 to 11 the medals seen and 16 and 17 the new tags seen;
+    /// <see langword="null"/> when the hut has no entry for the fish.
+    /// </returns>
+    public int? FishTrophies(string fishName)
+    {
+        return TryGetRetainedInt32(fishName + "Trophies", out int trophies) ? trophies : null;
+    }
 }

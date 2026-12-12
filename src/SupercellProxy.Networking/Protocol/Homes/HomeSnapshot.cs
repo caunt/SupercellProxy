@@ -1,5 +1,8 @@
 using System.Collections.Immutable;
+using System.Globalization;
+using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Json;
 using SupercellProxy.Networking.Protocol.Expansion;
 using SupercellProxy.Networking.Protocol.GameObjects;
 
@@ -8,7 +11,7 @@ namespace SupercellProxy.Networking.Protocol.Homes;
 /// <summary>
 /// Represents decoded <c language="csharp">HomeSnapshot</c> home data.
 /// </summary>
-public sealed record HomeSnapshot
+public sealed record HomeSnapshot : ExtensibleDocument
 {
     /// <summary>
     /// Gets or sets the running count of animal products made on the farm, one number per animal product kind.
@@ -63,4 +66,36 @@ public sealed record HomeSnapshot
     /// </summary>
     /// <value>One entry per saved <c>Action</c> number (captured farms carry action 5), each with its list of ids; empty by default.</value>
     public ImmutableArray<GameObjectTimeListSnapshot> TimeLists { get; init; } = [];
+
+    /// <summary>Gets or sets the border objects of the area.</summary>
+    /// <value>Border object data ids saved as <c>BorderObjects</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("BorderObjects")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? BorderObjects { get; init; }
+
+    /// <summary>Gets or sets the live event the area belongs to.</summary>
+    /// <value>The event id saved as <c>EventId</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("EventId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? EventId { get; init; }
+
+    /// <summary>Reads the mastery stars of one seasonal object, which native saves under a key named after the object's data id.</summary>
+    /// <param name="seasonalObjectGlobalId">The seasonal object's data id.</param>
+    /// <returns>The value saved as <c>SeasonalObjectMasteryStars_</c> followed by the id; <see langword="null"/> when the save has none.</returns>
+    public int? SeasonalObjectMasteryStars(int seasonalObjectGlobalId)
+    {
+        string name = "SeasonalObjectMasteryStars_" + seasonalObjectGlobalId.ToString(CultureInfo.InvariantCulture);
+
+        return TryGetRetainedInt32(name, out int stars) ? stars : null;
+    }
+
+    /// <summary>Reads the level of one seasonal object, which native saves under a key named after the object's data id.</summary>
+    /// <param name="seasonalObjectGlobalId">The seasonal object's data id.</param>
+    /// <returns>The value saved as <c>SeasonalObjectRank_</c> followed by the id; <see langword="null"/> when the save has none.</returns>
+    public int? SeasonalObjectRank(int seasonalObjectGlobalId)
+    {
+        return TryGetRetainedInt32("SeasonalObjectRank_" + seasonalObjectGlobalId.ToString(CultureInfo.InvariantCulture), out int rank)
+            ? rank
+            : null;
+    }
 }

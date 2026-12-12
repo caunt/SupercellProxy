@@ -11,8 +11,8 @@ namespace SupercellProxy.Networking.Protocol.Customization;
 public sealed record CustomizationManagerSnapshot
 {
     /// <summary>Gets or sets the event id that last forced the stock issue.</summary>
-    /// <value>The live event id of the renovator event the current stock was built under, saved as <c>ForcedStockChronosEventID</c>; 0 when it was built without one.</value>
-    [JsonPropertyName("ForcedStockChronosEventID")]
+    /// <value>The live event id of the renovator event the current stock was built under, saved as <c>ForcedStockChronosEventId</c>; 0 when it was built without one.</value>
+    [JsonPropertyName("ForcedStockChronosEventId")]
     public int ForcedStockChronosEventId { get; init; }
 
     /// <summary>Gets or sets the three offered-tag acknowledgement flags.</summary>

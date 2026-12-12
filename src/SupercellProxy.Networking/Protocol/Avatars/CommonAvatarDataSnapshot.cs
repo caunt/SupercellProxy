@@ -37,6 +37,22 @@ using SupercellProxy.Networking.Protocol.Sanctuary;
 using SupercellProxy.Networking.Protocol.Tutorials;
 using SupercellProxy.Networking.Protocol.Visitors.Friendship;
 
+using SupercellProxy.Networking.Protocol.Accounts;
+
+using SupercellProxy.Networking.Protocol.Billing;
+
+using SupercellProxy.Networking.Protocol.DailyTasks;
+
+using SupercellProxy.Networking.Protocol.Decorations;
+
+using SupercellProxy.Networking.Protocol.Inventory.Revocations;
+
+using SupercellProxy.Networking.Protocol.MysteryBoxes;
+
+using SupercellProxy.Networking.Protocol.Progression;
+
+using SupercellProxy.Networking.Protocol.Visitors.Quests;
+
 namespace SupercellProxy.Networking.Protocol.Avatars;
 
 /// <summary>
@@ -237,4 +253,52 @@ public sealed record CommonAvatarDataSnapshot
     /// <value>The building mastery states and perk flags read from the <c>LogicWorkbenchManager</c> object, or <see langword="null"/> when the save has no such object.</value>
     [JsonPropertyName("LogicWorkbenchManager")]
     public WorkbenchSnapshot? Workbench { get; init; }
+
+    /// <summary>Gets or sets the daily-task streak.</summary>
+    /// <value>The <c>DailyTaskManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("DailyTaskManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DailyTaskManagerSnapshot? DailyTaskManager { get; init; }
+
+    /// <summary>Gets or sets what the decoration shop shows as new, and its theme.</summary>
+    /// <value>The <c>DecoShopManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("DecoShopManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DecorationShopThemeSnapshot? DecorationShopTheme { get; init; }
+
+    /// <summary>Gets or sets the rewards each box gacha event has paid.</summary>
+    /// <value>The <c>GachaHistory</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("GachaHistory")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GachaHistorySnapshot? GachaHistory { get; init; }
+
+    /// <summary>Gets or sets the store state: creator support and purchases waiting for delivery.</summary>
+    /// <value>The <c>LogicBillingManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("LogicBillingManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BillingManagerSnapshot? BillingManager { get; init; }
+
+    /// <summary>Gets or sets the levels at which features unlocked.</summary>
+    /// <value>The <c>LogicFeatureLevelUnlockManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("LogicFeatureLevelUnlockManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public FeatureLevelUnlockManagerSnapshot? FeatureLevelUnlockManager { get; init; }
+
+    /// <summary>Gets or sets how visitors' quests are handed out.</summary>
+    /// <value>The <c>PeopleQuestManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("PeopleQuestManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PeopleQuestManagerSnapshot? PeopleQuestManager { get; init; }
+
+    /// <summary>Gets or sets the notices of items the server took back.</summary>
+    /// <value>The <c>RevokeNotificationManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("RevokeNotificationManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public RevokeNotificationManagerSnapshot? RevokeNotificationManager { get; init; }
+
+    /// <summary>Gets or sets how often the game has reminded the player to connect Supercell ID.</summary>
+    /// <value>The <c>ScidReminderManager</c> object; <see langword="null"/> when the save has none.</value>
+    [JsonPropertyName("ScidReminderManager")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public SupercellIdReminderSnapshot? SupercellIdReminder { get; init; }
 }
