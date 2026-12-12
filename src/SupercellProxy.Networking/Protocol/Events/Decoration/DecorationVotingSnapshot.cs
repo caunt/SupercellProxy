@@ -1,6 +1,8 @@
+using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
 using SupercellProxy.Networking.Json;
+using SupercellProxy.Networking.Protocol.Events.Decoration.Reports;
 
 namespace SupercellProxy.Networking.Protocol.Events.Decoration;
 
@@ -101,4 +103,34 @@ public sealed record DecorationVotingSnapshot : ExtensibleDocument
     /// <value>The pair the latest vote was cast on, or <see langword="null"/> before the first vote.</value>
     [JsonPropertyName("votedPair")]
     public DecorationVotingPairSnapshot? VotedPair { get; init; }
+
+    /// <summary>Gets or sets the next candidate pair, fetched ahead of the current one.</summary>
+    /// <value>The buffered pair saved as <c>pairBuf</c>, or <see langword="null"/> when none is buffered.</value>
+    [JsonPropertyName("pairBuf")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DecorationVotingPairSnapshot? BufferedPair { get; init; }
+
+    /// <summary>Gets or sets the players whose designs the player has reported.</summary>
+    /// <value>One entry per reported player, saved as <c>reportedAvatarIds</c>; <see langword="null"/> when the player has reported nobody.</value>
+    [JsonPropertyName("reportedAvatarIds")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<ReportedAvatarSnapshot>? ReportedAvatars { get; init; }
+
+    /// <summary>Gets or sets the high 32 bits of the avatar id of the last player who liked the player's design.</summary>
+    /// <value>The high word saved as <c>lastLikeSenderAvatarId_hi</c>; <see langword="null"/> before the first like.</value>
+    [JsonPropertyName("lastLikeSenderAvatarId_hi")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LastLikeSenderAvatarIdHigh { get; init; }
+
+    /// <summary>Gets or sets the low 32 bits of the avatar id of the last player who liked the player's design.</summary>
+    /// <value>The low word saved as <c>lastLikeSenderAvatarId_lo</c>; <see langword="null"/> before the first like.</value>
+    [JsonPropertyName("lastLikeSenderAvatarId_lo")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LastLikeSenderAvatarIdLow { get; init; }
+
+    /// <summary>Gets or sets the name of the last player who liked the player's design.</summary>
+    /// <value>The name saved as <c>lastLikeSenderName</c>; <see langword="null"/> before the first like.</value>
+    [JsonPropertyName("lastLikeSenderName")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LastLikeSenderName { get; init; }
 }

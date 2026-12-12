@@ -73,4 +73,16 @@ public sealed partial record GameObjectSnapshot
     /// <value>The running order number saved as <c>running_order_id</c>.</value>
     [JsonPropertyName("running_order_id")]
     public int RunningOrderId { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the boat destinations tutorial has been shown.</summary>
+    /// <value><see langword="true"/> once shown, saved as <c>boat_destinations_tutorial_shown</c>; <see langword="null"/> for objects other than the boat.</value>
+    [JsonPropertyName("boat_destinations_tutorial_shown")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? BoatDestinationsTutorialShown { get; init; }
+
+    /// <summary>Gets or sets the number of the last boat the player sent off.</summary>
+    /// <value>The boat number saved as <c>last_sent_boat_id</c>; <see langword="null"/> for objects other than the boat.</value>
+    [JsonPropertyName("last_sent_boat_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LastSentBoatId { get; init; }
 }

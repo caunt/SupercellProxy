@@ -33,4 +33,22 @@ public sealed record BoosterSnapshot
     /// </summary>
     /// <value>The remaining duration timer of the booster.</value>
     public TimerSnapshot Timer { get; init; }
+
+    /// <summary>Gets or sets the remaining time the booster shows outside its own game mode.</summary>
+    /// <value>Seconds saved as <c>VisibleTimer</c>; native saves it only for boosters of a game mode other than the own farm, so <see langword="null"/> otherwise.</value>
+    [JsonPropertyName("VisibleTimer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? VisibleTimer { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the booster came from the Farm Pass.</summary>
+    /// <value><see langword="true"/> for a Farm Pass booster, saved as <c>IsFarmPassBooster</c>; native saves it only when set, so <see langword="null"/> means not set.</value>
+    [JsonPropertyName("IsFarmPassBooster")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? IsFarmPassBooster { get; init; }
+
+    /// <summary>Gets or sets a value indicating whether the player paid diamonds to switch the booster on.</summary>
+    /// <value><see langword="true"/> when diamonds were used, saved as <c>UsedDiamondsToActivate</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("UsedDiamondsToActivate")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? UsedDiamondsToActivate { get; init; }
 }

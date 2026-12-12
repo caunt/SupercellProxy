@@ -42,4 +42,10 @@ public sealed record VisitorFriendSnapshot : ExtensibleDocument
     /// <value>The quest saved as <c>quest</c>, or <see langword="null"/> when the visitor has none.</value>
     [JsonPropertyName("quest")]
     public VisitorQuestSnapshot? Quest { get; init; }
+
+    /// <summary>Gets or sets the friend's sequence number.</summary>
+    /// <value>The number saved as <c>seq</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("seq")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Sequence { get; init; }
 }

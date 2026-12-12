@@ -61,4 +61,16 @@ public sealed record MapGameHomePawnSnapshot : ExtensibleDocument
     /// <value>The option numbers; empty by default.</value>
     [JsonPropertyName("SelectedOptions")]
     public ImmutableArray<int> SelectedOptions { get; init; } = [];
+
+    /// <summary>Gets or sets the derby task the pawn works on.</summary>
+    /// <value>The task's data id, saved as <c>DerbyTaskGlobalId</c>; <see langword="null"/> when the pawn has none.</value>
+    [JsonPropertyName("DerbyTaskGlobalId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? DerbyTaskGlobalId { get; init; }
+
+    /// <summary>Gets or sets the Valley map nodes the pawn has visited.</summary>
+    /// <value>Node numbers in visiting order, saved as <c>VisitedNodes</c>; <see langword="null"/> when not saved.</value>
+    [JsonPropertyName("VisitedNodes")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<int>? VisitedNodes { get; init; }
 }

@@ -60,4 +60,10 @@ public sealed record HelperHouseStateSnapshot : ExtensibleDocument
     [JsonPropertyName("Timer")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TimerSnapshot? Timer { get; init; }
+
+    /// <summary>Gets or sets the version of the helper's saved state.</summary>
+    /// <value>The format version saved as <c>Version</c>; <see langword="null"/> in older saves.</value>
+    [JsonPropertyName("Version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Version { get; init; }
 }

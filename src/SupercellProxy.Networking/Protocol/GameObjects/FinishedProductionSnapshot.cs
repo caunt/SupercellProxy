@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 
 using SupercellProxy.Networking.Json;
 
+using SupercellProxy.Networking.Protocol.Timing;
+
 namespace SupercellProxy.Networking.Protocol.GameObjects;
 
 /// <summary>A finished product waiting in a production building to be collected.</summary>
@@ -44,4 +46,16 @@ public sealed record FinishedProductionSnapshot : ExtensibleDocument
     [JsonPropertyName("ReducedProductionTime")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? ReducedProductionTime { get; init; }
+
+    /// <summary>Gets or sets how much a movie-ticket speed up took off the product's time; <see langword="null"/> when not saved.</summary>
+    /// <value>The reduction saved as <c>ProductionTimeCut</c>; the key is omitted when the product was not sped up.</value>
+    [JsonPropertyName("ProductionTimeCut")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ProductionTimeCut { get; init; }
+
+    /// <summary>Gets or sets the countdown the finished product still carries; <see langword="null"/> when not saved.</summary>
+    /// <value>The countdown saved as <c>Timer</c>; the key is omitted when the product carries none.</value>
+    [JsonPropertyName("Timer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public TimerSnapshot? Timer { get; init; }
 }
