@@ -14,18 +14,18 @@ public sealed record LeagueMemberListMessage : CodecMessage<LeagueMemberListMess
     public static ICodec<LeagueMemberListMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.VarInt,
             static message => message.TimestampSeconds,
             Codecs.VarInt,
-            static message => message.FirstSelector,
+            static message => message.LeagueIndex,
             Codecs.VarInt,
-            static message => message.SecondSelector,
+            static message => message.RaceState,
             Codecs.NullableArray(DerbyRaceEntry.Codec, CollectionCount.VarInt.WithStrictAbsence()),
             static message => message.Entries,
             Codecs.Optional(DerbyBoardSupplement.Codec),
             static message => message.Supplement,
-            static (timestampSeconds, firstSelector, secondSelector, entries, supplement) => new LeagueMemberListMessage
+            static (timestampSeconds, leagueIndex, raceState, entries, supplement) => new LeagueMemberListMessage
             {
                 TimestampSeconds = timestampSeconds,
-                FirstSelector = firstSelector,
-                SecondSelector = secondSelector,
+                LeagueIndex = leagueIndex,
+                RaceState = raceState,
                 Entries = entries,
                 Supplement = supplement,
             }),
@@ -42,13 +42,13 @@ public sealed record LeagueMemberListMessage : CodecMessage<LeagueMemberListMess
     /// <value>The length of <see cref="Entries"/>, or <see langword="null"/> when the list is absent.</value>
     public int? EntryCount => Entries?.Length;
 
-    /// <summary>Gets or sets the first native stream selector.</summary>
-    /// <value>The second VarInt of the message, after <see cref="TimestampSeconds"/>; its meaning is not identified.</value>
-    public int FirstSelector { get; init; }
+    /// <summary>Gets or sets the first number after the timestamp.</summary>
+    /// <value>The client only hands it to its listeners, which ignore it; 0 in both captures.</value>
+    public int LeagueIndex { get; init; }
 
-    /// <summary>Gets or sets the second native stream selector.</summary>
-    /// <value>The third VarInt of the message, before the entry list; its meaning is not identified.</value>
-    public int SecondSelector { get; init; }
+    /// <summary>Gets or sets the number before the race list.</summary>
+    /// <value>The client never uses it. It was 1 when the list was empty and 2 when it held a 15-neighbourhood race.</value>
+    public int RaceState { get; init; }
 
     /// <summary>Gets or sets the optional native derby race supplement.</summary>
     /// <value>The optional block that ends the message, or <see langword="null"/> when the server leaves it out.</value>

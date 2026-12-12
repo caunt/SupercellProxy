@@ -10,38 +10,38 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Joining;
 /// neighbourhood data.
 /// </param>
 /// <param name="ExpLevel">The member's farm level; it rises with the member's level-ups in the captures.</param>
-/// <param name="Value0">Per-member number, 7 to 18 in the captures; its meaning is not identified.</param>
-/// <param name="Value1">Position of the member in the list, starting at 1.</param>
-/// <param name="Value2">Number that is 0 in every capture; its meaning is not identified.</param>
-/// <param name="Flag0">Flag that is clear in every capture; its meaning is not identified.</param>
-/// <param name="Flag1">Flag that is set in every capture; its meaning is not identified.</param>
-/// <param name="Flag2">Per-member flag; its meaning is not identified.</param>
-/// <param name="Flag3">Per-member flag that matches <paramref name="Flag2"/> in the captures; its meaning is not identified.</param>
-/// <param name="Value3">VarInt read right after the four flags; like <paramref name="Value2"/> it is 0 in every capture, and its meaning is not identified.</param>
-/// <param name="Value4">Unix time in seconds, always equal to <paramref name="Timestamp0"/> in the captures.</param>
-/// <param name="Value5">Per-member number that changes between captures; its meaning is not identified.</param>
-/// <param name="Timestamp0">Recent Unix time in seconds, likely the member's last activity; not confirmed.</param>
-/// <param name="Timestamp1">Older Unix time in seconds, likely when the member joined; not confirmed.</param>
-/// <param name="HomeId">Optional id that two members share in the captures; its meaning is not identified.</param>
-/// <param name="NeighborhoodId">Optional id that differs between members in the captures; its meaning is not identified.</param>
+/// <param name="ReputationLevel">The member's trading reputation level (7 to 18 in captures).</param>
+/// <param name="Rank">Position of the member in the list, starting at 1.</param>
+/// <param name="ReservedCount">0 in every capture; the client never reads it.</param>
+/// <param name="ReservedFlag">Clear in every capture; the client never reads it.</param>
+/// <param name="IsActive">Set in every capture; the client never reads it.</param>
+/// <param name="IsInDerby">Whether the member takes part in the current derby; the member row shows the in-derby or not-in-derby icon from it.</param>
+/// <param name="HasDerbyActivity">Whether the member has already played in the current derby; while it is set (and the derby is running) the leader's "Derby Opt-out" button is disabled.</param>
+/// <param name="ReservedValue">The number after the derby flags; 0 in every capture, and the client never reads it.</param>
+/// <param name="LastActiveTime">Unix time in seconds of the member's last activity, equal to LastSeenTime in every capture.</param>
+/// <param name="WeeklyScore">Per-member number that changes between captures (4-byte field); the client never reads it.</param>
+/// <param name="LastSeenTime">Recent Unix time in seconds; the chat member header reads it.</param>
+/// <param name="JoinTime">Older Unix time in seconds, likely when the member joined.</param>
+/// <param name="InvitedById">Optional id shared by two members in captures, likely the member who brought them in; the client never reads it.</param>
+/// <param name="PreviousNeighborhoodId">Optional id that differs per member; the client never reads it.</param>
 public sealed record NeighborhoodMemberEntry(LongId AvatarId,
     string? Name,
     int Role,
     int ExpLevel,
-    int Value0,
-    int Value1,
-    int Value2,
-    bool Flag0,
-    bool Flag1,
-    bool Flag2,
-    bool Flag3,
-    int Value3,
-    int Value4,
-    int Value5,
-    long Timestamp0,
-    long Timestamp1,
-    LongId? HomeId,
-    LongId? NeighborhoodId) : ICodecProvider<NeighborhoodMemberEntry>
+    int ReputationLevel,
+    int Rank,
+    int ReservedCount,
+    bool ReservedFlag,
+    bool IsActive,
+    bool IsInDerby,
+    bool HasDerbyActivity,
+    int ReservedValue,
+    int LastActiveTime,
+    int WeeklyScore,
+    long LastSeenTime,
+    long JoinTime,
+    LongId? InvitedById,
+    LongId? PreviousNeighborhoodId) : ICodecProvider<NeighborhoodMemberEntry>
 {
     /// <inheritdoc />
     public static ICodec<NeighborhoodMemberEntry> Codec { get; } = Codecs.Composite(Codecs.LongId,
@@ -53,71 +53,74 @@ public sealed record NeighborhoodMemberEntry(LongId AvatarId,
         Codecs.VarInt,
         static entry => entry.ExpLevel,
         Codecs.VarInt,
-        static entry => entry.Value0,
+        static entry => entry.ReputationLevel,
         Codecs.VarInt,
-        static entry => entry.Value1,
+        static entry => entry.Rank,
         Codecs.VarInt,
-        static entry => entry.Value2,
+        static entry => entry.ReservedCount,
         MemberFlags.Codec,
-        static entry => new MemberFlags(entry.Flag0, entry.Flag1, entry.Flag2, entry.Flag3),
+        static entry => new MemberFlags(entry.ReservedFlag, entry.IsActive, entry.IsInDerby, entry.HasDerbyActivity),
         Codecs.VarInt,
-        static entry => entry.Value3,
+        static entry => entry.ReservedValue,
         Codecs.VarInt,
-        static entry => entry.Value4,
+        static entry => entry.LastActiveTime,
         Codecs.BigEndianInt32,
-        static entry => entry.Value5,
+        static entry => entry.WeeklyScore,
         Codecs.BigEndianInt64,
-        static entry => entry.Timestamp0,
+        static entry => entry.LastSeenTime,
         Codecs.BigEndianInt64,
-        static entry => entry.Timestamp1,
+        static entry => entry.JoinTime,
         Codecs.OptionalLongId,
-        static entry => entry.HomeId,
+        static entry => entry.InvitedById,
         Codecs.OptionalLongId,
-        static entry => entry.NeighborhoodId,
+        static entry => entry.PreviousNeighborhoodId,
         static (avatarId,
             name,
             role,
             expLevel,
-            value0,
-            value1,
-            value2,
+            reputationLevel,
+            rank,
+            reservedCount,
             memberFlags,
-            value3,
-            value4,
-            value5,
-            timestamp0,
-            timestamp1,
-            homeId,
-            neighborhoodId) => new NeighborhoodMemberEntry(avatarId,
+            reservedValue,
+            lastActiveTime,
+            weeklyScore,
+            lastSeenTime,
+            joinTime,
+            invitedById,
+            previousNeighborhoodId) => new NeighborhoodMemberEntry(avatarId,
                 name,
                 role,
                 expLevel,
-                value0,
-                value1,
-                value2,
-                memberFlags.Flag0,
-                memberFlags.Flag1,
-                memberFlags.Flag2,
-                memberFlags.Flag3,
-                value3,
-                value4,
-                value5,
-                timestamp0,
-                timestamp1,
-                homeId,
-                neighborhoodId));
+                reputationLevel,
+                rank,
+                reservedCount,
+                memberFlags.ReservedFlag,
+                memberFlags.IsActive,
+                memberFlags.IsInDerby,
+                memberFlags.HasDerbyActivity,
+                reservedValue,
+                lastActiveTime,
+                weeklyScore,
+                lastSeenTime,
+                joinTime,
+                invitedById,
+                previousNeighborhoodId));
 
     // The four member flags native reads together.
-    private readonly record struct MemberFlags(bool Flag0, bool Flag1, bool Flag2, bool Flag3)
+    private readonly record struct MemberFlags(bool ReservedFlag, bool IsActive, bool IsInDerby, bool HasDerbyActivity)
     {
         public static ICodec<MemberFlags> Codec { get; } = Codecs.Composite(Codecs.Boolean,
-            static segment => segment.Flag0,
+            static segment => segment.ReservedFlag,
             Codecs.Boolean,
-            static segment => segment.Flag1,
+            static segment => segment.IsActive,
             Codecs.Boolean,
-            static segment => segment.Flag2,
+            static segment => segment.IsInDerby,
             Codecs.Boolean,
-            static segment => segment.Flag3,
-            static (flag0, flag1, flag2, flag3) => new MemberFlags(flag0, flag1, flag2, flag3));
+            static segment => segment.HasDerbyActivity,
+            static (reservedFlag, isActive, isInDerby, hasDerbyActivity) => new MemberFlags(reservedFlag,
+                isActive,
+                isInDerby,
+                hasDerbyActivity));
     }
 }

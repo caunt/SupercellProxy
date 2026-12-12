@@ -109,11 +109,11 @@ public sealed record StartDerbyTaskServerCommand : CodecServerCommand<StartDerby
     public DerbyTaskEntry? Entry { get; init; }
 
     /// <summary>Gets or sets the linked hot-potato definition identifier.</summary>
-    /// <value>The data-table global id of the hot-potato task linked to this one; the value used when there is no link is not yet identified.</value>
+    /// <value>The data-table global id of the hot-potato task linked to this one, or -1 when there is no link.</value>
     public int HotPotatoTaskDataGlobalId { get; init; }
 
     /// <summary>Gets or sets the linked hot-potato task index.</summary>
-    /// <value>The index of the linked hot-potato task; the value used when there is no link is not yet identified.</value>
+    /// <value>The index of the linked hot-potato task, or -1 when there is no link.</value>
     public int HotPotatoTaskIndex { get; init; }
 
     /// <summary>Gets or sets the player's task allowance.</summary>
@@ -136,7 +136,7 @@ public sealed record StartDerbyTaskServerCommand : CodecServerCommand<StartDerby
     /// <value>The points the task is worth to the neighbourhood when completed.</value>
     public int Points { get; init; }
 
-    /// <summary>Gets or sets restored progress for the accepted task.</summary>
+    /// <summary>Gets or sets the restored progress for the accepted task.</summary>
     /// <value>Progress per goal restored for the task; an empty array by default.</value>
     public ImmutableArray<int> Progress { get; init; } = [];
 

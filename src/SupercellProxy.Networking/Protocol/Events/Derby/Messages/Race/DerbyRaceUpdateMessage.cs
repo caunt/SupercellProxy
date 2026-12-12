@@ -5,21 +5,21 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Events.Derby.Messages.Race;
 
 /// <summary>Updates one neighborhood race entry using the native signed presence discriminator.</summary>
-/// <param name="Value0">The first var-int of the update; its meaning is not yet identified, so it is carried through unchanged.</param>
-/// <param name="Value1">The second var-int of the update, written before the entry marker; its meaning is not yet identified.</param>
+/// <param name="FirstSelector">First of the two numbers the client passes, with the updated race list, to every derby race listener; the same pair LeagueMemberListMessage sends. The client stores neither.</param>
+/// <param name="SecondSelector">Second of the two numbers passed to the derby race listeners; see FirstSelector.</param>
 /// <param name="EntryDiscriminator">The signed var-int that precedes the entry: any non-negative value means <paramref name="Entry"/> follows, and a negative value means the update carries no entry. Its exact value is kept as received.</param>
 /// <param name="Entry">The updated race entry, or <see langword="null"/> when <paramref name="EntryDiscriminator"/> is negative; writing a message whose entry presence disagrees with the marker throws <see cref="InvalidDataException"/>.</param>
-public sealed record DerbyRaceUpdateMessage(int Value0, int Value1, int EntryDiscriminator, DerbyRaceEntry? Entry) : CodecMessage<DerbyRaceUpdateMessage>, ICodecProvider<DerbyRaceUpdateMessage>
+public sealed record DerbyRaceUpdateMessage(int FirstSelector, int SecondSelector, int EntryDiscriminator, DerbyRaceEntry? Entry) : CodecMessage<DerbyRaceUpdateMessage>, ICodecProvider<DerbyRaceUpdateMessage>
 {
     /// <inheritdoc />
     public static ICodec<DerbyRaceUpdateMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.VarInt,
-            static message => message.Value0,
+            static message => message.FirstSelector,
             Codecs.VarInt,
-            static message => message.Value1,
+            static message => message.SecondSelector,
             RaceEntry.Codec,
             static message => new RaceEntry(message.EntryDiscriminator, message.Entry),
-            static (value0, value1, raceEntry) => new DerbyRaceUpdateMessage(value0,
-                value1,
+            static (firstSelector, secondSelector, raceEntry) => new DerbyRaceUpdateMessage(firstSelector,
+                secondSelector,
                 raceEntry.EntryDiscriminator,
                 raceEntry.Entry)),
         trailingDataMessage: "The derby message has trailing data.");

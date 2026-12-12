@@ -38,12 +38,12 @@ public sealed record DecorationVotingCandidateSnapshot
     public int FeaturingGroup { get; init; }
 
     /// <summary>Gets or sets the designer's league in the event: the index of the event's experience-level bracket the designer falls into, starting at 0.</summary>
-    /// <value>The league number the server reported for the designer; its range is not yet identified.</value>
+    /// <value>The bracket index, from 0 up to the number of the event's leagueXpLevelUpperBounds entries.</value>
     [JsonPropertyName("league")]
     public int League { get; init; }
 
     /// <summary>Gets or sets the number of likes the server reported for the design.</summary>
-    /// <value>The number of likes the server reported for the design (saved as <c>RNFLikes</c>); what the RNF prefix stands for is not yet identified.</value>
+    /// <value>The like count, saved under the native key <c>RNFLikes</c>.</value>
     [JsonPropertyName("RNFLikes")]
     public int Likes { get; init; }
 

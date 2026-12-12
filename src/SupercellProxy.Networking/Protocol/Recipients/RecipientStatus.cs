@@ -3,17 +3,17 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Recipients;
 
 /// <summary>Status of one player the social manager tracks as a recipient; the two numbers are not identified.</summary>
-/// <param name="Value0">First number of the entry.</param>
-/// <param name="Value1">Second number of the entry.</param>
+/// <param name="HelpFlags">First number of the entry.</param>
+/// <param name="TownVisitorCount">"The second number of the shared friend-status entry. For friend statuses native shows it as the town visitor count; the recipient list never reads it.".</param>
 /// <param name="AvatarId">The player the status belongs to.</param>
-public sealed record RecipientStatus(int Value0, int Value1, LongId AvatarId) : ICodecProvider<RecipientStatus>
+public sealed record RecipientStatus(int HelpFlags, int TownVisitorCount, LongId AvatarId) : ICodecProvider<RecipientStatus>
 {
     /// <inheritdoc />
     public static ICodec<RecipientStatus> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-        static value => value.Value0,
+        static value => value.HelpFlags,
         Codecs.VarInt,
-        static value => value.Value1,
+        static value => value.TownVisitorCount,
         Codecs.LongId,
         static value => value.AvatarId,
-        static (value0, value1, avatarId) => new RecipientStatus(value0, value1, avatarId));
+        static (helpFlags, townVisitorCount, avatarId) => new RecipientStatus(helpFlags, townVisitorCount, avatarId));
 }

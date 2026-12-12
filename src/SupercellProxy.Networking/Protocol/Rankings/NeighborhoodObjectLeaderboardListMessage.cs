@@ -14,16 +14,16 @@ public sealed record NeighborhoodObjectLeaderboardListMessage : CodecMessage<Nei
     public static ICodec<NeighborhoodObjectLeaderboardListMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.VarInt,
             static message => message.LeaderboardType,
             Codecs.VarInt,
-            static message => message.OwnerId,
+            static message => message.EventId,
             Codecs.VarInt,
-            static message => message.Value2,
+            static message => message.EventVariantId,
             RankingEntry.ListCodec,
             static message => message.Entries,
-            static (leaderboardType, ownerId, value2, entries) => new NeighborhoodObjectLeaderboardListMessage
+            static (leaderboardType, eventId, eventVariantId, entries) => new NeighborhoodObjectLeaderboardListMessage
             {
                 LeaderboardType = leaderboardType,
-                OwnerId = ownerId,
-                Value2 = value2,
+                EventId = eventId,
+                EventVariantId = eventVariantId,
                 Entries = entries,
             }),
         trailingDataMessage: "The player-ranking page has trailing data.");
@@ -34,17 +34,17 @@ public sealed record NeighborhoodObjectLeaderboardListMessage : CodecMessage<Nei
     /// <value>The entries that follow the three leading numbers, each with rank, score, account, farm name, level and farm; <see langword="null"/> when native wrote a count of -1, and empty when it wrote 0.</value>
     public ImmutableArray<RankingEntry>? Entries { get; init; }
 
+    /// <summary>Gets or sets the live event the board belongs to.</summary>
+    /// <value>Native applies the page only when it matches the id of the event that owns the neighbourhood object.</value>
+    public int EventId { get; init; }
+
+    /// <summary>Gets or sets the variant of the live event the board belongs to.</summary>
+    /// <value>Native applies the page only when it matches the variant of the event that owns the neighbourhood object; 0 in every capture.</value>
+    public int EventVariantId { get; init; }
+
     /// <summary>Gets or sets which of the two neighborhood object leaderboards the page is for (0 or 1); native drops a page whose type differs from the one it asked for.</summary>
     /// <value>The var-int at the very start of the payload.</value>
     public int LeaderboardType { get; init; }
-
-    /// <summary>Gets or sets the neighborhood object the board belongs to; native applies the page only when it matches the open event's object.</summary>
-    /// <value>The var-int that follows <see cref="LeaderboardType"/>.</value>
-    public int OwnerId { get; init; }
-
-    /// <summary>Gets or sets a second value native compares with the open event's object before applying the page; what it holds is not identified.</summary>
-    /// <value>The var-int that follows <see cref="OwnerId"/> and comes right before the entry list.</value>
-    public int Value2 { get; init; }
 
     /// <summary>
     /// Returns only the type name, keeping player names out of logs.

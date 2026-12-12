@@ -7,7 +7,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Requests;
 /// <param name="ItemGlobalId">Global id of the requested goods.</param>
 /// <param name="RequestedAmount">How many goods the member asked for.</param>
 /// <param name="ReceivedAmount">How many goods were donated so far.</param>
-/// <param name="CreatedAt">When the request was made; its unit is not identified.</param>
+/// <param name="CreatedAt">"When the request was made, as the server sends it. The neighbourhood screen uses it as the first key, before requester, goods and amounts, when it matches an incoming request against one it already shows.".</param>
 /// <param name="Closed">Whether the request takes no more donations.</param>
 /// <param name="RequesterName">Name of the member who asked.</param>
 /// <param name="Donations">Each donation the request got.</param>

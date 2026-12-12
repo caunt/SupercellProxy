@@ -23,15 +23,15 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
         Recipient.Codec,
         static entry => new Recipient(entry.RecipientAvatarIdHigh, entry.RecipientAvatarIdLow),
         Codecs.VarInt,
-        static entry => entry.Unknown7,
+        static entry => entry.ReservedValue,
         Text.Codec,
         static entry => new Text(entry.Subject, entry.Body),
         Codecs.VarInt,
         static entry => entry.GameObjectId,
         LinkedAccounts.Codec,
         static entry => new LinkedAccounts(entry.FacebookId, entry.GameCenterId),
-        UnknownValues.Codec,
-        static entry => new UnknownValues(entry.RewardCoins,
+        RewardValues.Codec,
+        static entry => new RewardValues(entry.RewardCoins,
             entry.RewardDiamonds,
             entry.RewardVoucher1Count,
             entry.RewardVoucher2Count,
@@ -50,11 +50,11 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
             id,
             sender,
             recipient,
-            unknown7,
+            reservedValue,
             text,
             gameObjectId,
             linkedAccounts,
-            unknownValues,
+            rewardValues,
             customText,
             reward,
             customImageAddress,
@@ -68,18 +68,18 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
                 SenderAvatarIdLow = sender.SenderAvatarIdLow,
                 RecipientAvatarIdHigh = recipient.RecipientAvatarIdHigh,
                 RecipientAvatarIdLow = recipient.RecipientAvatarIdLow,
-                Unknown7 = unknown7,
+                ReservedValue = reservedValue,
                 Subject = text.Subject,
                 Body = text.Body,
                 GameObjectId = gameObjectId,
                 FacebookId = linkedAccounts.FacebookId,
                 GameCenterId = linkedAccounts.GameCenterId,
-                RewardCoins = unknownValues.RewardCoins,
-                RewardDiamonds = unknownValues.RewardDiamonds,
-                RewardVoucher1Count = unknownValues.RewardVoucher1Count,
-                RewardVoucher2Count = unknownValues.RewardVoucher2Count,
-                RewardVoucher3Count = unknownValues.RewardVoucher3Count,
-                RewardVoucher4Count = unknownValues.RewardVoucher4Count,
+                RewardCoins = rewardValues.RewardCoins,
+                RewardDiamonds = rewardValues.RewardDiamonds,
+                RewardVoucher1Count = rewardValues.RewardVoucher1Count,
+                RewardVoucher2Count = rewardValues.RewardVoucher2Count,
+                RewardVoucher3Count = rewardValues.RewardVoucher3Count,
+                RewardVoucher4Count = rewardValues.RewardVoucher4Count,
                 CustomSubject = customText.CustomSubject,
                 CustomBody = customText.CustomBody,
                 RewardGlobalId = reward.RewardGlobalId,
@@ -100,9 +100,7 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     /// <value>The kind of letter, the second field on the wire; 6 marks the gift letters the postman delivers, and other categories are not modelled.</value>
     public int Category { get; init; }
 
-    /// <summary>
-    /// Gets or sets the alternative body text, sent after the six unidentified numbers; <see langword="null"/> when absent.
-    /// </summary>
+    /// <summary>Gets or sets the alternative body text, sent after the six reward numbers; <see langword="null"/> when absent.</summary>
     /// <value>An optional string that follows <see cref="CustomSubject"/> on the wire and comes just before the reward fields.</value>
     public string? CustomBody { get; init; }
 
@@ -183,7 +181,7 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     /// <summary>
     /// Gets or sets the letter's title as the server wrote it.
     /// </summary>
-    /// <value>An optional string sent after <see cref="Unknown7"/>, opening the letter's text block; <see langword="null"/> when absent.</value>
+    /// <value>An optional string sent after <see cref="ReservedValue"/>, opening the letter's text block; <see langword="null"/> when absent.</value>
     public string? Subject { get; init; }
 
     /// <summary>Gets or sets the diamonds the gift letter grants; checked before any other reward.</summary>
@@ -206,11 +204,9 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
     /// <value>A variable-length integer read right after <see cref="RewardVoucher3Count"/> and just before <see cref="CustomSubject"/>, kept as received.</value>
     public int RewardVoucher4Count { get; init; }
 
-    /// <summary>
-    /// Gets or sets the number sent between the recipient and the letter's text; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the number sent between the recipient and the letter's text; 0 in every capture, and the client never reads it.</summary>
     /// <value>A variable-length integer read after <see cref="RecipientAvatarIdLow"/>, kept so the letter re-encodes unchanged.</value>
-    public int Unknown7 { get; init; }
+    public int ReservedValue { get; init; }
 
     /// <summary>Gets or sets the game object the letter is about, such as the building of a helper letter. The client removes the letter when that object's letter is handled.</summary>
     /// <value>A variable-length integer read after <see cref="Body"/> and before <see cref="FacebookId"/>, kept as received.</value>
@@ -268,6 +264,34 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
             static (rewardGlobalId, rewardCount) => new Reward(rewardGlobalId, rewardCount));
     }
 
+    // The six unnamed values native reads after the linked ids.
+    private readonly record struct RewardValues(int RewardCoins,
+        int RewardDiamonds,
+        int RewardVoucher1Count,
+        int RewardVoucher2Count,
+        int RewardVoucher3Count,
+        int RewardVoucher4Count)
+    {
+        public static ICodec<RewardValues> Codec { get; } = Codecs.Composite(Codecs.VarInt,
+            static segment => segment.RewardCoins,
+            Codecs.VarInt,
+            static segment => segment.RewardDiamonds,
+            Codecs.VarInt,
+            static segment => segment.RewardVoucher1Count,
+            Codecs.VarInt,
+            static segment => segment.RewardVoucher2Count,
+            Codecs.VarInt,
+            static segment => segment.RewardVoucher3Count,
+            Codecs.VarInt,
+            static segment => segment.RewardVoucher4Count,
+            static (rewardCoins, rewardDiamonds, rewardVoucher1Count, rewardVoucher2Count, rewardVoucher3Count, rewardVoucher4Count) => new RewardValues(rewardCoins,
+                rewardDiamonds,
+                rewardVoucher1Count,
+                rewardVoucher2Count,
+                rewardVoucher3Count,
+                rewardVoucher4Count));
+    }
+
     // The sender name and avatar id.
     private readonly record struct Sender(string? SenderAvatarName, int SenderAvatarIdHigh, int SenderAvatarIdLow)
     {
@@ -290,33 +314,5 @@ public sealed record MailEntry : ICodecProvider<MailEntry>
             Codecs.OptionalUtf8String,
             static segment => segment.Body,
             static (subject, body) => new Text(subject, body));
-    }
-
-    // The six unnamed values native reads after the linked ids.
-    private readonly record struct UnknownValues(int RewardCoins,
-        int RewardDiamonds,
-        int RewardVoucher1Count,
-        int RewardVoucher2Count,
-        int RewardVoucher3Count,
-        int RewardVoucher4Count)
-    {
-        public static ICodec<UnknownValues> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-            static segment => segment.RewardCoins,
-            Codecs.VarInt,
-            static segment => segment.RewardDiamonds,
-            Codecs.VarInt,
-            static segment => segment.RewardVoucher1Count,
-            Codecs.VarInt,
-            static segment => segment.RewardVoucher2Count,
-            Codecs.VarInt,
-            static segment => segment.RewardVoucher3Count,
-            Codecs.VarInt,
-            static segment => segment.RewardVoucher4Count,
-            static (rewardCoins, rewardDiamonds, rewardVoucher1Count, rewardVoucher2Count, rewardVoucher3Count, rewardVoucher4Count) => new UnknownValues(rewardCoins,
-                rewardDiamonds,
-                rewardVoucher1Count,
-                rewardVoucher2Count,
-                rewardVoucher3Count,
-                rewardVoucher4Count));
     }
 }

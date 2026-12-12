@@ -11,8 +11,8 @@ public sealed record GiftMailboxSlotSnapshot
     /// <value>A zero-based index into the <c>Gifts</c> list of the time-limited catalogue slot (<c>slot4</c>).</value>
     public int GiftIndex { get; init; }
 
-    /// <summary>Gets or sets 0 while the gift is on offer, 1 while the slot cools down after the offer expired or was bought. Native uses no other values.</summary>
-    /// <value>0 while the gift is on offer and 1 while the slot cools down after the offer expired or was bought; other states are not identified.</value>
+    /// <summary>Gets or sets the state of the gift slot: 0 while the gift is on offer, 1 while the slot cools down after the offer expired or was bought.</summary>
+    /// <value>0 or 1; the client uses no other value.</value>
     public int GiftState { get; init; }
 
     /// <summary>Gets or sets the slot timer.</summary>

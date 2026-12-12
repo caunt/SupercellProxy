@@ -13,14 +13,14 @@ namespace SupercellProxy.Networking.Protocol.Newspapers;
 /// <param name="SlotIndex">Position of the advertised stand in the farm's roadside shop.</param>
 /// <param name="Quantity">How many goods the advertised stand holds.</param>
 /// <param name="ItemGlobalId">Global id of the advertised goods.</param>
-/// <param name="Flag">Switch that closes the advertisement; its meaning is not identified.</param>
+/// <param name="IsSold">Flag the server sends last for each advertisement. The client never reads it; every captured advertisement has it <see langword="false"/>.</param>
 public sealed record NewspaperPlacement(int PlayerLevel,
     [property: JsonPropertyName("HomeId")] LongId HomeId,
     int Price,
     int SlotIndex,
     int Quantity,
     int ItemGlobalId,
-    bool Flag) : ICodecProvider<NewspaperPlacement>
+    bool IsSold) : ICodecProvider<NewspaperPlacement>
 {
     /// <inheritdoc />
     public static ICodec<NewspaperPlacement> Codec { get; } = Codecs.Composite(Codecs.VarInt,
@@ -36,7 +36,7 @@ public sealed record NewspaperPlacement(int PlayerLevel,
         Codecs.VarInt,
         static value => value.ItemGlobalId,
         Codecs.Boolean,
-        static value => value.Flag,
+        static value => value.IsSold,
         static (index, homeId, price, slotIndex, quantity, itemGlobalId, flag) => new NewspaperPlacement(index,
             homeId,
             price,

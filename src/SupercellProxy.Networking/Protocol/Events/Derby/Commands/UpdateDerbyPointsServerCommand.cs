@@ -7,14 +7,14 @@ namespace SupercellProxy.Networking.Protocol.Events.Derby.Commands;
 /// <param name="PlayerPoints">The player's own derby points in the current derby.</param>
 /// <param name="NeighborhoodPoints">The neighbourhood's total derby points in the current derby.</param>
 /// <param name="BingoCount">The current bingo-derby counter the server reports.</param>
-/// <param name="BingoValue">The current bingo-derby value the server reports; how it differs from <paramref name="BingoCount"/> is not yet identified.</param>
+/// <param name="BingoTiles">The second bingo counter for the current derby. The client stores it on the avatar and only writes it back.</param>
 /// <param name="BunnyCount">The current bunny-derby counter the server reports.</param>
 /// <param name="BingoLinesGained">Bingo lines completed since the last update.</param>
 /// <param name="InstanceId">The derby instance the points belong to, or <see langword="null"/> when the server sends none.</param>
 public sealed record UpdateDerbyPointsServerCommand(int PlayerPoints,
     int NeighborhoodPoints,
     int BingoCount,
-    int BingoValue,
+    int BingoTiles,
     int BunnyCount,
     int BingoLinesGained,
     LongId? InstanceId) : CodecServerCommand<UpdateDerbyPointsServerCommand>, ICommandCodecProvider<UpdateDerbyPointsServerCommand>
@@ -27,17 +27,17 @@ public sealed record UpdateDerbyPointsServerCommand(int PlayerPoints,
         Codecs.VarInt,
         static command => command.BingoCount,
         Codecs.VarInt,
-        static command => command.BingoValue,
+        static command => command.BingoTiles,
         Codecs.VarInt,
         static command => command.BunnyCount,
         Codecs.VarInt,
         static command => command.BingoLinesGained,
         Codecs.OptionalLongId,
         static command => command.InstanceId,
-        static (playerPoints, neighborhoodPoints, bingoCount, bingoValue, bunnyCount, bingoLinesGained, instanceId) => new UpdateDerbyPointsServerCommand(playerPoints,
+        static (playerPoints, neighborhoodPoints, bingoCount, bingoTiles, bunnyCount, bingoLinesGained, instanceId) => new UpdateDerbyPointsServerCommand(playerPoints,
             neighborhoodPoints,
             bingoCount,
-            bingoValue,
+            bingoTiles,
             bunnyCount,
             bingoLinesGained,
             instanceId)));

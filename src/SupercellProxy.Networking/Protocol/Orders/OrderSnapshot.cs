@@ -52,25 +52,25 @@ public sealed record OrderSnapshot : ExtensibleDocument
     /// <value>The experience reward fixed when the order was generated; 0 for an empty slot.</value>
     public int Exp { get; init; }
 
-    /// <summary>Gets or sets the helper completion flag, saved under the key HC.</summary>
-    /// <value>A flag of the order's help request whose exact meaning is not identified.</value>
+    /// <summary>Gets or sets whether the help on the order was collected, saved under the key HC.</summary>
+    /// <value>The flag the shared help keys use for collected help (town services set it when the owner collects). On orders the client only loads, saves and sends it and clears it with the help id when the order is delivered, discarded, sped up or replaced; no order code sets or reads it otherwise.</value>
     [JsonPropertyName("HC")]
-    public ProtocolFlag HelperCompleted { get; init; }
+    public ProtocolFlag HelpCollected { get; init; }
 
-    /// <summary>Gets or sets the helper grant flag, saved under the key HG.</summary>
-    /// <value>A second flag of the order's help request whose exact meaning is not identified.</value>
+    /// <summary>Gets or sets whether the owner thanked the helper, saved under the key HG.</summary>
+    /// <value><see langword="true"/> once the owner sent thanks for the help on this order; otherwise <see langword="false"/>.</value>
     [JsonPropertyName("HG")]
-    public ProtocolFlag HelperGranted { get; init; }
+    public ProtocolFlag HelperThanked { get; init; }
 
     /// <summary>Gets or sets the help id of the order's helper, saved under the key HID.</summary>
     /// <value>The id of the help request the owner posted for this order; <see langword="null"/> or 0 when the order does not ask for help.</value>
     [JsonPropertyName("HID")]
     public int? HelperId { get; init; }
 
-    /// <summary>Gets or sets the helper reward data, saved under the key HRD.</summary>
-    /// <value>The reward data sent with the order's help request; <see langword="null"/> or 0 when the order does not ask for help.</value>
+    /// <summary>Gets or sets who the order's help request asked, saved under the key HRD.</summary>
+    /// <value>1 farm visitors (truck help), 2 the neighbourhood, 3 Farm Pass helpers; <see langword="null"/> or 0 when the order does not ask for help.</value>
     [JsonPropertyName("HRD")]
-    public int? HelperRewardData { get; init; }
+    public int? HelpKind { get; init; }
 
     /// <summary>Gets or sets the player level the order was made for; always at least 1.</summary>
     /// <value>The farm's experience level when the order was generated.</value>
@@ -80,10 +80,10 @@ public sealed record OrderSnapshot : ExtensibleDocument
     /// <value><see langword="true"/> if the order arrived after the board was last opened; otherwise, <see langword="false"/>.</value>
     public bool New { get; init; }
 
-    /// <summary>Gets or sets the native order-source data reference retained with a generated order.</summary>
-    /// <value>Saved as <c>OSI</c>; a global id kept with the order, or 0 when there is none. What the row names is not identified.</value>
+    /// <summary>Gets or sets the id of the generated order set the order belongs to, saved under the key OSI.</summary>
+    /// <value>The id the order generator gave the set (its saved OrderSets entry); 0 when the order was not generated from a set. Native looks the set up by this id to report its difficulty when the truck leaves, and drops the set's record when the order is completed or discarded.</value>
     [JsonPropertyName("OSI")]
-    public int OrderSourceDataId { get; init; }
+    public int OrderSetId { get; init; }
 
     /// <summary>Gets or sets the promotion reward attached to this truck order.</summary>
     /// <value>Saved as <c>PopPromoBox</c>; the promotion box attached to the order, or <see langword="null"/> (left out of the JSON) when there is none.</value>

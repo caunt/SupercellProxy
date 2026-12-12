@@ -111,11 +111,11 @@ public sealed record DecorationDesign : ICodecProvider<DecorationDesign>
     public int FeaturingGroup { get; init; }
 
     /// <summary>Gets or sets the designer's league in the event: the index of the event's experience-level bracket (leagueXpLevelUpperBounds) the designer falls into, starting at 0.</summary>
-    /// <value>The league number reported for the designer; its range is not yet identified.</value>
+    /// <value>The bracket index, from 0 up to the number of the event's leagueXpLevelUpperBounds entries.</value>
     public int League { get; init; }
 
     /// <summary>Gets or sets the number of likes the server reports for the design.</summary>
-    /// <value>The number of likes the server reports for the design; what the RNF prefix stands for is not yet identified.</value>
+    /// <value>The like count; 0 when the design has none.</value>
     public int Likes { get; init; }
 
     // Native reads the design as a presence flag and then a byte array, which may itself be absent.

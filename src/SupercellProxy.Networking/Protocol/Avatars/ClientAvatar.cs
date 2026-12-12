@@ -76,7 +76,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             avatar.PricingCountryCode,
             avatar.IsBot,
             avatar.ShopPurchaseHistory,
-            avatar.Settings),
+            avatar.AccessPolicy),
         static (avatarTimestamp,
             legacyPurchaseTimestamp,
             avatarVersion,
@@ -134,7 +134,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
                 PricingCountryCode = progression.PricingCountryCode,
                 IsBot = progression.IsBot,
                 ShopPurchaseHistory = progression.ShopPurchaseHistory,
-                Settings = progression.Settings,
+                AccessPolicy = progression.Settings,
             });
 
     /// <summary>Gets the number of inventory arrays in the legacy 1.72 layout.</summary>
@@ -280,7 +280,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public ImmutableArray<MailEntry> MailEntries { get; set; } = [];
 
-    /// <summary>Gets or sets global ids of shop items unlocked by level-ups that still carry the shop's "new" badge. On loading the own farm, native marks each one new in the shop.</summary>
+    /// <summary>Gets or sets the global ids of shop items unlocked by level-ups that still carry the shop's "new" badge. On loading the own farm, native marks each one new in the shop.</summary>
     /// <value>
     /// A list of variable-length integers read after <see cref="MailEntries"/>, kept only so the avatar re-encodes unchanged.
     /// </value>
@@ -431,13 +431,12 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     public LiveGlobalConfigurations LiveGlobals { get; init; } = new();
 
     /// <summary>
-    /// Gets or sets the settings block that closes the progression section; <see langword="null"/> when the avatar was sent without
-    /// it.
+    /// Gets or sets the player's access policy that closes the progression section; <see langword="null"/> when the avatar was sent without it.
     /// </summary>
     /// <value>
-    /// The optional last field of the avatar record; when present it holds numbered switches whose meanings are not identified.
+    /// The optional last field of the avatar record: the age-assurance requirement, per-feature availability and whether the player is a minor.
     /// </value>
-    public AvatarSettings? Settings { get; init; }
+    public AvatarSettings? AccessPolicy { get; init; }
 
     /// <summary>
     /// Gets or sets the shop purchase receipts and spending totals.
@@ -470,13 +469,13 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public AvatarDerbyMinigameCounters DerbyMinigameCounters { get; init; } = new();
 
-    /// <summary>Gets or sets time in seconds that native gives to pending shop purchases it moves over from the legacy save format. Nothing else reads it.</summary>
+    /// <summary>Gets or sets the time in seconds that native gives to pending shop purchases it moves over from the legacy save format. Nothing else reads it.</summary>
     /// <value>
     /// The second variable-length integer of the avatar record, read after <see cref="AvatarTimestamp"/>; kept for re-encoding.
     /// </value>
     public int LegacyPurchaseTimestamp { get; init; }
 
-    /// <summary>Gets or sets chicken coins from the last Valley game that have not yet been paid into that game's wallet. They are paid out and reset to 0 the next time the player's own farm loads.</summary>
+    /// <summary>Gets or sets the chicken coins from the last Valley game that have not yet been paid into that game's wallet. They are paid out and reset to 0 the next time the player's own farm loads.</summary>
     /// <value>
     /// The variable-length integer read after <see cref="LastMapGameId"/>; kept for re-encoding.
     /// </value>
@@ -489,7 +488,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public bool IsBot { get; init; }
 
-    /// <summary>Gets or sets number of server-defined shop package records sent with the avatar; negative when there is no list.</summary>
+    /// <summary>Gets or sets the number of server-defined shop package records sent with the avatar; negative when there is no list.</summary>
     /// <value>
     /// The variable-length integer read after <see cref="TruckOrderHelpRequests"/>. Only 0 is supported: a positive count makes
     /// decoding throw <see cref="InvalidDataException"/> and encoding throw <see cref="InvalidOperationException"/>, because the
@@ -504,7 +503,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     [JsonPropertyName("LastMapGameId")]
     public LongId? LastMapGameId { get; init; }
 
-    /// <summary>Gets or sets country code that sets the player's shop price tier. When it is empty, native can fall back to CreateCountryCode (a server config switch decides). It is looked up in the pricing country tiers table; unknown codes use the default tier.</summary>
+    /// <summary>Gets or sets the country code that sets the player's shop price tier. When it is empty, native can fall back to CreateCountryCode (a server config switch decides). It is looked up in the pricing country tiers table; unknown codes use the default tier.</summary>
     /// <value>The optional string read after <see cref="StorePromotionAllowed"/>; <see langword="null"/> when it was not sent.</value>
     public string? PricingCountryCode { get; init; }
 

@@ -44,7 +44,7 @@ public sealed record DecorationEventManagerSnapshot
     public int LastEventId { get; init; }
 
     /// <summary>Gets or sets the event phase the player last acknowledged on the decoration event widget: 0 none, 1 preparation, 2 designing, 4 voting, 5 ended. The widget shows a notice while the current phase differs.</summary>
-    /// <value>The native state number recorded for <see cref="LastEventId"/>, or 0 when there is none; the meaning of the individual numbers is not yet identified.</value>
+    /// <value>The acknowledged phase: 0 none, 1 preparation, 2 designing, 4 voting, 5 ended.</value>
     [JsonPropertyName("lastEventState")]
     public int LastSeenPhase { get; init; }
 

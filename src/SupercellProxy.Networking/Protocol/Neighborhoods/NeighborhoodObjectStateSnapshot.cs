@@ -24,13 +24,13 @@ public sealed record NeighborhoodObjectStateSnapshot
     /// <value>One group per entry of <see cref="ClaimedRewardsTiers"/>, at the same position, listing the items and amounts that claim granted.</value>
     public ImmutableArray<FarmPassRewardGroup> ClaimedRewards { get; init; } = [];
 
-    /// <summary>Gets or sets the saved leaderboard score ids.</summary>
-    /// <value>64-bit ids in ascending order, paired by position with <see cref="LeaderboardScores"/>. What the ids name is not identified.</value>
+    /// <summary>Gets or sets the neighbours whose leaderboard score the player last saw.</summary>
+    /// <value>Avatar ids of neighbourhood members, paired by position with LeaderboardScores. The neighbourhood screen compares each member's current score with the one saved here to show how much the member gained since the player last looked; the player's own id is skipped.</value>
     [JsonPropertyName("LeaderboardScoreIds")]
-    public ImmutableArray<long> LeaderboardScoreIds { get; init; } = [];
+    public ImmutableArray<long> LeaderboardScoreAvatarIds { get; init; } = [];
 
-    /// <summary>Gets or sets the scores corresponding to the saved leaderboard ids.</summary>
-    /// <value>One score per entry of <see cref="LeaderboardScoreIds"/>, at the same position.</value>
+    /// <summary>Gets or sets the leaderboard scores the player last saw.</summary>
+    /// <value>One score per entry of LeaderboardScoreAvatarIds, at the same position. Command 806 overwrites them; native shows only the gain over these values.</value>
     public ImmutableArray<int> LeaderboardScores { get; init; } = [];
 
     /// <summary>Gets or sets the neighborhood-wide event points.</summary>

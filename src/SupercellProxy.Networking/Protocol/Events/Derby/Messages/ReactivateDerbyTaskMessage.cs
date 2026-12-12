@@ -37,7 +37,7 @@ public sealed record ReactivateDerbyTaskMessage : CodecMessage<ReactivateDerbyTa
 
     /// <summary>Gets or sets the native discard classification of the selected task.</summary>
     /// <value><see langword="true"/> if native classifies the task being reactivated as discarded; otherwise, <see langword="false"/>.</value>
-    /// <remarks>It uses the same position as <see cref="DiscardDerbyTaskMessage.Discarded"/>.</remarks>
+    /// <remarks>It uses the same position as <see cref="DiscardDerbyTaskMessage.IsHeldTask"/>.</remarks>
     public bool Discarded { get; init; }
 
     /// <summary>Gets or sets the neighborhood identifier.</summary>

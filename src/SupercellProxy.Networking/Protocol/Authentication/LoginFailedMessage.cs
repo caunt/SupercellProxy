@@ -36,9 +36,9 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
         Codecs.OptionalUtf8String,
         static message => message.UpdateAddress,
         Codecs.VarInt,
-        static message => message.Unknown3,
+        static message => message.BanSecondsRemaining,
         Codecs.VarInt,
-        static message => message.Unknown4,
+        static message => message.BanReasonCode,
         Codecs.Flagged(Codecs.LongId, LongId.Empty, static value => value != LongId.Empty),
         static message => message.AccountId,
         FlaggedString(),
@@ -62,8 +62,8 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
             estimatedMaintenanceSeconds,
             canContactSupport,
             updateAddress,
-            unknown3,
-            unknown4,
+            banSecondsRemaining,
+            banReasonCode,
             accountId,
             helpshiftUserAuthenticationToken,
             helpshiftPlatformId,
@@ -80,8 +80,8 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
                 EstimatedMaintenanceSeconds = estimatedMaintenanceSeconds,
                 CanContactSupport = canContactSupport,
                 UpdateAddress = updateAddress,
-                Unknown3 = unknown3,
-                Unknown4 = unknown4,
+                BanSecondsRemaining = banSecondsRemaining,
+                BanReasonCode = banReasonCode,
                 AccountId = accountId,
                 HelpshiftUserAuthenticationToken = helpshiftUserAuthenticationToken,
                 HelpshiftPlatformId = helpshiftPlatformId,
@@ -162,21 +162,17 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// <remarks>The flag is the Boolean written between <see cref="EstimatedMaintenanceSeconds"/> and <see cref="UpdateAddress"/>, and it defaults to <see langword="false"/>.</remarks>
     public bool CanContactSupport { get; init; }
 
-    /// <summary>
-    /// Gets or sets the first number after the update address; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the first of two numbers the server sends between the update address and the refused account's id, inside the block that serves the ban and support dialogs. The client never reads it; no capture contains this message.</summary>
     /// <value>
     /// A variable-length integer written right after <see cref="UpdateAddress"/>; it defaults to 0.
     /// </value>
-    public int Unknown3 { get; init; }
+    public int BanSecondsRemaining { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second number after the update address; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the second of the two numbers; never read by the client; no captures.</summary>
     /// <value>
-    /// A variable-length integer written right after <see cref="Unknown3"/>; it defaults to 0.
+    /// A variable-length integer written right after <see cref="BanSecondsRemaining"/>; it defaults to 0.
     /// </value>
-    public int Unknown4 { get; init; }
+    public int BanReasonCode { get; init; }
 
     /// <summary>Gets or sets the id of the refused account, given to the support tool as the player id.</summary>
     /// <value>

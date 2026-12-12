@@ -4,14 +4,14 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Accounts.DeviceLinking;
 
 /// <summary>Carries a device link value and flag.</summary>
-/// <param name="Value">Number the message opens with; its meaning in the device-link flow is not identified.</param>
-/// <param name="Flag">Switch that follows the number; its meaning is not identified either.</param>
-public sealed record DeviceLinkStateMessage(int Value, bool Flag) : CodecMessage<DeviceLinkStateMessage>, ICodecProvider<DeviceLinkStateMessage>
+/// <param name="ErrorCode">Result code the server sends with this device-link notice. The client never reads it, and no capture contains the message.</param>
+/// <param name="IsLinkActive">Flag that follows the result code. The client never reads it, and no capture contains the message.</param>
+public sealed record DeviceLinkStateMessage(int ErrorCode, bool IsLinkActive) : CodecMessage<DeviceLinkStateMessage>, ICodecProvider<DeviceLinkStateMessage>
 {
     /// <inheritdoc />
     public static ICodec<DeviceLinkStateMessage> Codec { get; } = Codecs.Composite(Codecs.BigEndianInt32,
-        static message => message.Value,
+        static message => message.ErrorCode,
         Codecs.Boolean,
-        static message => message.Flag,
+        static message => message.IsLinkActive,
         static (@value, flag) => new DeviceLinkStateMessage(value, flag));
 }

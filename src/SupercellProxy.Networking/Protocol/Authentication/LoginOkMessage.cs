@@ -29,7 +29,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
         Codecs.VarInt,
         static message => message.PlayerTier,
         Codecs.Boolean,
-        static message => message.Unknown1,
+        static message => message.IsTestAccount,
         Codecs.LongId,
         static message => message.AccountId,
         Codecs.LongId,
@@ -54,7 +54,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
         TrailingBlocks.Codec,
         static message => new TrailingBlocks(message.SessionData,
             new Presence<string?>(message.HasTrailingText, message.QuagoAdditionalId),
-            message.OptionalTexts,
+            message.HelpshiftSettings,
             new Presence<PermissionsBlock>(message.HasPermissionsBlock,
                 new PermissionsBlock(message.Permissions, message.CreateCountryCode)),
             message.SupportSettings),
@@ -62,7 +62,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
             playTimeSeconds,
             loginVersion,
             playerTier,
-            unknown1,
+            isTestAccount,
             accountId,
             homeId,
             serverTime,
@@ -78,7 +78,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
                 PlayTimeSeconds = playTimeSeconds,
                 LoginVersion = loginVersion,
                 PlayerTier = playerTier,
-                Unknown1 = unknown1,
+                IsTestAccount = isTestAccount,
                 AccountId = accountId,
                 HomeId = homeId,
                 ServerTime = serverTime,
@@ -94,7 +94,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
                 SessionData = trailingBlocks.SessionData,
                 HasTrailingText = trailingBlocks.Text.IsPresent,
                 QuagoAdditionalId = trailingBlocks.Text.Value,
-                OptionalTexts = trailingBlocks.OptionalTexts,
+                HelpshiftSettings = trailingBlocks.HelpshiftSettings,
                 HasPermissionsBlock = trailingBlocks.Permissions.IsPresent,
                 Permissions = trailingBlocks.Permissions.Value.Permissions,
                 CreateCountryCode = trailingBlocks.Permissions.Value.CreateCountryCode,
@@ -199,11 +199,11 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// </value>
     public required int LoginVersion { get; init; }
 
-    /// <summary>Gets or sets the third trailing block, present only when the server sent more bytes.</summary>
+    /// <summary>Gets or sets the support-desk (Helpshift) sign-in settings; <see langword="null"/> when the block is missing.</summary>
     /// <value>
     /// Four texts of unidentified meaning, each behind its own presence flag; <see langword="null"/> when the payload ends before the block.
     /// </value>
-    public HelpshiftSettings? OptionalTexts { get; init; }
+    public HelpshiftSettings? HelpshiftSettings { get; init; }
 
     /// <summary>Gets or sets the support desk settings release 1.74.99 sends as its own trailing block after the permissions block.</summary>
     /// <value>The support login token, help center address and channel key, or <see langword="null"/> when the payload ends before them, as it does for older releases.</value>
@@ -275,14 +275,12 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     /// </value>
     public string? QuagoAdditionalId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the flag sent after the server build number; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the flag sent after the support tier. The client never reads it, and it is <see langword="false"/> in every capture, including the logins that created a new account and the support-tier-2 account.</summary>
     /// <value>
     /// <see langword="true"/> if the server set this flag; otherwise, <see langword="false"/>.
     /// </value>
     /// <remarks>The flag is the Boolean written between <see cref="PlayerTier"/> and <see cref="AccountId"/>; nothing in this library reads it.</remarks>
-    public required bool Unknown1 { get; init; }
+    public required bool IsTestAccount { get; init; }
 
     // The linked third-party account ids, read as one group to keep the field list within a composite.
     private readonly record struct LinkedAccountIds(string? FacebookId, string? GamecenterId, string? GoogleServiceId, string? AmazonId)
@@ -314,7 +312,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
     // Native reads each block only while payload bytes remain, so older servers end the message earlier.
     private readonly record struct TrailingBlocks(LoginOkSessionData? SessionData,
         Presence<string?> Text,
-        HelpshiftSettings? OptionalTexts,
+        HelpshiftSettings? HelpshiftSettings,
         Presence<PermissionsBlock> Permissions,
         SupportSettings? SupportSettings)
     {
@@ -323,16 +321,16 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
             Codecs.Trailing(Codecs.Present(Codecs.OptionalUtf8String), absent: default, static text => text.IsPresent),
             static blocks => blocks.Text,
             Codecs.Trailing(HelpshiftSettings.Codec),
-            static blocks => blocks.OptionalTexts,
+            static blocks => blocks.HelpshiftSettings,
             Codecs.Trailing(Codecs.Present(PermissionsBlock.Codec),
                 absent: default,
                 static permissions => permissions.IsPresent),
             static blocks => blocks.Permissions,
             Codecs.Trailing(SupportSettings.Codec),
             static blocks => blocks.SupportSettings,
-            static (sessionData, text, optionalTexts, permissions, supportSettings) => new TrailingBlocks(sessionData,
+            static (sessionData, text, helpshiftSettings, permissions, supportSettings) => new TrailingBlocks(sessionData,
                 text,
-                optionalTexts,
+                helpshiftSettings,
                 permissions,
                 supportSettings));
     }

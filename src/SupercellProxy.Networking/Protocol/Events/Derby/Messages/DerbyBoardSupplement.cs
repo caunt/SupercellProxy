@@ -7,9 +7,9 @@ namespace SupercellProxy.Networking.Protocol.Events.Derby.Messages;
 /// <param name="ExpireTimeSeconds">When the current bunny state ends, in Unix seconds; the derby screen counts down to it.</param>
 /// <param name="CompletedTaskCount">How many bunny tasks have been done.</param>
 /// <param name="RequiredTaskCount">How many bunny tasks are needed.</param>
-/// <param name="Value4">A value native decodes and no client code reads.</param>
-/// <param name="Value5">The value that ends the board reply; native decodes it and no client code reads it.</param>
-public sealed record DerbyBoardSupplement(int State, int ExpireTimeSeconds, int CompletedTaskCount, int RequiredTaskCount, int Value4, int Value5) : ICodecProvider<DerbyBoardSupplement>
+/// <param name="CaughtBunnyCount">How many bunnies the neighbourhood has caught in this derby; the bunny tooltip shows it as the first number of "Total x/y bunnies caught".</param>
+/// <param name="MaximumBunnyCount">How many bunnies can be caught in this derby; the second number of "Total x/y bunnies caught".</param>
+public sealed record DerbyBoardSupplement(int State, int ExpireTimeSeconds, int CompletedTaskCount, int RequiredTaskCount, int CaughtBunnyCount, int MaximumBunnyCount) : ICodecProvider<DerbyBoardSupplement>
 {
     /// <inheritdoc />
     public static ICodec<DerbyBoardSupplement> Codec { get; } = Codecs.Composite(Codecs.VarInt,
@@ -21,13 +21,13 @@ public sealed record DerbyBoardSupplement(int State, int ExpireTimeSeconds, int 
         Codecs.VarInt,
         static value => value.RequiredTaskCount,
         Codecs.VarInt,
-        static value => value.Value4,
+        static value => value.CaughtBunnyCount,
         Codecs.VarInt,
-        static value => value.Value5,
-        static (state, expireTimeSeconds, completedTaskCount, requiredTaskCount, value4, value5) => new DerbyBoardSupplement(state,
+        static value => value.MaximumBunnyCount,
+        static (state, expireTimeSeconds, completedTaskCount, requiredTaskCount, caughtBunnyCount, maximumBunnyCount) => new DerbyBoardSupplement(state,
             expireTimeSeconds,
             completedTaskCount,
             requiredTaskCount,
-            value4,
-            value5));
+            caughtBunnyCount,
+            maximumBunnyCount));
 }

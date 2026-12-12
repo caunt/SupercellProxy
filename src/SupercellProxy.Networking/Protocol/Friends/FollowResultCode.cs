@@ -24,8 +24,8 @@ public readonly record struct FollowResultCode
     /// <value>The result with wire value 4, reported for a follow operation when the target farm's follower limit is reached.</value>
     public static FollowResultCode TargetHasTooManyFollowers { get; } = new(value: 4);
 
-    /// <summary>Gets the native wire value.</summary>
-    /// <value>The integer written as a variable-length integer at the start of a follow response: 1 success, 3 cannot follow, 4 too many followers; other codes are not identified.</value>
+    /// <summary>Gets the follow result code: 1 success, 3 cannot follow, 4 too many followers; the client shows a notice for 3 and 4 and ignores any other code.</summary>
+    /// <value>The integer written as a variable-length integer at the start of a follow response: 1 success, 3 cannot follow, 4 too many followers.</value>
     public int Value { get; }
 
     /// <summary>Formats the known result name or its numeric wire value.</summary>

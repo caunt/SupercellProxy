@@ -9,13 +9,13 @@ namespace SupercellProxy.Networking.Protocol.MysteryBoxes;
 /// Serverbound command that opens a mystery box found on the farm, revealing its reward.
 /// </summary>
 /// <param name="BoxGlobalId">Game object id of the mystery box.</param>
-/// <param name="LegacyFlag">Flag sent after the box id; its meaning is not identified.</param>
-public sealed record OpenMysteryBoxCommand([property: JsonPropertyName("BoxGlobalId")] int BoxGlobalId, bool LegacyFlag) : CodecCommand<OpenMysteryBoxCommand>, ICommandCodecProvider<OpenMysteryBoxCommand>
+/// <param name="IsLegacyOpen">Switch kept from an older protocol; the client always writes <see langword="false"/> and the open command never reads it.</param>
+public sealed record OpenMysteryBoxCommand([property: JsonPropertyName("BoxGlobalId")] int BoxGlobalId, bool IsLegacyOpen) : CodecCommand<OpenMysteryBoxCommand>, ICommandCodecProvider<OpenMysteryBoxCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<OpenMysteryBoxCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
         static command => command.BoxGlobalId,
         Codecs.Boolean,
-        static command => command.LegacyFlag,
+        static command => command.IsLegacyOpen,
         static (box, flag) => new OpenMysteryBoxCommand(box, flag)));
 }

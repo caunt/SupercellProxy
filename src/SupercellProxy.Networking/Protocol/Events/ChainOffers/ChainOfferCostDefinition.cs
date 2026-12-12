@@ -7,9 +7,10 @@ namespace SupercellProxy.Networking.Protocol.Events.ChainOffers;
 /// <summary>Identifies a chain step's purchase category.</summary>
 public sealed record ChainOfferCostDefinition
 {
-    /// <summary>Gets or sets the native purchase category discriminator.</summary>
-    /// <value>The category name as native writes it, or <see langword="null"/>; the set of values is not yet identified.</value>
-    public string? Type { get; init; }
+    /// <summary>Gets or sets the cost kind: the name of the cost object that is filled in, such as Diamonds or IAP.</summary>
+    /// <value>The name saved as <c>Type</c>, or <see langword="null"/> when absent.</value>
+    [JsonPropertyName("Type")]
+    public string? Kind { get; init; }
 
     /// <summary>Gets or sets the diamond price of a step paid with diamonds.</summary>
     /// <value>The <c>Diamonds</c> object; <see langword="null"/> when the step is paid another way.</value>

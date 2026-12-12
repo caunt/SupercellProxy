@@ -10,8 +10,14 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Requests;
 /// <param name="RequestId">Id of the request on the neighbourhood board.</param>
 /// <param name="DonorHomeId">Home of the player who donates.</param>
 /// <param name="RequesterName">Name of the member who asked.</param>
-/// <param name="Premium">Flag sent with the donation; what it changes is not identified.</param>
-public sealed record DonateToNeighborhoodRequestMessage(int ItemGlobalId, int Amount, LongId RequesterHomeId, LongId RequestId, LongId DonorHomeId, string? RequesterName, bool Premium) : CodecMessage<DonateToNeighborhoodRequestMessage>, ICodecProvider<DonateToNeighborhoodRequestMessage>
+/// <param name="IsPremium">"A flag at the end of the donation that the client always sends as <see langword="false"/>: the constructor clears it and the only sender never sets it.".</param>
+public sealed record DonateToNeighborhoodRequestMessage(int ItemGlobalId,
+    int Amount,
+    LongId RequesterHomeId,
+    LongId RequestId,
+    LongId DonorHomeId,
+    string? RequesterName,
+    bool IsPremium) : CodecMessage<DonateToNeighborhoodRequestMessage>, ICodecProvider<DonateToNeighborhoodRequestMessage>
 {
     /// <inheritdoc />
     public static ICodec<DonateToNeighborhoodRequestMessage> Codec { get; } = Codecs.Composite(Codecs.VarInt,
@@ -27,12 +33,12 @@ public sealed record DonateToNeighborhoodRequestMessage(int ItemGlobalId, int Am
         Codecs.OptionalUtf8String,
         static message => message.RequesterName,
         Codecs.Boolean,
-        static message => message.Premium,
-        static (itemGlobalId, amount, requesterHomeId, requestId, donorHomeId, requesterName, premium) => new DonateToNeighborhoodRequestMessage(itemGlobalId,
+        static message => message.IsPremium,
+        static (itemGlobalId, amount, requesterHomeId, requestId, donorHomeId, requesterName, isPremium) => new DonateToNeighborhoodRequestMessage(itemGlobalId,
             amount,
             requesterHomeId,
             requestId,
             donorHomeId,
             requesterName,
-            premium));
+            isPremium));
 }

@@ -22,12 +22,12 @@ namespace SupercellProxy.Networking.Protocol.Orders.Remote;
 /// <param name="TimerTicksLeft">Ticks left on that countdown, saved as the timer's <c>TicksLeft</c>.</param>
 /// <param name="ReviverAvatarId">Home of the player who filled the order for its owner; <see langword="null"/> when nobody did.</param>
 /// <param name="HelperId">Id of the order's help request; 0 when the owner has not asked for help.</param>
-/// <param name="HelperRewardData">Help value saved as <c>HRD</c> on the order; its meaning for orders is not identified.</param>
-/// <param name="HelperCompleted">Help flag saved as <c>HC</c> on the order; its meaning for orders is not identified.</param>
-/// <param name="HelperGranted">Help flag saved as <c>HG</c> on the order; its meaning for orders is not identified.</param>
+/// <param name="HelpKind">Who the order's help request asked: 1 farm visitors, 2 the neighbourhood, 3 Farm Pass helpers; 0 when the order does not ask for help.</param>
+/// <param name="HelpCollected">Whether the help on the order was collected (saved as HC). The client keeps and sends it back but never acts on it; it is cleared with the help id.</param>
+/// <param name="HelperThanked">Whether the owner thanked the helper (saved as HG).</param>
 /// <param name="PromotionReward">Promotion box reward attached to the order; <see langword="null"/> when there is none.</param>
 /// <param name="SeasonalCurrencyBonus">Whether the bonus reward pays out in the event's seasonal currency.</param>
-/// <param name="OrderSourceGlobalId">Global id of the table entry the order was generated from; <see langword="null"/> when not sent.</param>
+/// <param name="OrderSetId">Id of the generated order set the order belongs to (saved as OSI); <see langword="null"/> when not sent.</param>
 public sealed record RemoteOrder(ReadOnlyMemory<int> DataGlobalIds,
     ReadOnlyMemory<int> Amounts,
     int Cash,
@@ -46,12 +46,12 @@ public sealed record RemoteOrder(ReadOnlyMemory<int> DataGlobalIds,
     int TimerTicksLeft,
     ReviverAvatar? ReviverAvatarId,
     int HelperId,
-    int HelperRewardData,
-    bool HelperCompleted,
-    bool HelperGranted,
+    int HelpKind,
+    bool HelpCollected,
+    bool HelperThanked,
     OrderPromotionReward? PromotionReward,
     bool SeasonalCurrencyBonus,
-    int? OrderSourceGlobalId) : ICodecProvider<RemoteOrder>
+    int? OrderSetId) : ICodecProvider<RemoteOrder>
 {
     /// <inheritdoc />
     public static ICodec<RemoteOrder> Codec { get; } = Codecs.Composite(Codecs.Memory(Codecs.VarInt),
@@ -79,13 +79,13 @@ public sealed record RemoteOrder(ReadOnlyMemory<int> DataGlobalIds,
         Codecs.Optional(ReviverAvatar.Codec),
         static order => order.ReviverAvatarId,
         Helper.Codec,
-        static order => new Helper(order.HelperId, order.HelperRewardData, order.HelperCompleted, order.HelperGranted),
+        static order => new Helper(order.HelperId, order.HelpKind, order.HelpCollected, order.HelperThanked),
         Codecs.Optional(OrderPromotionReward.Codec),
         static order => order.PromotionReward,
         Codecs.Boolean,
         static order => order.SeasonalCurrencyBonus,
         Codecs.Since(Release17381.Version, OrderSourceCodec(), absent: null),
-        static order => order.OrderSourceGlobalId,
+        static order => order.OrderSetId,
         static (dataGlobalIds,
             amounts,
             rewards,
@@ -101,7 +101,7 @@ public sealed record RemoteOrder(ReadOnlyMemory<int> DataGlobalIds,
             helper,
             promotionReward,
             seasonalCurrencyBonus,
-            orderSourceGlobalId) => new RemoteOrder(dataGlobalIds,
+            orderSetId) => new RemoteOrder(dataGlobalIds,
                 amounts,
                 rewards.Cash,
                 rewards.Experience,
@@ -119,20 +119,20 @@ public sealed record RemoteOrder(ReadOnlyMemory<int> DataGlobalIds,
                 timer.TicksLeft,
                 reviverAvatarId,
                 helper.HelperId,
-                helper.HelperRewardData,
-                helper.HelperCompleted,
-                helper.HelperGranted,
+                helper.HelpKind,
+                helper.HelpCollected,
+                helper.HelperThanked,
                 promotionReward,
                 seasonalCurrencyBonus,
-                orderSourceGlobalId));
+                orderSetId));
 
     // 1.73.81 appends the order source; native writes it only when the order has one.
     private static ICodec<int?> OrderSourceCodec()
     {
         return Codecs.Create<int?>(static stream => stream.ReadVarInt(),
-            static (stream, orderSourceGlobalId) =>
+            static (stream, orderSetId) =>
             {
-                if (orderSourceGlobalId is { } value)
+                if (orderSetId is { } value)
                     stream.WriteVarInt(value);
             });
     }
@@ -155,20 +155,20 @@ public sealed record RemoteOrder(ReadOnlyMemory<int> DataGlobalIds,
     }
 
     // The helper state.
-    private readonly record struct Helper(int HelperId, int HelperRewardData, bool HelperCompleted, bool HelperGranted)
+    private readonly record struct Helper(int HelperId, int HelpKind, bool HelpCollected, bool HelperThanked)
     {
         public static ICodec<Helper> Codec { get; } = Codecs.Composite(Codecs.VarInt,
             static segment => segment.HelperId,
             Codecs.VarInt,
-            static segment => segment.HelperRewardData,
+            static segment => segment.HelpKind,
             Codecs.Boolean,
-            static segment => segment.HelperCompleted,
+            static segment => segment.HelpCollected,
             Codecs.Boolean,
-            static segment => segment.HelperGranted,
-            static (helperId, helperRewardData, helperCompleted, helperGranted) => new Helper(helperId,
-                helperRewardData,
-                helperCompleted,
-                helperGranted));
+            static segment => segment.HelperThanked,
+            static (helperId, helpKind, helpCollected, helperThanked) => new Helper(helperId,
+                helpKind,
+                helpCollected,
+                helperThanked));
     }
 
     // The cash and experience rewards.

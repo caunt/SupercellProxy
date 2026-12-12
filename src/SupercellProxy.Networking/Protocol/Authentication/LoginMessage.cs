@@ -37,13 +37,13 @@ public sealed record LoginMessage : CodecMessage<LoginMessage>, ICodecProvider<L
             message.IsAndroid,
             message.OsVersion),
         Codecs.Utf8String,
-        static message => message.UnknownString0,
+        static message => message.Imei,
         Codecs.Utf8String,
         static message => message.AndroidId,
         Codecs.Utf8String,
         static message => message.PreferredLanguage,
         Codecs.Utf8String,
-        static message => message.UnknownString1,
+        static message => message.FacebookAttributionId,
         Codecs.Boolean,
         static message => message.AdvertisingTrackingEnabled,
         Codecs.Utf8String,
@@ -63,10 +63,10 @@ public sealed record LoginMessage : CodecMessage<LoginMessage>, ICodecProvider<L
             resourceSha,
             loginVersion,
             device,
-            unknownString0,
+            imei,
             androidId,
             preferredLanguage,
-            unknownString1,
+            facebookAttributionId,
             advertisingTrackingEnabled,
             idForVendor,
             appStore,
@@ -85,10 +85,10 @@ public sealed record LoginMessage : CodecMessage<LoginMessage>, ICodecProvider<L
                 AdvertisingId = device.AdvertisingId,
                 IsAndroid = device.IsAndroid,
                 OsVersion = device.OsVersion,
-                UnknownString0 = unknownString0,
+                Imei = imei,
                 AndroidId = androidId,
                 PreferredLanguage = preferredLanguage,
-                UnknownString1 = unknownString1,
+                FacebookAttributionId = facebookAttributionId,
                 AdvertisingTrackingEnabled = advertisingTrackingEnabled,
                 IdForVendor = idForVendor,
                 AppStore = appStore,
@@ -128,7 +128,7 @@ public sealed record LoginMessage : CodecMessage<LoginMessage>, ICodecProvider<L
     /// Gets or sets the Android device identifier; empty on other platforms.
     /// </summary>
     /// <value>
-    /// A string written after <see cref="UnknownString0"/>; the managed client sends an empty string, or the anonymous login's fresh GUID.
+    /// A string written after <see cref="Imei"/>; the managed client sends an empty string, or the anonymous login's fresh GUID.
     /// </value>
     [JsonPropertyName("AndroidId")]
     public required string AndroidId { get; set; }
@@ -262,18 +262,18 @@ public sealed record LoginMessage : CodecMessage<LoginMessage>, ICodecProvider<L
     [JsonPropertyName("UdId")]
     public string? UniqueDeviceId { get; set; }
 
-    /// <summary>Gets or sets the text sent after the device block; the client never fills it (empty in every capture).</summary>
+    /// <summary>Gets or sets the Titan login's device-IMEI text, sent between the device block and the Android id. The client never fills it: empty in every capture.</summary>
     /// <value>
     /// A length-prefixed string written after <see cref="OsVersion"/>; the managed client sends an empty string.
     /// </value>
-    public required string UnknownString0 { get; set; }
+    public required string Imei { get; set; }
 
-    /// <summary>Gets or sets the text sent after the preferred language; the client always sends it empty.</summary>
+    /// <summary>Gets or sets the Titan login's Facebook attribution id; this client always sends it empty.</summary>
     /// <value>
     /// A length-prefixed string written between <see cref="PreferredLanguage"/> and <see cref="AdvertisingTrackingEnabled"/>; the managed client
     /// sends an empty string.
     /// </value>
-    public required string UnknownString1 { get; set; }
+    public required string FacebookAttributionId { get; set; }
 
     // The device identity block, read as one group to keep the field list within a composite.
     private readonly record struct DeviceIdentity(string? UniqueDeviceId,

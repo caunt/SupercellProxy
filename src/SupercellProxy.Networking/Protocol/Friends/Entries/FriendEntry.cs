@@ -10,23 +10,23 @@ namespace SupercellProxy.Networking.Protocol.Friends.Entries;
 /// <param name="Name">The farm's display name, or <see langword="null"/> when the server sends none; text is UTF-8 and at most 900,000 bytes.</param>
 /// <param name="FacebookId">The farm owner's Facebook id, or <see langword="null"/> when the account is not linked to Facebook.</param>
 /// <param name="GameCenterId">The farm owner's Game Center id, or <see langword="null"/> when the account is not linked to Game Center.</param>
-/// <param name="ProfilePictureAddress">Address of the farm owner's profile picture, or <see langword="null"/> when the entry has none.</param>
+/// <param name="SupercellId">The owner's Supercell ID account id, or <see langword="null"/> when the account has none.</param>
 /// <param name="ExperienceLevel">The farm owner's experience level.</param>
 /// <param name="SortValue">Number the follower and following lists are sorted by, largest first.</param>
 /// <param name="RelationshipStatus">
 /// The native relationship code: 2 for an incoming friend request, 3 for an outgoing one, 4 for a friend, 6 blocked, 7 hidden, 8 removed,
-/// 9 unblocked and 10 unhidden; codes 1, 5 and 11 are not yet identified.
+/// 9 unblocked and 10 unhidden; 1 and 5 end a pending request (the requests list drops them), and 11 is treated like blocked.
 /// </param>
-/// <param name="BlockedAt">Server time in seconds when the farm was blocked; the blocked list counts the block down from it.</param>
+/// <param name="RelationshipTime">Server time in seconds when the relationship last changed; for a blocked farm the blocked list counts down from it. Friends carry it too.</param>
 public sealed record FriendEntry(LongId HomeId,
     string? Name,
     string? FacebookId,
     string? GameCenterId,
-    string? ProfilePictureAddress,
+    string? SupercellId,
     int ExperienceLevel,
     int SortValue,
     int RelationshipStatus,
-    int BlockedAt) : ICodecProvider<FriendEntry>
+    int RelationshipTime) : ICodecProvider<FriendEntry>
 {
     internal const int MinimumEncodedSize = 28;
 
@@ -42,7 +42,7 @@ public sealed record FriendEntry(LongId HomeId,
         TextCodec(),
         static entry => entry.GameCenterId,
         TextCodec(),
-        static entry => entry.ProfilePictureAddress,
+        static entry => entry.SupercellId,
         Codecs.VarInt,
         static entry => entry.ExperienceLevel,
         Codecs.VarInt,
@@ -50,16 +50,16 @@ public sealed record FriendEntry(LongId HomeId,
         Codecs.VarInt,
         static entry => entry.RelationshipStatus,
         Codecs.VarInt,
-        static entry => entry.BlockedAt,
-        static (homeId, name, facebookId, gameCenterId, profilePictureAddress, experienceLevel, sortValue, relationshipStatus, blockedAt) => new FriendEntry(homeId,
+        static entry => entry.RelationshipTime,
+        static (homeId, name, facebookId, gameCenterId, supercellId, experienceLevel, sortValue, relationshipStatus, relationshipTime) => new FriendEntry(homeId,
             name,
             facebookId,
             gameCenterId,
-            profilePictureAddress,
+            supercellId,
             experienceLevel,
             sortValue,
             relationshipStatus,
-            blockedAt));
+            relationshipTime));
 
     /// <summary>Omits private farm and social-provider data from diagnostics.</summary>
     /// <returns>Always the type name <c>FriendEntry</c>, whatever the entry holds.</returns>

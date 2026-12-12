@@ -21,24 +21,24 @@ public sealed record DerbyRaceEntry : ICodecProvider<DerbyRaceEntry>
         Codecs.LongId,
         static entry => entry.InstanceId,
         Codecs.LongId,
-        static entry => entry.RelatedId,
+        static entry => entry.EntryId,
         Codecs.LongId,
         static entry => entry.NeighborhoodId,
         Codecs.VarInt,
-        static entry => entry.Value,
+        static entry => entry.Revision,
         Codecs.OptionalUtf8String,
         static entry => entry.NeighborhoodName,
         Codecs.FixedArray(Codecs.VarInt, RetainedValueCount),
         static entry => entry.Values,
         Codecs.Optional(DerbyResultEntries.Codec),
         static entry => entry.Results,
-        static (badge, instanceId, relatedId, neighborhoodId, value, neighborhoodName, values, results) => new DerbyRaceEntry
+        static (badge, instanceId, entryId, neighborhoodId, value, neighborhoodName, values, results) => new DerbyRaceEntry
         {
             Badge = badge,
             InstanceId = instanceId,
-            RelatedId = relatedId,
+            EntryId = entryId,
             NeighborhoodId = neighborhoodId,
-            Value = value,
+            Revision = value,
             NeighborhoodName = neighborhoodName,
             Values = values,
             Results = results,
@@ -47,6 +47,10 @@ public sealed record DerbyRaceEntry : ICodecProvider<DerbyRaceEntry>
     /// <summary>Gets or sets the racing neighborhood's emblem.</summary>
     /// <value>The background, pattern and symbol written first in the entry.</value>
     public NeighborhoodBadge Badge { get; init; } = new(Background: 0, Pattern: 0, Symbol: 0);
+
+    /// <summary>Gets or sets the server id of this race row; unique per row (ids step by 1000 in captures). The client keeps it but never reads it.</summary>
+    /// <value>The identifier written between <see cref="InstanceId"/> and <see cref="NeighborhoodId"/>.</value>
+    public LongId EntryId { get; init; }
 
     /// <summary>Gets or sets the derby instance used to identify this race entry.</summary>
     /// <value>The identifier of the derby race instance this entry belongs to, the same kind of identifier a race-page request selects.</value>
@@ -68,20 +72,16 @@ public sealed record DerbyRaceEntry : ICodecProvider<DerbyRaceEntry>
     /// <value>The first element of <see cref="Values"/>, the neighborhood's place in the race; <see cref="With(int)"/> returns a copy with a different rank.</value>
     public int Rank => Values[RankFieldIndex];
 
-    /// <summary>Gets or sets the additional native race identifier.</summary>
-    /// <value>The identifier written between <see cref="InstanceId"/> and <see cref="NeighborhoodId"/>; what it refers to is not yet identified.</value>
-    public LongId RelatedId { get; init; }
-
     /// <summary>Gets or sets the optional end-of-derby result collection.</summary>
     /// <value>The result rows that close the entry once the derby has ended, or <see langword="null"/> when the presence flag before them is clear.</value>
     public DerbyResultEntries? Results { get; init; }
 
-    /// <summary>Gets or sets the native value between the neighborhood identifier and name.</summary>
-    /// <value>The var-int written after <see cref="NeighborhoodId"/> and before <see cref="NeighborhoodName"/>; its meaning is not yet identified.</value>
-    public int Value { get; init; }
+    /// <summary>Gets or sets the number sent after the ids; 1 in every capture and never read by the client.</summary>
+    /// <value>The var-int written after <see cref="NeighborhoodId"/> and before <see cref="NeighborhoodName"/>.</value>
+    public int Revision { get; init; }
 
-    /// <summary>Gets or sets the remaining fixed values in their native wire order.</summary>
-    /// <value>Exactly <see cref="RetainedValueCount"/> var-ints, where index 0 is <see cref="Rank"/> and index 1 is <see cref="RaceScore"/> and the rest are not yet identified; writing an array of any other length throws <see cref="InvalidDataException"/>. It defaults to 28 zeros.</value>
+    /// <summary>Gets or sets the race row's 28 numbers: index 5 is the neighbourhood's place in the previous update; indexes 6 to 8 are three totals, each the sum of the matching column of the four triples at indexes 12 to 23; 9 to 11 are a separate triple; 2 to 4 and 24 to 27 are 0 in every capture. The client reads none of them directly.</summary>
+    /// <value>Exactly <see cref="RetainedValueCount"/> var-ints, where index 0 is <see cref="Rank"/> and index 1 is <see cref="RaceScore"/>, as the summary describes; writing an array of any other length throws <see cref="InvalidDataException"/>. It defaults to 28 zeros.</value>
     public ImmutableArray<int> Values { get; init; } = ImmutableCollectionsMarshal.AsImmutableArray(new int[RetainedValueCount]);
 
     /// <summary>Omits neighborhood details from diagnostic text.</summary>

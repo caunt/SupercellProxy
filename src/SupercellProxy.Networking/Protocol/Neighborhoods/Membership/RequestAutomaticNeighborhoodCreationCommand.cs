@@ -9,10 +9,10 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Membership;
 /// </summary>
 /// <param name="Name">The news popup live event's name.</param>
 /// <param name="EventId">The news popup live event's id.</param>
-/// <param name="Unknown1">Always -1 from the native deep-link handler.</param>
+/// <param name="Language">Preferred language of the new neighbourhood; the deep-link handler always sends -1 (none).</param>
 /// <param name="EventStartTime">The news popup live event's start as a Unix timestamp.</param>
-/// <param name="Unknown3">Always 1 from the native deep-link handler.</param>
-public sealed record RequestAutomaticNeighborhoodCreationCommand(string Name, int EventId, int Unknown1, int EventStartTime, int Unknown3) : CodecCommand<RequestAutomaticNeighborhoodCreationCommand>, ICommandCodecProvider<RequestAutomaticNeighborhoodCreationCommand>
+/// <param name="JoinType">Who may join the new neighbourhood: always 1 (by request) from the deep-link handler.</param>
+public sealed record RequestAutomaticNeighborhoodCreationCommand(string Name, int EventId, int Language, int EventStartTime, int JoinType) : CodecCommand<RequestAutomaticNeighborhoodCreationCommand>, ICommandCodecProvider<RequestAutomaticNeighborhoodCreationCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<RequestAutomaticNeighborhoodCreationCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.Utf8String,
@@ -20,14 +20,14 @@ public sealed record RequestAutomaticNeighborhoodCreationCommand(string Name, in
         Codecs.VarInt,
         static command => command.EventId,
         Codecs.VarInt,
-        static command => command.Unknown1,
+        static command => command.Language,
         Codecs.VarInt,
         static command => command.EventStartTime,
         Codecs.VarInt,
-        static command => command.Unknown3,
-        static (name, eventId, unknown1, eventStartTime, unknown3) => new RequestAutomaticNeighborhoodCreationCommand(name,
+        static command => command.JoinType,
+        static (name, eventId, language, eventStartTime, joinType) => new RequestAutomaticNeighborhoodCreationCommand(name,
             eventId,
-            unknown1,
+            language,
             eventStartTime,
-            unknown3)));
+            joinType)));
 }

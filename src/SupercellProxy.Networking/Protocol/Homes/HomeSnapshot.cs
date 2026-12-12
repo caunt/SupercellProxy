@@ -62,10 +62,11 @@ public sealed record HomeSnapshot : ExtensibleDocument
     public int TileMapWidth { get; init; }
 
     /// <summary>
-    /// Gets or sets the saved object id lists, one per action kind; their exact role is not identified.
+    /// Gets or sets the recent action times of the timed achievements, one list per achievement action.
     /// </summary>
-    /// <value>One entry per saved <c>Action</c> number (captured farms carry action 5), each with its list of ids; empty by default.</value>
-    public ImmutableArray<GameObjectTimeListSnapshot> TimeLists { get; init; } = [];
+    /// <value>One entry per timed achievement action, saved under <c>TimeLists</c> (captured farms carry action 5); empty by default.</value>
+    [JsonPropertyName("TimeLists")]
+    public ImmutableArray<AchievementTimeListSnapshot> AchievementTimeLists { get; init; } = [];
 
     /// <summary>Gets or sets the border objects of the area.</summary>
     /// <value>Border object data ids saved as <c>BorderObjects</c>; <see langword="null"/> when not saved.</value>

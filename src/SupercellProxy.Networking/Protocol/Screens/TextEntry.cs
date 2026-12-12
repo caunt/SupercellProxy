@@ -3,39 +3,46 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Screens;
 
 /// <summary>One HUD message the message manager keeps: seven texts and a number, whose individual roles are not identified.</summary>
-/// <param name="Text0">First text of the entry.</param>
-/// <param name="Text1">Second text of the entry.</param>
-/// <param name="Text2">Third text of the entry.</param>
-/// <param name="Text3">Fourth text of the entry.</param>
-/// <param name="Text4">Fifth text of the entry.</param>
-/// <param name="Text5">Sixth text of the entry.</param>
-/// <param name="Text6">Seventh text of the entry.</param>
-/// <param name="Value">Number that closes the entry.</param>
-public sealed record TextEntry(string? Text0, string? Text1, string? Text2, string? Text3, string? Text4, string? Text5, string? Text6, int Value) : ICodecProvider<TextEntry>
+/// <param name="Identifier">First text of the entry. The client stores the list and never reads it.</param>
+/// <param name="Title">Second text of the entry; never read by the client.</param>
+/// <param name="Body">Third text of the entry; never read by the client.</param>
+/// <param name="ImageAddress">Fourth text of the entry; never read by the client.</param>
+/// <param name="ButtonText">Fifth text of the entry; never read by the client.</param>
+/// <param name="LinkAddress">Sixth text of the entry; never read by the client.</param>
+/// <param name="Language">Seventh text of the entry; never read by the client.</param>
+/// <param name="Priority">Number that ends the entry; never read by the client.</param>
+public sealed record TextEntry(string? Identifier,
+    string? Title,
+    string? Body,
+    string? ImageAddress,
+    string? ButtonText,
+    string? LinkAddress,
+    string? Language,
+    int Priority) : ICodecProvider<TextEntry>
 {
     /// <inheritdoc />
     public static ICodec<TextEntry> Codec { get; } = Codecs.Composite(Codecs.OptionalUtf8String,
-        static value => value.Text0,
+        static value => value.Identifier,
         Codecs.OptionalUtf8String,
-        static value => value.Text1,
+        static value => value.Title,
         Codecs.OptionalUtf8String,
-        static value => value.Text2,
+        static value => value.Body,
         Codecs.OptionalUtf8String,
-        static value => value.Text3,
+        static value => value.ImageAddress,
         Codecs.OptionalUtf8String,
-        static value => value.Text4,
+        static value => value.ButtonText,
         Codecs.OptionalUtf8String,
-        static value => value.Text5,
+        static value => value.LinkAddress,
         Codecs.OptionalUtf8String,
-        static value => value.Text6,
+        static value => value.Language,
         Codecs.BigEndianInt32,
-        static value => value.Value,
-        static (text0, text1, text2, text3, text4, text5, text6, @value) => new TextEntry(text0,
-            text1,
-            text2,
-            text3,
-            text4,
-            text5,
-            text6,
+        static value => value.Priority,
+        static (identifier, title, body, imageAddress, buttonText, linkAddress, language, @value) => new TextEntry(identifier,
+            title,
+            body,
+            imageAddress,
+            buttonText,
+            linkAddress,
+            language,
             value));
 }

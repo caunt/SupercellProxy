@@ -8,17 +8,17 @@ namespace SupercellProxy.Networking.Protocol.Offers;
 /// <param name="Goods">Goods the offer grants.</param>
 /// <param name="OfferId">Offer that was bought.</param>
 /// <param name="RewardMode">Delivery mode number native uses to decide where the goods go.</param>
-/// <param name="Count">Purchase count sent with the delivery.</param>
-/// <param name="ProductId">Store product the payment went through.</param>
-/// <param name="UnknownString0">A string release 1.74.99 sends after <paramref name="ProductId"/>; its meaning is not identified.</param>
-/// <param name="UnknownBoolean0">A flag release 1.74.99 sends last; its meaning is not identified.</param>
+/// <param name="DeliveryReason">Why the goods are granted: the reward reason native passes with each grant and to the delivery screen (194 a spell-factory voucher claim, 295 a delivery without a special screen).</param>
+/// <param name="Message">Text shown with the delivery: the voucher popup's text, or a floating text after other deliveries; empty for none.</param>
+/// <param name="DeepLink">Game link opened when the player closes the delivery popup (for example a hayday-inbox link); <see langword="null"/> or empty for none. Only the spell-factory voucher delivery shows that popup.</param>
+/// <param name="Silent">Whether the delivery is shown without its custom message: when set, the client skips the floating text and the voucher popup and shows only the standard purchase confirmation.</param>
 public sealed record OfferDeliveredServerCommand(ReadOnlyMemory<OfferGood> Goods,
     int OfferId,
     int RewardMode,
-    int Count,
-    string? ProductId,
-    string? UnknownString0 = null,
-    bool UnknownBoolean0 = false) : CodecServerCommand<OfferDeliveredServerCommand>, ICommandCodecProvider<OfferDeliveredServerCommand>
+    int DeliveryReason,
+    string? Message,
+    string? DeepLink = null,
+    bool Silent = false) : CodecServerCommand<OfferDeliveredServerCommand>, ICommandCodecProvider<OfferDeliveredServerCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<OfferDeliveredServerCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.Memory(OfferGood.Codec),
@@ -28,18 +28,18 @@ public sealed record OfferDeliveredServerCommand(ReadOnlyMemory<OfferGood> Goods
         Codecs.VarInt,
         static command => command.RewardMode,
         Codecs.VarInt,
-        static command => command.Count,
+        static command => command.DeliveryReason,
         Codecs.OptionalUtf8String,
-        static command => command.ProductId,
+        static command => command.Message,
         Codecs.Since(Release17499.Version, Codecs.OptionalUtf8String, absent: null),
-        static command => command.UnknownString0,
+        static command => command.DeepLink,
         Codecs.Since(Release17499.Version, Codecs.Boolean, absent: false),
-        static command => command.UnknownBoolean0,
-        static (goods, offerId, rewardMode, count, productId, unknownString0, unknownBoolean0) => new OfferDeliveredServerCommand(goods,
+        static command => command.Silent,
+        static (goods, offerId, rewardMode, deliveryReason, message, deepLink, silent) => new OfferDeliveredServerCommand(goods,
             offerId,
             rewardMode,
-            count,
-            productId,
-            unknownString0,
-            unknownBoolean0)));
+            deliveryReason,
+            message,
+            deepLink,
+            silent)));
 }

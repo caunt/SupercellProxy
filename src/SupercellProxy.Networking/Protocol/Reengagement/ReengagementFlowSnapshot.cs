@@ -21,7 +21,7 @@ public sealed record ReengagementFlowSnapshot
     [JsonPropertyName("diamondReward")]
     public int DiamondReward { get; init; }
 
-    /// <summary>Gets or sets the number of the welcome-back step the player is on, a row of the re-engagement table; 0 or less when no step is active. A saved step the table no longer allows is replaced by a freshly picked one.</summary>
+    /// <summary>Gets or sets the step saved under <c>uiStep</c>, the 1-based row of the re-engagement step table: 1–3 the welcome screens, 4 the order board, 5 Farm Pass, 6 thumbs up, 7 rewards, 8 visitors, 9 Tom, 10 forest clearing, 11 the chain event; 0 when the key is missing.</summary>
     /// <value>The step number saved under <c>uiStep</c>, 0 when the key is missing; which number stands for which screen is not yet identified.</value>
     [JsonPropertyName("uiStep")]
     public int CurrentStep { get; init; }

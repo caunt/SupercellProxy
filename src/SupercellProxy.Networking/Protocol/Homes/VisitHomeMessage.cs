@@ -10,24 +10,20 @@ public sealed record VisitHomeMessage : CodecMessage<VisitHomeMessage>, ICodecPr
 {
     /// <inheritdoc />
     public static ICodec<VisitHomeMessage> Codec { get; } = Codecs.Composite(Codecs.Byte,
-        static message => message.Unknown0,
+        static message => message.LeadingByte,
         Codecs.Byte,
-        static message => message.Unknown1,
-        static (unknown0, unknown1) => new VisitHomeMessage
+        static message => message.TrailingByte,
+        static (leadingByte, trailingByte) => new VisitHomeMessage
         {
-            Unknown0 = unknown0,
-            Unknown1 = unknown1
+            LeadingByte = leadingByte,
+            TrailingByte = trailingByte
         });
 
-    /// <summary>
-    /// Gets or sets the first of the two bytes the message carries; its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the first byte of the 1.72.86 visit request; 1 in the only capture. Gone from later protocols, so no client code can be checked.</summary>
     /// <value>One raw byte at wire position 0, kept as received so the message can be forwarded unchanged; the message exists only in the 1.72.86 protocol.</value>
-    public required byte Unknown0 { get; init; }
+    public required byte LeadingByte { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second of the two bytes; not identified.
-    /// </summary>
-    /// <value>One raw byte at wire position 1, read right after <see cref="Unknown0"/> and kept as received.</value>
-    public required byte Unknown1 { get; init; }
+    /// <summary>Gets or sets the second byte; 2 in the only capture.</summary>
+    /// <value>One raw byte at wire position 1, read right after <see cref="LeadingByte"/> and kept as received.</value>
+    public required byte TrailingByte { get; init; }
 }

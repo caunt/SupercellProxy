@@ -8,19 +8,19 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Directory;
 /// <param name="NeighborhoodId">Neighbourhood the player belongs to.</param>
 /// <param name="Name">Name shown for the entry.</param>
 /// <param name="Badge">Emblem of the player's neighbourhood.</param>
-/// <param name="Id">Further id of the entry; its meaning is not identified.</param>
-/// <param name="Value0">First compared number; its meaning is not identified.</param>
-/// <param name="Value1">Second compared number; its meaning is not identified.</param>
-/// <param name="Value2">Third compared number; its meaning is not identified.</param>
+/// <param name="EntryId">Server id of the entry; the client never reads it.</param>
+/// <param name="Rank">First compared number (stored second); the client never reads it.</param>
+/// <param name="PreviousRank">Second compared number; the client never reads it.</param>
+/// <param name="Score">Third compared number, stored first in the entry like a ranking score; the client never reads it.</param>
 public sealed record NeighborhoodComparisonEntry(LongId? AvatarId,
     LongId? HomeId,
     LongId? NeighborhoodId,
     string? Name,
     NeighborhoodBadge? Badge,
-    LongId Id,
-    int Value0,
-    int Value1,
-    int Value2) : ICodecProvider<NeighborhoodComparisonEntry>
+    LongId EntryId,
+    int Rank,
+    int PreviousRank,
+    int Score) : ICodecProvider<NeighborhoodComparisonEntry>
 {
     /// <inheritdoc />
     public static ICodec<NeighborhoodComparisonEntry> Codec { get; } = Codecs.Composite(Codecs.OptionalLongId,
@@ -34,20 +34,20 @@ public sealed record NeighborhoodComparisonEntry(LongId? AvatarId,
         Codecs.Optional(NeighborhoodBadge.Codec),
         static value => value.Badge,
         Codecs.LongId,
-        static value => value.Id,
+        static value => value.EntryId,
         Codecs.VarInt,
-        static value => value.Value0,
+        static value => value.Rank,
         Codecs.VarInt,
-        static value => value.Value1,
+        static value => value.PreviousRank,
         Codecs.VarInt,
-        static value => value.Value2,
-        static (avatarId, homeId, neighborhoodId, name, badge, id, value0, value1, value2) => new NeighborhoodComparisonEntry(avatarId,
+        static value => value.Score,
+        static (avatarId, homeId, neighborhoodId, name, badge, entryId, rank, previousRank, score) => new NeighborhoodComparisonEntry(avatarId,
             homeId,
             neighborhoodId,
             name,
             badge,
-            id,
-            value0,
-            value1,
-            value2));
+            entryId,
+            rank,
+            previousRank,
+            score));
 }

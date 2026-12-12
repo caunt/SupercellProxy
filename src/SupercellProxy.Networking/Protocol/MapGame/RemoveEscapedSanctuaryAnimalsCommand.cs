@@ -5,26 +5,26 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.MapGame;
 
 /// <summary>
-/// Command 321, carrying one Valley car together with a task collection; the ported client neither sends nor handles it, and
-/// what it does is not identified.
+/// Command 321: removes escaped sanctuary animal tasks at the player's own Valley car. Each task must be on the car's node, owned by the
+/// player and completed.
 /// </summary>
-public sealed record MapGamePawnTaskCommand : CodecCommand<MapGamePawnTaskCommand>, ICommandCodecProvider<MapGamePawnTaskCommand>
+public sealed record RemoveEscapedSanctuaryAnimalsCommand : CodecCommand<RemoveEscapedSanctuaryAnimalsCommand>, ICommandCodecProvider<RemoveEscapedSanctuaryAnimalsCommand>
 {
-    /// <summary>Initializes a new instance of the <see cref="MapGamePawnTaskCommand"/> record. Creates the command from its decoded fields.</summary>
+    /// <summary>Initializes a new instance of the <see cref="RemoveEscapedSanctuaryAnimalsCommand"/> record. Creates the command from its decoded fields.</summary>
     /// <param name="pawn">The car the command is about; <see langword="null"/> when not sent.</param>
     /// <param name="taskList">Valley tasks sent with the car; <see langword="null"/> when not sent.</param>
-    public MapGamePawnTaskCommand(MapGamePawn? pawn, MapGameTaskList? taskList)
+    public RemoveEscapedSanctuaryAnimalsCommand(MapGamePawn? pawn, MapGameTaskList? taskList)
     {
         Pawn = pawn;
         TaskList = taskList;
     }
 
     /// <inheritdoc />
-    public static CommandCodec<MapGamePawnTaskCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.Optional(MapGamePawn.Codec),
+    public static CommandCodec<RemoveEscapedSanctuaryAnimalsCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.Optional(MapGamePawn.Codec),
             static command => command.Pawn,
             Codecs.Optional(MapGameTaskList.Codec),
             static command => command.TaskList,
-            static (pawn, taskList) => new MapGamePawnTaskCommand(pawn, taskList)),
+            static (pawn, taskList) => new RemoveEscapedSanctuaryAnimalsCommand(pawn, taskList)),
         CommandLayout.MetadataFirst);
 
     /// <summary>Gets the player's own Valley car.</summary>

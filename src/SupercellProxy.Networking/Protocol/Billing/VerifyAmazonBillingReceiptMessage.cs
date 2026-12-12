@@ -10,18 +10,18 @@ namespace SupercellProxy.Networking.Protocol.Billing;
 /// <param name="Price">Price the store showed the player, as text.</param>
 /// <param name="PurchaseData">Receipt data from Amazon that the server checks with Amazon.</param>
 /// <param name="Signature">Signature that comes with the receipt data, if Amazon supplied one.</param>
-/// <param name="Value0">The first trailing value, an Int32 read after the signature only when bytes remain; <see langword="null"/> when the message ends there. Its meaning is not yet identified.</param>
-/// <param name="Value1">The second trailing value, an Int32 that follows <paramref name="Value0"/> when bytes still remain; <see langword="null"/> otherwise. Its meaning is not yet identified.</param>
-/// <param name="Value2">The third trailing value, a VarInt rather than an Int32, read last when bytes still remain; <see langword="null"/> otherwise. Its meaning is not yet identified.</param>
+/// <param name="ShopEventId">Live event id of the shop event that offered the package, or <see langword="null"/> when the message ends before it; the server echoes it as the EventId of the purchase confirmation.</param>
+/// <param name="ShopEventVariantId">Variant of that shop event; echoed as the VariantId of the confirmation.</param>
+/// <param name="FarmPassPurchase">Farm Pass purchase slot the package is for; -1 when it is not a Farm Pass purchase (the constructor default); echoed as FarmPassPurchase of the confirmation.</param>
 public sealed record VerifyAmazonBillingReceiptMessage(string? TransactionId,
     string? ProductId,
     string? CurrencyCode,
     string? Price,
     string? PurchaseData,
     string? Signature,
-    int? Value0,
-    int? Value1,
-    int? Value2) : CodecMessage<VerifyAmazonBillingReceiptMessage>, ICodecProvider<VerifyAmazonBillingReceiptMessage>
+    int? ShopEventId,
+    int? ShopEventVariantId,
+    int? FarmPassPurchase) : CodecMessage<VerifyAmazonBillingReceiptMessage>, ICodecProvider<VerifyAmazonBillingReceiptMessage>
 {
     /// <inheritdoc />
     public static ICodec<VerifyAmazonBillingReceiptMessage> Codec { get; } = Codecs.Composite(Codecs.OptionalUtf8String,
@@ -37,18 +37,18 @@ public sealed record VerifyAmazonBillingReceiptMessage(string? TransactionId,
         Codecs.OptionalUtf8String,
         static message => message.Signature,
         Codecs.TrailingValue(Codecs.BigEndianInt32),
-        static message => message.Value0,
+        static message => message.ShopEventId,
         Codecs.TrailingValue(Codecs.BigEndianInt32),
-        static message => message.Value1,
+        static message => message.ShopEventVariantId,
         Codecs.TrailingValue(Codecs.VarInt),
-        static message => message.Value2,
-        static (transactionId, productId, currencyCode, price, purchaseData, signature, value0, value1, value2) => new VerifyAmazonBillingReceiptMessage(transactionId,
+        static message => message.FarmPassPurchase,
+        static (transactionId, productId, currencyCode, price, purchaseData, signature, shopEventId, shopEventVariantId, farmPassPurchase) => new VerifyAmazonBillingReceiptMessage(transactionId,
             productId,
             currencyCode,
             price,
             purchaseData,
             signature,
-            value0,
-            value1,
-            value2));
+            shopEventId,
+            shopEventVariantId,
+            farmPassPurchase));
 }

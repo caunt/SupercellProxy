@@ -70,16 +70,15 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
     /// </value>
     public ImmutableArray<KeyValuePair<int, string?>> AvatarData { get; init; } = [];
 
-    /// <summary>Gets or sets for each live event id, a code that says whether the event may run for this player: 0 allows it, any other value blocks it. An event missing from the map counts as blocked. The map is not saved.</summary>
+    /// <summary>Gets or sets the code, for each live event id, that says whether the event may run for this player: 0 allows it, any other value blocks it. An event missing from the map counts as blocked. The map is not saved.</summary>
     /// <value>
-    /// EventPhases of a live event id and a fixed-width 32-bit flag, read after <see cref="LiveEvents"/>; empty by default.
+    /// Pairs of a live event id and its 32-bit availability code, read after <see cref="LiveEvents"/>; empty by default.
     /// </value>
     public ImmutableArray<KeyValuePair<int, int>> EventAvailabilityCodes { get; init; } = [];
 
-    /// <summary>Gets or sets for each live event id (saved as es_i), the phase native last recorded for it (saved as es_r): 1 running, 2 ended but still visible, 3 ended. Native compares this with the event's times to fire its started and ended notices once.</summary>
+    /// <summary>Gets or sets the phase native last recorded for each live event id (saved as es_i), saved as es_r: 1 running, 2 ended but still visible, 3 ended. Native compares this with the event's times to fire its started and ended notices once.</summary>
     /// <value>
-    /// EventPhases of variable-length integers read after <see cref="EventAvailabilityCodes"/>; what the two numbers mean beyond those save keys is
-    /// not identified. Empty by default.
+    /// Pairs of a live event id (es_i) and its recorded phase (es_r), read after <see cref="EventAvailabilityCodes"/>; empty by default.
     /// </value>
     public ImmutableArray<KeyValuePair<int, int>> EventPhases { get; init; } = [];
 
@@ -91,9 +90,9 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
     /// </value>
     public LiveEvents? LiveEvents { get; init; }
 
-    /// <summary>Gets or sets server time in Unix seconds of the event manager's last update, saved as prev_time.</summary>
+    /// <summary>Gets or sets the server time in Unix seconds of the event manager's last update, saved as prev_time.</summary>
     /// <value>
-    /// The first variable-length integer of the block; its unit is not identified, and it is carried unchanged for re-encoding.
+    /// The first variable-length integer of the block: a Unix time in seconds.
     /// </value>
     public int PreviousTime { get; init; }
 

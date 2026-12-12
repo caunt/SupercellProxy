@@ -37,17 +37,17 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
         Codecs.BigEndianUInt64,
         static entry => entry.TagMask,
         Codecs.OptionalLongId,
-        static entry => entry.OptionalId0,
+        static entry => entry.ReservedId,
         Codecs.FixedArray(Codecs.VarInt, StatisticCount),
         static entry => entry.Statistics,
         Codecs.OptionalLongId,
-        static entry => entry.OptionalId1,
+        static entry => entry.LeaderAvatarId,
         Codecs.VarInt,
-        static entry => entry.Metadata,
-        Codecs.Optional(NeighborhoodHistory.Codec),
-        static entry => entry.History,
+        static entry => entry.ChampionLeagueType,
+        Codecs.Optional(ChampionLeagueScoreList.Codec),
+        static entry => entry.ChampionLeagueScores,
         TrailingBlock.Codec,
-        static entry => new TrailingBlock(entry.AdditionalValues,
+        static entry => new TrailingBlock(entry.CurrentDerbyValues,
             entry.AdditionalText,
             entry.RecommendationReason,
             entry.SecondRecommendationReason),
@@ -60,11 +60,11 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
             description,
             value,
             tagMask,
-            optionalId0,
+            reservedId,
             statistics,
-            optionalId1,
-            metadata,
-            history,
+            leaderAvatarId,
+            championLeagueType,
+            championLeagueScores,
             trailingBlock) => new NeighborhoodHeaderEntry
             {
                 HeaderValues = headerValues,
@@ -76,19 +76,19 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
                 Description = description,
                 Language = value,
                 TagMask = tagMask,
-                OptionalId0 = optionalId0,
+                ReservedId = reservedId,
                 Statistics = statistics,
-                OptionalId1 = optionalId1,
-                Metadata = metadata,
-                History = history,
-                AdditionalValues = trailingBlock.AdditionalValues,
+                LeaderAvatarId = leaderAvatarId,
+                ChampionLeagueType = championLeagueType,
+                ChampionLeagueScores = championLeagueScores,
+                CurrentDerbyValues = trailingBlock.CurrentDerbyValues,
                 AdditionalText = trailingBlock.AdditionalText,
                 RecommendationReason = trailingBlock.RecommendationReason,
                 SecondRecommendationReason = trailingBlock.SecondRecommendationReason,
             });
 
     /// <summary>Gets or sets the neighbourhood's tag, such as #GJQ0JP9J.</summary>
-    /// <value>An optional string read near the end of the profile, after <see cref="AdditionalValues"/>; <see langword="null"/> when the server writes it as absent.</value>
+    /// <value>An optional string read near the end of the profile, after <see cref="CurrentDerbyValues"/>; <see langword="null"/> when the server writes it as absent.</value>
     public string? AdditionalText { get; init; }
 
     /// <summary>
@@ -115,46 +115,44 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     public bool IsFamilyFriendly { get; init; }
 
     /// <summary>Gets or sets the neighbourhood's trophy counters: slots 0 to 2 count derby trophies (one per trophy kind) and slots 3 to 20 count derby league trophies (one per league); native reads no getter for slots 21 to 23, and slot 22 is -1 in every capture.</summary>
-    /// <value>Exactly 24 VarInts read after <see cref="OptionalId0"/>; defaults to zeros and must keep that length to encode.</value>
+    /// <value>Exactly 24 VarInts read after <see cref="ReservedId"/>; defaults to zeros and must keep that length to encode.</value>
     public ImmutableArray<int> Statistics { get; init; } = ImmutableCollectionsMarshal.AsImmutableArray(new int[StatisticCount]);
 
-    /// <summary>Gets or sets the weekly history records of the neighbourhood; <see langword="null"/> when the profile carries none.</summary>
-    /// <value>An optional block read after <see cref="Metadata"/>, holding one record per week.</value>
-    public NeighborhoodHistory? History { get; init; }
+    /// <summary>Gets or sets the neighbourhood's past champion-league derby results; <see langword="null"/> when the profile carries none.</summary>
+    /// <value>An optional block read after <see cref="ChampionLeagueType"/>, holding one record per past derby.</value>
+    public ChampionLeagueScoreList? ChampionLeagueScores { get; init; }
 
     /// <summary>Gets or sets the id of the neighbourhood.</summary>
     /// <value>The neighbourhood's server id, the same id that membership commands and member-list requests name.</value>
     [JsonPropertyName("Id")]
     public LongId Id { get; init; }
 
-    /// <summary>Gets or sets a small number from -1 to 4 in the captures; its meaning is not identified.</summary>
-    /// <value>The VarInt read after <see cref="OptionalId1"/> and before <see cref="History"/>.</value>
-    public int Metadata { get; init; }
+    /// <summary>Gets or sets a small number (-1 to 4 in captures) sent just before ChampionLeagueScores, -1 when none; the client never reads it.</summary>
+    /// <value>The VarInt read after <see cref="LeaderAvatarId"/> and before <see cref="ChampionLeagueScores"/>.</value>
+    public int ChampionLeagueType { get; init; }
 
     /// <summary>Gets or sets the name of the neighbourhood.</summary>
     /// <value>The display name players chose, or <see langword="null"/> when the server writes it as absent.</value>
     public string? Name { get; init; }
 
-    /// <summary>Gets or sets an optional id that is absent in every capture; its meaning is not identified.</summary>
+    /// <summary>Gets or sets an optional id that is absent in every capture; the client never reads it.</summary>
     /// <value>An optional long id read after <see cref="TagMask"/>; <see langword="null"/> when absent.</value>
     [JsonPropertyName("OptionalId0")]
-    public LongId? OptionalId0 { get; init; }
+    public LongId? ReservedId { get; init; }
 
-    /// <summary>Gets or sets the account id sent with most profiles, likely the leader's; not confirmed.</summary>
+    /// <summary>Gets or sets an optional account id, likely the leader; the client never reads it.</summary>
     /// <value>An optional long id read after <see cref="Statistics"/>; <see langword="null"/> when the profile carries none.</value>
     [JsonPropertyName("OptionalId1")]
-    public LongId? OptionalId1 { get; init; }
+    public LongId? LeaderAvatarId { get; init; }
 
     /// <summary>Gets or sets the neighbourhood's play-style tags as a bit mask.</summary>
     /// <value>Bit n set means tag n of the neighbourhood tag table; native sends it as two 32-bit words, high word first, after <see cref="Language"/>.</value>
     [JsonPropertyName("TagMask")]
     public ulong TagMask { get; init; }
 
-    /// <summary>
-    /// Gets or sets four numbers: the third looks like points and the fourth is 0 or a Unix time in seconds; the first two are not identified.
-    /// </summary>
-    /// <value>Exactly four VarInts read after <see cref="History"/>; defaults to zeros and must keep that length to encode.</value>
-    public ImmutableArray<int> AdditionalValues { get; init; } = ImmutableCollectionsMarshal.AsImmutableArray(new int[AdditionalValueCount]);
+    /// <summary>Gets or sets four numbers the client never reads: the third looks like derby points, the fourth is 0 or a Unix time in seconds.</summary>
+    /// <value>Exactly four VarInts read after <see cref="ChampionLeagueScores"/>; defaults to zeros and must keep that length to encode.</value>
+    public ImmutableArray<int> CurrentDerbyValues { get; init; } = ImmutableCollectionsMarshal.AsImmutableArray(new int[AdditionalValueCount]);
 
     /// <summary>Gets or sets the main reason the neighbourhood is recommended: 1 same language, 2 matching level, 3 same region, 4 friends are members; 0 or -1 none.</summary>
     /// <value>The VarInt read after <see cref="AdditionalText"/>.</value>
@@ -175,18 +173,18 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
         return nameof(NeighborhoodHeaderEntry);
     }
 
-    // The values native reads after the history, as one group to keep the field list within a composite.
-    private readonly record struct TrailingBlock(ImmutableArray<int> AdditionalValues, string? AdditionalText, int RecommendationReason, int SecondRecommendationReason)
+    // The values native reads after the champion-league results, as one group to keep the field list within a composite.
+    private readonly record struct TrailingBlock(ImmutableArray<int> CurrentDerbyValues, string? AdditionalText, int RecommendationReason, int SecondRecommendationReason)
     {
         public static ICodec<TrailingBlock> Codec { get; } = Codecs.Composite(Codecs.FixedArray(Codecs.VarInt, AdditionalValueCount),
-            static segment => segment.AdditionalValues,
+            static segment => segment.CurrentDerbyValues,
             Codecs.OptionalUtf8String,
             static segment => segment.AdditionalText,
             Codecs.VarInt,
             static segment => segment.RecommendationReason,
             Codecs.VarInt,
             static segment => segment.SecondRecommendationReason,
-            static (additionalValues, additionalText, recommendationReason, secondRecommendationReason) => new TrailingBlock(additionalValues,
+            static (currentDerbyValues, additionalText, recommendationReason, secondRecommendationReason) => new TrailingBlock(currentDerbyValues,
                 additionalText,
                 recommendationReason,
                 secondRecommendationReason));

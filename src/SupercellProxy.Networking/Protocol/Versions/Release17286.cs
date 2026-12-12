@@ -432,7 +432,7 @@ internal static class Release17286
             Command(AdvanceBonusRoundCommand.Codec, id: 317),
             Command(StartMapGameProgressionBonusRoundCommand.Codec, id: 318),
             Command(BuyBonusRoundContinueCommand.Codec, id: 319),
-            Command(MapGamePawnTaskCommand.Codec, id: 321),
+            Command(RemoveEscapedSanctuaryAnimalsCommand.Codec, id: 321),
             Command(SetModularDecorationOptionsCommand.Codec, id: 322),
             Command(DerbySeasonNotificationServerCommand.Codec, id: 323),
             Command(MarkPopEventSeenCommand.Codec, id: 324),

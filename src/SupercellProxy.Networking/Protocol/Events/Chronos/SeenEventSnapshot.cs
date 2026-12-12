@@ -35,10 +35,8 @@ public sealed record SeenEventSnapshot
     [JsonPropertyName("imp")]
     public int ImpressionId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the kind of record (saved as <c>st</c>); records for targeted events use 1.
-    /// </summary>
-    /// <value>The record kind as saved; the meaning of values other than 1 is not yet identified.</value>
+    /// <summary>Gets or sets the kind of the seen record.</summary>
+    /// <value>The record kind as saved: 1 for a targeted-event record, which also saves an end time; 0 (the default) for any other record.</value>
     [JsonPropertyName("st")]
     public int Kind { get; init; }
 }

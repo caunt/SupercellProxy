@@ -25,7 +25,7 @@ public sealed record NeighborhoodObjectTaskSnapshot
     [JsonPropertyName("TaskDataId")]
     public int TaskDataId { get; init; }
 
-    /// <summary>Gets or sets a state number that is 0 for a task that occupies its slot; other values are not identified.</summary>
-    /// <value>The saved state number; 0 for every task drawn into a slot.</value>
+    /// <summary>Gets or sets how the task got its slot: 0 a task drawn into a regular slot, 1 an extra task bought with diamonds.</summary>
+    /// <value>The saved state code. Native counts the tasks with state 1 against the event's limit of bought tasks, and a swapped task keeps its old state.</value>
     public int TaskState { get; init; }
 }

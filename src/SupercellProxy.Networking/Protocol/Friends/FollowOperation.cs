@@ -24,8 +24,8 @@ public readonly record struct FollowOperation
     /// <value>The operation with wire value 4.</value>
     public static FollowOperation RemoveFollower { get; } = new(value: 4);
 
-    /// <summary>Gets the native wire value.</summary>
-    /// <value>The integer written as a variable-length integer in a follow response: 1 follow, 2 unfollow, 4 remove follower; other codes are not identified.</value>
+    /// <summary>Gets the follow operation code: 1 follow, 2 unfollow, 4 remove follower; the client acts only on these and ignores any other code.</summary>
+    /// <value>The integer written as a variable-length integer in a follow response: 1 follow, 2 unfollow, 4 remove follower.</value>
     public int Value { get; }
 
     /// <summary>Formats the known operation name or its numeric wire value.</summary>
