@@ -201,7 +201,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
 
     /// <summary>Gets or sets the support-desk (Helpshift) sign-in settings; <see langword="null"/> when the block is missing.</summary>
     /// <value>
-    /// Four texts of unidentified meaning, each behind its own presence flag; <see langword="null"/> when the payload ends before the block.
+    /// The support-desk user token, platform id, domain and API key, each behind its own presence flag; <see langword="null"/> when the payload ends before the block.
     /// </value>
     public HelpshiftSettings? HelpshiftSettings { get; init; }
 
@@ -270,7 +270,7 @@ public sealed record LoginOkMessage : CodecMessage<LoginOkMessage>, ICodecProvid
 
     /// <summary>Gets or sets the id the client passes to the Quago anti-cheat SDK as its additional id.</summary>
     /// <value>
-    /// An optional string whose meaning is not identified; <see langword="null"/> both when the block is missing and when the server sent a
+    /// A 24-character base64 id; <see langword="null"/> both when the block is missing and when the server sent a
     /// <see langword="null"/> text, which <see cref="HasTrailingText"/> tells apart.
     /// </value>
     public string? QuagoAdditionalId { get; init; }

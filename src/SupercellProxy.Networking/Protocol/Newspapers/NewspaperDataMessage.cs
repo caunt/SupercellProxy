@@ -11,7 +11,7 @@ namespace SupercellProxy.Networking.Protocol.Newspapers;
 public sealed record NewspaperDataMessage : CodecMessage<NewspaperDataMessage>, ICodecProvider<NewspaperDataMessage>
 {
     /// <inheritdoc />
-    public static ICodec<NewspaperDataMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.NullableArray(NewspaperStoryEntry.Codec,
+    public static ICodec<NewspaperDataMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.NullableArray(NewspaperPromotion.Codec,
                 CollectionCount.PerElement(minimumElementSize: 24)),
             static message => message.Stories,
             Codecs.NullableArray(NewspaperPlacement.Codec, CollectionCount.PerElement(minimumElementSize: 14)),
@@ -33,5 +33,5 @@ public sealed record NewspaperDataMessage : CodecMessage<NewspaperDataMessage>, 
     /// Gets or sets the stories printed in this edition; <see langword="null"/> when absent.
     /// </summary>
     /// <value>The first list of the message, in the order the server sent it; its count is checked against the remaining payload before reading.</value>
-    public ImmutableArray<NewspaperStoryEntry>? Stories { get; init; }
+    public ImmutableArray<NewspaperPromotion>? Stories { get; init; }
 }

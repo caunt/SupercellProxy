@@ -61,7 +61,7 @@ public sealed record ReactivateDerbyTaskMessage : CodecMessage<ReactivateDerbyTa
     public DerbyTaskEntry? TaskEntry { get; init; }
 
     /// <summary>Gets or sets the task's current native status.</summary>
-    /// <value>The raw native state the sender sees for the slot, the same codes as <see cref="DerbyTaskEntry.Status"/>; they are not yet mapped to named states.</value>
+    /// <value>The raw native state the sender sees for the slot, the same codes as <see cref="DerbyTaskEntry.Status"/>: 1 open, 2 held by another member, 3 held by the player, 4 and 5 expired, 6 and 8 discarded and waiting for a new task, 7 completed.</value>
     public int TaskStatus { get; init; }
 
     /// <summary>Omits identifiers from diagnostic text.</summary>

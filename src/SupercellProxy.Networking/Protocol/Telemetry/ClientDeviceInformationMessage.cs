@@ -26,22 +26,22 @@ namespace SupercellProxy.Networking.Protocol.Telemetry;
 /// <param name="IsInstantAppLaunch">Whether the install came through a Google Play Instant launch.</param>
 /// <param name="AndroidOnlyFlag">Set only by the Android build; clear in every capture.</param>
 /// <param name="HasAttributionDetails">Whether the attribution details below were sent.</param>
-/// <param name="AttributionDetail1">First of the sixteen optional texts that follow the four flags; empty in every capture, meaning not identified.</param>
-/// <param name="AttributionDetail2">Second text of the sixteen-text block after the flags; seen empty every time, meaning not identified.</param>
-/// <param name="AttributionDetail3">Third text of the block after the flags; always empty in captures, and its meaning is not identified.</param>
-/// <param name="AttributionDetail4">Fourth text of the block after the flags; empty whenever captured, with no identified meaning.</param>
-/// <param name="AttributionDetail5">Fifth text of the block after the flags; captures carry it empty and its role is unknown.</param>
-/// <param name="AttributionDetail6">Sixth text of the block after the flags; it has only been seen empty, and its meaning is not identified.</param>
-/// <param name="AttributionDetail7">Seventh text of the block after the flags; empty in all captures so far, purpose unknown.</param>
-/// <param name="AttributionDetail8">Eighth text of the block after the flags; empty in captures, meaning not identified.</param>
-/// <param name="AttributionDetail9">Ninth text of the block after the flags; no capture has shown a value, and its meaning is unknown.</param>
-/// <param name="AttributionDetail10">Tenth text of the block after the flags; observed empty only, with no known role.</param>
-/// <param name="AttributionDetail11">Eleventh text of the block after the flags; empty in each capture, and what native puts there is not identified.</param>
-/// <param name="AttributionDetail12">Twelfth text of the block after the flags; captured empty, meaning not identified.</param>
-/// <param name="AttributionDetail13">Thirteenth text of the block after the flags; every capture sends it empty, and its use is unknown.</param>
-/// <param name="AttributionDetail14">Fourteenth text of the block after the flags; seen only as an empty string, purpose not identified.</param>
-/// <param name="AttributionDetail15">Fifteenth text of the block after the flags; empty in the captures, and nothing is known about it.</param>
-/// <param name="AttributionDetail16">Sixteenth and last text of the block after the flags; empty in every capture, meaning not identified.</param>
+/// <param name="AttributionDetail1">First of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail2">Second of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail3">Third of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail4">Fourth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail5">Fifth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail6">Sixth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail7">Seventh of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail8">Eighth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail9">Ninth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail10">Tenth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail11">Eleventh of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail12">Twelfth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail13">Thirteenth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail14">Fourteenth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail15">Fifteenth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
+/// <param name="AttributionDetail16">Sixteenth of the sixteen texts of the install-attribution record, in native order; empty when <see cref="HasAttributionDetails"/> is clear, and empty in every capture.</param>
 /// <param name="VendorId">Device id for this vendor's apps: iOS identifierForVendor; on Android a 36-character id (app set id).</param>
 /// <param name="AppleSearchAdsAttributionToken">The Apple Search Ads attribution token; empty on Android.</param>
 /// <param name="AndroidOnlyText">Filled only by the Android build; empty in every capture.</param>

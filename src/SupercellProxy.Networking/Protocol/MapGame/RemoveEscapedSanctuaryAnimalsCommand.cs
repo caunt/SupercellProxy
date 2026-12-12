@@ -28,7 +28,7 @@ public sealed record RemoveEscapedSanctuaryAnimalsCommand : CodecCommand<RemoveE
         CommandLayout.MetadataFirst);
 
     /// <summary>Gets the player's own Valley car.</summary>
-    /// <value>The full car record, the first optional field after the command metadata; kept as received because the command's purpose is not identified.</value>
+    /// <value>The full car record, the first optional field after the command metadata; kept as received.</value>
     public MapGamePawn? Pawn { get; }
 
     /// <summary>Gets the escaped sanctuary animal tasks to remove. Each must be on the car's node, owned by the player and completed.</summary>

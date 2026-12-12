@@ -3,7 +3,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Newspapers;
 
 /// <summary>
-/// One story printed in a newspaper edition. The managed code does not read stories; the field roles are not identified.
+/// One promotion printed in a newspaper edition: an id native reports when it is tapped, its layout, and its texts and images.
 /// </summary>
 /// <param name="Id">Id of the promotion. Native reports it when the promotion is tapped and then removes the promotion with this id.</param>
 /// <param name="ColumnCount">How many newspaper columns the promotion spans: 1 for a normal block, 2 for a wide block.</param>
@@ -14,7 +14,7 @@ namespace SupercellProxy.Networking.Protocol.Newspapers;
 /// <param name="LinkAddress">Address a tap on the promotion opens.</param>
 /// <param name="PreTapText">Text shown before the promotion is tapped.</param>
 /// <param name="PostTapText">Text shown after the promotion is tapped.</param>
-public sealed record NewspaperStoryEntry(int Id,
+public sealed record NewspaperPromotion(int Id,
     int ColumnCount,
     int ReplaceType,
     bool IsSingleUse,
@@ -22,10 +22,10 @@ public sealed record NewspaperStoryEntry(int Id,
     string? ImageAddress,
     string? LinkAddress,
     string? PreTapText,
-    string? PostTapText) : ICodecProvider<NewspaperStoryEntry>
+    string? PostTapText) : ICodecProvider<NewspaperPromotion>
 {
     /// <inheritdoc />
-    public static ICodec<NewspaperStoryEntry> Codec { get; } = Codecs.Composite(Codecs.VarInt,
+    public static ICodec<NewspaperPromotion> Codec { get; } = Codecs.Composite(Codecs.VarInt,
         static value => value.Id,
         Codecs.VarInt,
         static value => value.ColumnCount,
@@ -43,7 +43,7 @@ public sealed record NewspaperStoryEntry(int Id,
         static value => value.PreTapText,
         Codecs.OptionalUtf8String,
         static value => value.PostTapText,
-        static (id, columnCount, replaceType, flag, mobileImageAddress, imageAddress, linkAddress, preTapText, postTapText) => new NewspaperStoryEntry(id,
+        static (id, columnCount, replaceType, flag, mobileImageAddress, imageAddress, linkAddress, preTapText, postTapText) => new NewspaperPromotion(id,
             columnCount,
             replaceType,
             flag,

@@ -25,7 +25,7 @@ public abstract record NeighborhoodStreamEntry(StreamEntryHeader Header) : ICode
             Case(NeighborhoodNotificationStreamEntry.Type, NeighborhoodNotificationStreamEntry.Codec),
             Case(NeighborhoodGiftStreamEntry.Type, NeighborhoodGiftStreamEntry.Codec),
             Case(EmoteStreamEntry.Type, EmoteStreamEntry.Codec),
-            Case(ValuesStreamEntry.Type, ValuesStreamEntry.Codec),
+            Case(MilestoneStreamEntry.Type, MilestoneStreamEntry.Codec),
             .. HelpRequestCases(),
         ]);
 

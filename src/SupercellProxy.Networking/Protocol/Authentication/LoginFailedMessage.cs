@@ -20,8 +20,8 @@ public sealed record LoginFailedMessage : CodecMessage<LoginFailedMessage>, ICod
     /// Gets the wire codec.
     /// </summary>
     /// <value>
-    /// A composite codec that reads and writes the fields in wire order: the error code, manifest, reason, maintenance time, the unidentified
-    /// fields, the asset addresses and finally the redirect host.
+    /// A composite codec that reads and writes the fields in wire order: the error code, manifest, reason, maintenance time, support switch, update address,
+    /// the two ban numbers, the support block, the asset addresses and finally the redirect host.
     /// </value>
     public static ICodec<LoginFailedMessage> Codec { get; } = Codecs.Composite(Codecs.Enum<LoginFailureType>(Codecs.BigEndianInt32),
         static message => message.ErrorCode,

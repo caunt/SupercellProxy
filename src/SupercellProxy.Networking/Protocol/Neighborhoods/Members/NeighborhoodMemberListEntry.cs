@@ -2,7 +2,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Neighborhoods.Members;
 
-/// <summary>One member list kept for the player, with its owner and members; what kind of list it is is not identified.</summary>
+/// <summary>One list of members kept for the player, such as a donation request, with its owner and members.</summary>
 /// <param name="Id">Id of the list; it equals the owner's account id in the captures.</param>
 /// <param name="ListTypeId">Id of the kind of list: 400001 (no members) or 2200002 (one member) in captures.</param>
 /// <param name="CompletedCount">3 with 2200002 and 0 with 400001 in captures.</param>

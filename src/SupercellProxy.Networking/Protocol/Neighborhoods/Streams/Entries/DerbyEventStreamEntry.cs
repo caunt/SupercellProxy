@@ -4,7 +4,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Streams.Entries;
 
 /// <summary>Stream entry type 6: a derby event such as the derby ending.</summary>
 /// <param name="Header">The fields every stream entry shares.</param>
-/// <param name="DerbyEventId">"A number the server sends before the avatar id; the chat item never reads it (the kind of event is Kind).".</param>
+/// <param name="DerbyEventId">A number the server sends before the avatar id; the chat item never reads it (the kind of event is Kind).</param>
 /// <param name="AvatarId">The avatar the event is about.</param>
 /// <param name="Kind">What happened in the derby: 1 the neighbourhood reached a points threshold, 2 the derby ended, 3 trash count, 4 bingo completed (points), 5 bingo completed (rewards), 6 the bunny appeared, 7 the bunny was caught, 8 the bunny time started; native shows the threshold text for any other value.</param>
 /// <param name="Amount">The number the text shows: the trash count for kind 3 (next to the sender's name) and the number in the bingo texts for kinds 4 and 5; native ignores it for other kinds.</param>

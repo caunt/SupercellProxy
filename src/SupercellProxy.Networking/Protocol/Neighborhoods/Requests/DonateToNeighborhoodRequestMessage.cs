@@ -10,7 +10,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Requests;
 /// <param name="RequestId">Id of the request on the neighbourhood board.</param>
 /// <param name="DonorHomeId">Home of the player who donates.</param>
 /// <param name="RequesterName">Name of the member who asked.</param>
-/// <param name="IsPremium">"A flag at the end of the donation that the client always sends as <see langword="false"/>: the constructor clears it and the only sender never sets it.".</param>
+/// <param name="IsPremium">A flag at the end of the donation that the client always sends as <see langword="false"/>: the constructor clears it and the only sender never sets it.</param>
 public sealed record DonateToNeighborhoodRequestMessage(int ItemGlobalId,
     int Amount,
     LongId RequesterHomeId,

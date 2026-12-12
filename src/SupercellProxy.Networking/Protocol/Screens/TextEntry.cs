@@ -2,7 +2,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Screens;
 
-/// <summary>One HUD message the message manager keeps: seven texts and a number, whose individual roles are not identified.</summary>
+/// <summary>One entry of the server's text list: seven texts and a number. The client stores the list on its message manager and never reads it.</summary>
 /// <param name="Identifier">First text of the entry. The client stores the list and never reads it.</param>
 /// <param name="Title">Second text of the entry; never read by the client.</param>
 /// <param name="Body">Third text of the entry; never read by the client.</param>

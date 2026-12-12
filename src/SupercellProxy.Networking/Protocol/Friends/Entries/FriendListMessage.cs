@@ -6,7 +6,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Friends.Entries;
 
 /// <summary>Carries a nullable, mode-specific list of friend entries.</summary>
-/// <param name="Mode">"1 refreshes every list, 2 the follow list, 3 friends and pending requests, 4 the recipient list (used only when gifting is on); the client ignores any other mode.".</param>
+/// <param name="Mode">1 refreshes every list, 2 the follow list, 3 friends and pending requests, 4 the recipient list (used only when gifting is on); the client ignores any other mode.</param>
 /// <param name="Entries">The list's entries, at most 100,000, or <see langword="null"/> when the server sends no list.</param>
 public sealed record FriendListMessage(int Mode, ImmutableArray<FriendEntry>? Entries) : CodecMessage<FriendListMessage>, ICodecProvider<FriendListMessage>
 {
