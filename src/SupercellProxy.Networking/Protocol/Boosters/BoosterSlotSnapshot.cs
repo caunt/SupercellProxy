@@ -14,11 +14,13 @@ public sealed record BoosterSlotSnapshot
     /// <value><see langword="true"/> if the booster does not take up one of the limited storage slots; otherwise, <see langword="false"/>.</value>
     public bool IsFree { get; init; }
 
-    /// <summary>Gets or sets the retained native booster level.</summary>
-    /// <value>The level number native saves with the slot, carried through unchanged; what the level changes is not yet identified.</value>
-    public int Level { get; init; }
+    /// <summary>Gets or sets the player's experience level when the booster was stored.</summary>
+    /// <value>The experience level, from 1 to the maximum level, saved as <c>Level</c>.</value>
+    [JsonPropertyName("Level")]
+    public int StoredAtLevel { get; init; }
 
-    /// <summary>Gets or sets the retained native storage tag.</summary>
-    /// <value>The tag number native saves with the slot, carried through unchanged; its meaning is not yet identified.</value>
-    public int Tag { get; init; }
+    /// <summary>Gets or sets a number for how the booster was obtained, saved as Tag: 229 when a pending booster is kept, 230 from a booster exchange, 231 from a tutorial step; other grants pass their own number.</summary>
+    /// <value>The number saved as <c>Tag</c>.</value>
+    [JsonPropertyName("Tag")]
+    public int Source { get; init; }
 }

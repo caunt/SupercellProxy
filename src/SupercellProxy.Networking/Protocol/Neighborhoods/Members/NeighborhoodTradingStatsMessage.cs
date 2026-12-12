@@ -5,19 +5,19 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Neighborhoods.Members;
 
-/// <summary>Clientbound member list for a requested neighborhood.</summary>
-public sealed record NeighborhoodMembersMessage : CodecMessage<NeighborhoodMembersMessage>, ICodecProvider<NeighborhoodMembersMessage>
+/// <summary>The neighbourhood's trading stats: one line per member with their trading title and goods asked for and donated.</summary>
+public sealed record NeighborhoodTradingStatsMessage : CodecMessage<NeighborhoodTradingStatsMessage>, ICodecProvider<NeighborhoodTradingStatsMessage>
 {
     /// <inheritdoc />
-    public static ICodec<NeighborhoodMembersMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.NullableArray(NeighborhoodMemberSummary.Codec,
+    public static ICodec<NeighborhoodTradingStatsMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.NullableArray(NeighborhoodMemberSummary.Codec,
                 CollectionCount.AtMost(maximum: 1000).WithStrictAbsence()),
             static message => message.Members,
             Codecs.VarInt,
-            static message => message.UnknownTail,
-            static (members, unknownTail) => new NeighborhoodMembersMessage
+            static message => message.SecondsUntilStatsUpdate,
+            static (members, secondsUntilStatsUpdate) => new NeighborhoodTradingStatsMessage
             {
                 Members = members,
-                UnknownTail = unknownTail,
+                SecondsUntilStatsUpdate = secondsUntilStatsUpdate,
             }),
         trailingDataMessage: "The neighborhood member list has trailing data.");
 
@@ -25,14 +25,14 @@ public sealed record NeighborhoodMembersMessage : CodecMessage<NeighborhoodMembe
     /// <value>Up to 1000 members of the requested neighbourhood in the order the server sent them, or <see langword="null"/> when the server wrote the list as absent.</value>
     public ImmutableArray<NeighborhoodMemberSummary>? Members { get; init; }
 
-    /// <summary>Gets or sets the trailing native value whose purpose is not yet established.</summary>
+    /// <summary>Gets or sets seconds until the trading stats are worked out again; native shows it as the next-update countdown.</summary>
     /// <value>The VarInt that ends the message, after the member list; any bytes after it fail the decode.</value>
-    public int UnknownTail { get; init; }
+    public int SecondsUntilStatsUpdate { get; init; }
 
     /// <summary>Omits member details from diagnostic text.</summary>
-    /// <returns>Always <c>NeighborhoodMembersMessage</c>, so logs never show farm names or ids.</returns>
+    /// <returns>Always <c>NeighborhoodTradingStatsMessage</c>, so logs never show farm names or ids.</returns>
     public override string ToString()
     {
-        return nameof(NeighborhoodMembersMessage);
+        return nameof(NeighborhoodTradingStatsMessage);
     }
 }

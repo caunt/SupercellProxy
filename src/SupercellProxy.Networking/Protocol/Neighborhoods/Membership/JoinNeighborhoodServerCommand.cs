@@ -10,7 +10,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Membership;
 /// <param name="BadgeBackground">Index of the badge background the neighbourhood uses.</param>
 /// <param name="BadgePattern">Index of the badge pattern drawn over the background.</param>
 /// <param name="BadgeSymbol">Index of the badge symbol drawn on top.</param>
-/// <param name="Source">VarInt written after the badge; its meaning is not identified.</param>
+/// <param name="JoinSource">How the join came about: 0 shows the joined notice (or the neighbourhood tutorial), any other value joins without that notice.</param>
 /// <param name="NextLeagueIndex">Derby league the player will enter next in the new neighbourhood.</param>
 /// <param name="CompleteNeighborhoodTutorials"><see langword="true"/> to complete the neighbourhood tutorial steps along with a creation; otherwise, <see langword="false"/>.</param>
 /// <param name="ObjectEventId">Id of the neighbourhood event the new neighbourhood is in.</param>
@@ -22,7 +22,7 @@ public sealed record JoinNeighborhoodServerCommand(LongId NeighborhoodId,
     int BadgeBackground,
     int BadgePattern,
     int BadgeSymbol,
-    int Source,
+    int JoinSource,
     int NextLeagueIndex,
     bool CompleteNeighborhoodTutorials,
     int ObjectEventId,
@@ -43,7 +43,7 @@ public sealed record JoinNeighborhoodServerCommand(LongId NeighborhoodId,
         Codecs.VarInt,
         static command => command.BadgeSymbol,
         Codecs.VarInt,
-        static command => command.Source,
+        static command => command.JoinSource,
         Codecs.VarInt,
         static command => command.NextLeagueIndex,
         Codecs.Boolean,
@@ -60,7 +60,7 @@ public sealed record JoinNeighborhoodServerCommand(LongId NeighborhoodId,
             badgeBackground,
             badgePattern,
             badgeSymbol,
-            source,
+            joinSource,
             nextLeagueIndex,
             completeNeighborhoodTutorials,
             objectEventId,
@@ -71,7 +71,7 @@ public sealed record JoinNeighborhoodServerCommand(LongId NeighborhoodId,
                 badgeBackground,
                 badgePattern,
                 badgeSymbol,
-                source,
+                joinSource,
                 nextLeagueIndex,
                 completeNeighborhoodTutorials,
                 objectEventId,

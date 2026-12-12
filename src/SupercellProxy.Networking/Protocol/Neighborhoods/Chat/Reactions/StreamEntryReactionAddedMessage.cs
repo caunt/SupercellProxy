@@ -6,7 +6,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
 
 /// <summary>Adds a reaction to a stream entry in the neighborhood chat and the game log; the client plays the reaction sound when the reactor is the player.</summary>
 /// <param name="EntryId">Stream entry that got the reaction.</param>
-/// <param name="Reaction">Which reaction was added; its values are not identified.</param>
+/// <param name="Reaction">Global id of the emote (emotes.csv) a member reacted with.</param>
 /// <param name="AvatarId">The reacting avatar.</param>
 public sealed record StreamEntryReactionAddedMessage(StreamEntryId? EntryId, int Reaction, LongId? AvatarId) : CodecMessage<StreamEntryReactionAddedMessage>, ICodecProvider<StreamEntryReactionAddedMessage>
 {

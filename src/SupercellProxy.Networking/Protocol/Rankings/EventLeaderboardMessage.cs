@@ -6,9 +6,9 @@ namespace SupercellProxy.Networking.Protocol.Rankings;
 /// <summary>Delivers an event leaderboard to the event popup that requested it.</summary>
 /// <param name="EventId">Event the leaderboard belongs to.</param>
 /// <param name="Entries">The board's lines in rank order; <see langword="null"/> when the list is absent.</param>
-/// <param name="Value0">64-bit number sent after the lines; its meaning is not identified.</param>
-/// <param name="Value1">Number that closes the message; not identified.</param>
-public sealed record EventLeaderboardMessage(int EventId, ReadOnlyMemory<RankingEntry>? Entries, long Value0, int Value1) : CodecMessage<EventLeaderboardMessage>, ICodecProvider<EventLeaderboardMessage>
+/// <param name="LeaderboardId">The leaderboard this page belongs to; native stores it on the event as <c>leaderboardId</c>.</param>
+/// <param name="LeaderboardMinimumLevel">The lowest experience level the leaderboard groups the player with; native stores it on the event as <c>leaderboardLvlMin</c>.</param>
+public sealed record EventLeaderboardMessage(int EventId, ReadOnlyMemory<RankingEntry>? Entries, long LeaderboardId, int LeaderboardMinimumLevel) : CodecMessage<EventLeaderboardMessage>, ICodecProvider<EventLeaderboardMessage>
 {
     /// <inheritdoc />
     public static ICodec<EventLeaderboardMessage> Codec { get; } = Codecs.Composite(Codecs.VarInt,
@@ -16,8 +16,11 @@ public sealed record EventLeaderboardMessage(int EventId, ReadOnlyMemory<Ranking
         Codecs.NullableMemory(RankingEntry.Codec),
         static message => message.Entries,
         Codecs.VarLong,
-        static message => message.Value0,
+        static message => message.LeaderboardId,
         Codecs.VarInt,
-        static message => message.Value1,
-        static (eventId, entries, value0, value1) => new EventLeaderboardMessage(eventId, entries, value0, value1));
+        static message => message.LeaderboardMinimumLevel,
+        static (eventId, entries, leaderboardId, leaderboardMinimumLevel) => new EventLeaderboardMessage(eventId,
+            entries,
+            leaderboardId,
+            leaderboardMinimumLevel));
 }

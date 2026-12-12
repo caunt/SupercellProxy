@@ -6,7 +6,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
 /// <summary>Carries a reaction value for a stream entry; the client ignores it.</summary>
 /// <param name="Count">Number sent with the reaction, likely how many players gave it; not confirmed.</param>
 /// <param name="EntryId">Stream entry the reaction belongs to.</param>
-/// <param name="Reaction">Which reaction it is; its values are not identified.</param>
+/// <param name="Reaction">Global id of the emote (emotes.csv) being counted; native reads this message and ignores it.</param>
 public sealed record StreamEntryReactionCountMessage(int Count, StreamEntryId? EntryId, int Reaction) : CodecMessage<StreamEntryReactionCountMessage>, ICodecProvider<StreamEntryReactionCountMessage>
 {
     /// <inheritdoc />

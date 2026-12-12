@@ -165,7 +165,7 @@ public sealed partial record GameObjectSnapshot : ExtensibleDocument
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? CustomName { get; init; }
 
-    /// <summary>Gets or sets the time of the object's daily reset as saved.</summary>
+    /// <summary>Gets or sets time in seconds when the spawner's daily visitor count next resets. Native sets it one day (86,400 seconds) ahead when it is 0, and resets the count once the server time reaches it.</summary>
     /// <value>The saved integer, carried along unchanged; its unit is not identified.</value>
     public int DailyResetTime { get; init; }
 

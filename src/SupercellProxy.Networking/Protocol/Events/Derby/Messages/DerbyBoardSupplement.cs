@@ -2,32 +2,32 @@ using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Events.Derby.Messages;
 
-/// <summary>Preserves the board reply's optional six-value supplement.</summary>
-/// <param name="Value0">The first var-int of the supplement; its meaning is not yet identified, so it is carried through unchanged.</param>
-/// <param name="Value1">The second var-int of the supplement; its meaning is not yet identified.</param>
-/// <param name="Value2">The third var-int of the supplement; its meaning is not yet identified.</param>
-/// <param name="Value3">The fourth var-int of the supplement; its meaning is not yet identified.</param>
-/// <param name="Value4">The fifth var-int of the supplement; its meaning is not yet identified.</param>
-/// <param name="Value5">The sixth var-int, which also ends the board reply; its meaning is not yet identified.</param>
-public sealed record DerbyBoardSupplement(int Value0, int Value1, int Value2, int Value3, int Value4, int Value5) : ICodecProvider<DerbyBoardSupplement>
+/// <summary>The bunny-derby progress block that ends the derby board reply and the league member list: state, when it expires, and how many bunny tasks are done.</summary>
+/// <param name="State">The bunny-derby state of the neighborhood.</param>
+/// <param name="ExpireTimeSeconds">When the current bunny state ends, in Unix seconds; the derby screen counts down to it.</param>
+/// <param name="CompletedTaskCount">How many bunny tasks have been done.</param>
+/// <param name="RequiredTaskCount">How many bunny tasks are needed.</param>
+/// <param name="Value4">A value native decodes and no client code reads.</param>
+/// <param name="Value5">The value that ends the board reply; native decodes it and no client code reads it.</param>
+public sealed record DerbyBoardSupplement(int State, int ExpireTimeSeconds, int CompletedTaskCount, int RequiredTaskCount, int Value4, int Value5) : ICodecProvider<DerbyBoardSupplement>
 {
     /// <inheritdoc />
     public static ICodec<DerbyBoardSupplement> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-        static value => value.Value0,
+        static value => value.State,
         Codecs.VarInt,
-        static value => value.Value1,
+        static value => value.ExpireTimeSeconds,
         Codecs.VarInt,
-        static value => value.Value2,
+        static value => value.CompletedTaskCount,
         Codecs.VarInt,
-        static value => value.Value3,
+        static value => value.RequiredTaskCount,
         Codecs.VarInt,
         static value => value.Value4,
         Codecs.VarInt,
         static value => value.Value5,
-        static (value0, value1, value2, value3, value4, value5) => new DerbyBoardSupplement(value0,
-            value1,
-            value2,
-            value3,
+        static (state, expireTimeSeconds, completedTaskCount, requiredTaskCount, value4, value5) => new DerbyBoardSupplement(state,
+            expireTimeSeconds,
+            completedTaskCount,
+            requiredTaskCount,
             value4,
             value5));
 }

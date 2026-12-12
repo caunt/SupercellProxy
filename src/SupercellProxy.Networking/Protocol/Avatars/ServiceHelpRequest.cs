@@ -7,9 +7,9 @@ namespace SupercellProxy.Networking.Protocol.Avatars;
 /// </summary>
 /// <param name="HelperHomeId">The home that completed the request, or <see langword="null"/> while nobody has helped yet.</param>
 /// <param name="HelpId">The request's help id from the avatar's shared help id sequence.</param>
-/// <param name="Unknown1">The VarInt written after the help id; its meaning is not yet identified.</param>
+/// <param name="HelpKind">The kind of help asked for, as given by the help request command: 1 for a truck order, 2 for a town service.</param>
 /// <param name="Unknown2">The Boolean written last; its meaning is not yet identified.</param>
-public sealed record ServiceHelpRequest(LongId? HelperHomeId, int HelpId, int Unknown1, bool Unknown2) : ICodecProvider<ServiceHelpRequest>
+public sealed record ServiceHelpRequest(LongId? HelperHomeId, int HelpId, int HelpKind, bool Unknown2) : ICodecProvider<ServiceHelpRequest>
 {
     /// <inheritdoc />
     public static ICodec<ServiceHelpRequest> Codec { get; } = Codecs.Composite(Codecs.OptionalLongId,
@@ -17,8 +17,8 @@ public sealed record ServiceHelpRequest(LongId? HelperHomeId, int HelpId, int Un
         Codecs.VarInt,
         static value => value.HelpId,
         Codecs.VarInt,
-        static value => value.Unknown1,
+        static value => value.HelpKind,
         Codecs.Boolean,
         static value => value.Unknown2,
-        static (helperHomeId, helpId, unknown1, unknown2) => new ServiceHelpRequest(helperHomeId, helpId, unknown1, unknown2));
+        static (helperHomeId, helpId, helpKind, unknown2) => new ServiceHelpRequest(helperHomeId, helpId, helpKind, unknown2));
 }

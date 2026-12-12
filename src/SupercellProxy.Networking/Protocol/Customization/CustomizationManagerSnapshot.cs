@@ -15,7 +15,7 @@ public sealed record CustomizationManagerSnapshot
     [JsonPropertyName("ForcedStockChronosEventId")]
     public int ForcedStockChronosEventId { get; init; }
 
-    /// <summary>Gets or sets the three offered-tag acknowledgement flags.</summary>
+    /// <summary>Gets or sets one flag per building group, in order house, truck, roadside shop: whether the player has already looked at the renovator's first offers for it.</summary>
     /// <value>Three flags, or <see langword="null"/> when the save omits them; which tag each flag stands for is not identified.</value>
     public ImmutableArray<bool>? InitialCustomizationTagsOfferedSeen { get; init; }
 

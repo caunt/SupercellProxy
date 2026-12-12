@@ -4,7 +4,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
 
 /// <summary>Sends a chat emote to the neighborhood.</summary>
-/// <param name="Emote">Which emote to show; its values are not identified.</param>
+/// <param name="Emote">Global id of the emote (emotes.csv) to show in the neighbourhood chat.</param>
 public sealed record SendNeighborhoodEmoteMessage(int Emote) : CodecMessage<SendNeighborhoodEmoteMessage>, ICodecProvider<SendNeighborhoodEmoteMessage>
 {
     /// <inheritdoc />

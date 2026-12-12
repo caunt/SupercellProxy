@@ -15,7 +15,7 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
         Codecs.VarInt,
         static entry => entry.TaskBoardIndex,
         Codecs.VarInt,
-        static entry => entry.Unknown1,
+        static entry => entry.RemainingSeconds,
         Codecs.VarInt,
         static entry => entry.Status,
         Codecs.Array(Codecs.VarInt, CollectionCount.Bounded),
@@ -25,9 +25,9 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
         Codecs.VarInt,
         static entry => entry.DurationMinutes,
         Codecs.VarInt,
-        static entry => entry.Unknown3,
+        static entry => entry.DiscardWaitSeconds,
         Codecs.VarInt,
-        static entry => entry.Unknown4,
+        static entry => entry.OfferedBoardIndex,
         TaskKinds.Codec,
         static entry => new TaskKinds(entry.BingoTask,
             entry.MysteryTask,
@@ -42,21 +42,21 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
         static entry => entry.RelatedPlayerIds,
         TaskTail.Codec,
         static entry => new TaskTail(entry.SeenExpiredTask,
-            entry.Unknown7,
-            entry.Unknown8,
+            entry.StackCount,
+            entry.StackSize,
             entry.Unknown9,
             entry.StackVisible,
             entry.ReactivateStatus),
         static (playerId,
             taskGlobalId,
             taskBoardIndex,
-            unknown1,
+            remainingSeconds,
             status,
             requiredQuantities,
             rewardPoints,
             durationMinutes,
-            unknown3,
-            unknown4,
+            discardWaitSeconds,
+            offeredBoardIndex,
             taskKinds,
             hotPotatoTaskDataGlobalId,
             hotPotatoTaskIndex,
@@ -66,13 +66,13 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
                 PlayerId = playerId,
                 TaskGlobalId = taskGlobalId,
                 TaskBoardIndex = taskBoardIndex,
-                Unknown1 = unknown1,
+                RemainingSeconds = remainingSeconds,
                 Status = status,
                 RequiredQuantities = requiredQuantities,
                 RewardPoints = rewardPoints,
                 DurationMinutes = durationMinutes,
-                Unknown3 = unknown3,
-                Unknown4 = unknown4,
+                DiscardWaitSeconds = discardWaitSeconds,
+                OfferedBoardIndex = offeredBoardIndex,
                 BingoTask = taskKinds.BingoTask,
                 MysteryTask = taskKinds.MysteryTask,
                 BlossomTask = taskKinds.BlossomTask,
@@ -82,8 +82,8 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
                 HotPotatoTaskIndex = hotPotatoTaskIndex,
                 RelatedPlayerIds = relatedPlayerIds,
                 SeenExpiredTask = taskTail.SeenExpiredTask,
-                Unknown7 = taskTail.Unknown7,
-                Unknown8 = taskTail.Unknown8,
+                StackCount = taskTail.StackCount,
+                StackSize = taskTail.StackSize,
                 Unknown9 = taskTail.Unknown9,
                 StackVisible = taskTail.StackVisible,
                 ReactivateStatus = taskTail.ReactivateStatus,
@@ -108,6 +108,10 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
     /// <value><see langword="true"/> if the entry belongs to the chill derby task bundles; otherwise, <see langword="false"/>.</value>
     public bool ChillDerbyTask { get; init; }
 
+    /// <summary>Gets or sets the seconds until a discarded slot offers a new task.</summary>
+    /// <value>The var-int written right after <see cref="DurationMinutes"/>.</value>
+    public int DiscardWaitSeconds { get; init; }
+
     /// <summary>Gets or sets the task's duration in minutes.</summary>
     /// <value>How long a player has to finish the task once taken, in whole minutes, as the var-int written after <see cref="RewardPoints"/>.</value>
     public int DurationMinutes { get; init; }
@@ -125,6 +129,10 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
     /// <remarks>It is the second task-kind flag.</remarks>
     public bool MysteryTask { get; init; }
 
+    /// <summary>Gets or sets the board slot where the task is offered, or -1 once a player holds it.</summary>
+    /// <value>The var-int written just before the five task-kind flags, and it defaults to -1.</value>
+    public int OfferedBoardIndex { get; init; } = -1;
+
     /// <summary>Gets or sets the player associated with this board entry, when assigned.</summary>
     /// <value>The account identifier of the neighborhood member who holds the task, or <see langword="null"/> when the presence flag before it is clear and the slot is free.</value>
     public LongId? PlayerId { get; init; }
@@ -136,6 +144,10 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
     /// <summary>Gets or sets the related player identifiers in native order.</summary>
     /// <value>The account identifiers native lists with the task, kept in the order they were read; an empty array by default.</value>
     public ImmutableArray<LongId> RelatedPlayerIds { get; init; } = [];
+
+    /// <summary>Gets or sets the seconds left on the task's timer when the board was sent, or -1 when the task has no timer.</summary>
+    /// <value>The var-int written between <see cref="TaskBoardIndex"/> and <see cref="Status"/>.</value>
+    public int RemainingSeconds { get; init; }
 
     /// <summary>Gets or sets the quantities required by the task's goals.</summary>
     /// <value>One required count per goal, in goal order; an empty array when the entry carries no goals, and at most 65536 entries.</value>
@@ -149,12 +161,20 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
     /// <value><see langword="true"/> if the holder has already acknowledged that the task ran out of time; otherwise, <see langword="false"/>.</value>
     public bool SeenExpiredTask { get; init; }
 
+    /// <summary>Gets or sets how many tasks are stacked on the card.</summary>
+    /// <value>The var-int written right after <see cref="SeenExpiredTask"/>.</value>
+    public int StackCount { get; init; }
+
+    /// <summary>Gets or sets how many tasks the card's stack holds when full.</summary>
+    /// <value>The var-int written between <see cref="StackCount"/> and <see cref="Unknown9"/>.</value>
+    public int StackSize { get; init; }
+
     /// <summary>Gets or sets whether this entry is shown in the task stack.</summary>
     /// <value><see langword="true"/> if the board lists the entry in its visible task stack; otherwise, <see langword="false"/>.</value>
     public bool StackVisible { get; init; }
 
     /// <summary>Gets or sets the native task state.</summary>
-    /// <value>The raw native state of the board slot, written after <see cref="Unknown1"/>; the numeric values are not yet mapped to named states and are passed through unchanged.</value>
+    /// <value>The raw native state of the board slot, written after <see cref="RemainingSeconds"/>; the numeric values are not yet mapped to named states and are passed through unchanged.</value>
     public int Status { get; init; }
 
     /// <summary>Gets or sets the task's index on the neighborhood board.</summary>
@@ -165,28 +185,8 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
     /// <value>The global data identifier of the neighborhood-task row that defines the task's goals and rules.</value>
     public int TaskGlobalId { get; init; }
 
-    /// <summary>Gets or sets the second retained board value.</summary>
-    /// <value>The var-int written between <see cref="TaskBoardIndex"/> and <see cref="Status"/>; its meaning is not yet identified, so it is carried through unchanged.</value>
-    public int Unknown1 { get; init; }
-
-    /// <summary>Gets or sets the next retained task value.</summary>
-    /// <value>The var-int written right after <see cref="DurationMinutes"/>; its meaning is not yet identified.</value>
-    public int Unknown3 { get; init; }
-
-    /// <summary>Gets or sets the retained task value preceding variant flags.</summary>
-    /// <value>The var-int written just before the five task-kind flags; its meaning is not yet identified, and it defaults to -1.</value>
-    public int Unknown4 { get; init; } = -1;
-
-    /// <summary>Gets or sets the first retained value following expiry acknowledgement.</summary>
-    /// <value>The var-int written right after <see cref="SeenExpiredTask"/>; its meaning is not yet identified.</value>
-    public int Unknown7 { get; init; }
-
-    /// <summary>Gets or sets the next retained task value.</summary>
-    /// <value>The var-int written between <see cref="Unknown7"/> and <see cref="Unknown9"/>; its meaning is not yet identified.</value>
-    public int Unknown8 { get; init; }
-
-    /// <summary>Gets or sets the final retained value before stack visibility.</summary>
-    /// <value>The var-int written just before <see cref="StackVisible"/>; its meaning is not yet identified, and it defaults to -1.</value>
+    /// <summary>Gets or sets a value the server sends as -1; native decodes it and no client code reads it.</summary>
+    /// <value>The var-int written just before <see cref="StackVisible"/>, and it defaults to -1.</value>
     public int Unknown9 { get; init; } = -1;
 
     // The task kind flags native writes together.
@@ -210,23 +210,23 @@ public sealed record DerbyTaskEntry : ICodecProvider<DerbyTaskEntry>
     }
 
     // The trailing task state, read as one group to keep the field list within a composite.
-    private readonly record struct TaskTail(bool SeenExpiredTask, int Unknown7, int Unknown8, int Unknown9, bool StackVisible, int ReactivateStatus)
+    private readonly record struct TaskTail(bool SeenExpiredTask, int StackCount, int StackSize, int Unknown9, bool StackVisible, int ReactivateStatus)
     {
         public static ICodec<TaskTail> Codec { get; } = Codecs.Composite(Codecs.Boolean,
             static segment => segment.SeenExpiredTask,
             Codecs.VarInt,
-            static segment => segment.Unknown7,
+            static segment => segment.StackCount,
             Codecs.VarInt,
-            static segment => segment.Unknown8,
+            static segment => segment.StackSize,
             Codecs.VarInt,
             static segment => segment.Unknown9,
             Codecs.Boolean,
             static segment => segment.StackVisible,
             Codecs.VarInt,
             static segment => segment.ReactivateStatus,
-            static (seenExpiredTask, unknown7, unknown8, unknown9, stackVisible, reactivateStatus) => new TaskTail(seenExpiredTask,
-                unknown7,
-                unknown8,
+            static (seenExpiredTask, stackCount, stackSize, unknown9, stackVisible, reactivateStatus) => new TaskTail(seenExpiredTask,
+                stackCount,
+                stackSize,
                 unknown9,
                 stackVisible,
                 reactivateStatus));

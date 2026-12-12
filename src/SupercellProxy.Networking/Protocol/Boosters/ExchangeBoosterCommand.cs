@@ -10,8 +10,8 @@ namespace SupercellProxy.Networking.Protocol.Boosters;
 /// </summary>
 /// <param name="RemovedBoosterDataGlobalId">The consumed booster's data row in the boosters table.</param>
 /// <param name="AddedBoosterDataGlobalId">The granted booster's data row in the boosters table.</param>
-/// <param name="Unknown0">Retained native modifier; only <see langword="false"/> is proven.</param>
-public sealed record ExchangeBoosterCommand(int RemovedBoosterDataGlobalId, int AddedBoosterDataGlobalId, bool Unknown0) : CodecCommand<ExchangeBoosterCommand>, ICommandCodecProvider<ExchangeBoosterCommand>
+/// <param name="IsRemovedBoosterFree">Whether the booster to give up is a free one. Native removes a stored booster whose free flag matches and, if there is none, one with the other flag.</param>
+public sealed record ExchangeBoosterCommand(int RemovedBoosterDataGlobalId, int AddedBoosterDataGlobalId, bool IsRemovedBoosterFree) : CodecCommand<ExchangeBoosterCommand>, ICommandCodecProvider<ExchangeBoosterCommand>
 {
     /// <inheritdoc />
     public static CommandCodec<ExchangeBoosterCommand> Codec { get; } = Codecs.Command(Codecs.Composite(Codecs.VarInt,
@@ -19,8 +19,8 @@ public sealed record ExchangeBoosterCommand(int RemovedBoosterDataGlobalId, int 
         Codecs.BigEndianInt32,
         static command => command.AddedBoosterDataGlobalId,
         Codecs.Boolean,
-        static command => command.Unknown0,
-        static (removedBoosterDataGlobalId, addedBoosterDataGlobalId, unknown0) => new ExchangeBoosterCommand(removedBoosterDataGlobalId,
+        static command => command.IsRemovedBoosterFree,
+        static (removedBoosterDataGlobalId, addedBoosterDataGlobalId, isRemovedBoosterFree) => new ExchangeBoosterCommand(removedBoosterDataGlobalId,
             addedBoosterDataGlobalId,
-            unknown0)));
+            isRemovedBoosterFree)));
 }

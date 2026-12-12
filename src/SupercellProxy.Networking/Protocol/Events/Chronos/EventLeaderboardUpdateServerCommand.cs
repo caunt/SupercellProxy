@@ -6,11 +6,11 @@ namespace SupercellProxy.Networking.Protocol.Events.Chronos;
 /// <summary>Updates the player's standing in a board event's leaderboard (native execute 0x100494344).</summary>
 /// <param name="EventId">Board event the standing belongs to.</param>
 /// <param name="Rank">The standing native compares with the previous one to set the event's leaderboard button.</param>
-/// <param name="Unknown2">A value native's update does not read.</param>
+/// <param name="Unknown2">A value sent between the rank and the completed flag; native decodes it and never reads it.</param>
 /// <param name="Completed">Whether the event's leaderboard is finished; native keeps the flag once set.</param>
-/// <param name="Unknown4">A value native keeps on the event for its leaderboard view; its meaning is not identified.</param>
-/// <param name="Unknown5">A second value native keeps on the event for its leaderboard view; its meaning is not identified.</param>
-public sealed record EventLeaderboardUpdateServerCommand(int EventId, int Rank, int Unknown2, bool Completed, long Unknown4, int Unknown5)
+/// <param name="LeaderboardId">The leaderboard the event's ranking belongs to; native saves it on the event as <c>leaderboardId</c> and uses it to request the board.</param>
+/// <param name="LeaderboardMinimumLevel">The lowest experience level the event leaderboard groups the player with; native saves it on the event as <c>leaderboardLvlMin</c>.</param>
+public sealed record EventLeaderboardUpdateServerCommand(int EventId, int Rank, int Unknown2, bool Completed, long LeaderboardId, int LeaderboardMinimumLevel)
     : CodecServerCommand<EventLeaderboardUpdateServerCommand>, ICommandCodecProvider<EventLeaderboardUpdateServerCommand>
 {
     /// <inheritdoc />
@@ -23,13 +23,13 @@ public sealed record EventLeaderboardUpdateServerCommand(int EventId, int Rank, 
         Codecs.Boolean,
         static command => command.Completed,
         Codecs.VarLong,
-        static command => command.Unknown4,
+        static command => command.LeaderboardId,
         Codecs.VarInt,
-        static command => command.Unknown5,
-        static (eventId, rank, unknown2, completed, unknown4, unknown5) => new EventLeaderboardUpdateServerCommand(eventId,
+        static command => command.LeaderboardMinimumLevel,
+        static (eventId, rank, unknown2, completed, leaderboardId, leaderboardMinimumLevel) => new EventLeaderboardUpdateServerCommand(eventId,
             rank,
             unknown2,
             completed,
-            unknown4,
-            unknown5)));
+            leaderboardId,
+            leaderboardMinimumLevel)));
 }

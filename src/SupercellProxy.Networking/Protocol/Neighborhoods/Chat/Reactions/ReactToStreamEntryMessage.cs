@@ -4,7 +4,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
 
 /// <summary>Reacts to a neighborhood stream entry.</summary>
-/// <param name="Reaction">Which reaction the player picked; its values are not identified.</param>
+/// <param name="Reaction">Global id of the emote (emotes.csv) the player reacts with; picking the reaction the player already gave sends the removal message instead.</param>
 /// <param name="EntryId">Stream entry the player reacts to.</param>
 public sealed record ReactToStreamEntryMessage(int Reaction, StreamEntryId? EntryId) : CodecMessage<ReactToStreamEntryMessage>, ICodecProvider<ReactToStreamEntryMessage>
 {

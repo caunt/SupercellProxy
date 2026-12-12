@@ -7,12 +7,12 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Joining;
 /// <param name="Header">Profile of the neighbourhood.</param>
 /// <param name="Members">The neighbourhood's members; <see langword="null"/> when not sent.</param>
 /// <param name="Values">Number list that is absent in the captures; its meaning is not identified.</param>
-/// <param name="Flag">Flag that is clear in the captures; its meaning is not identified.</param>
+/// <param name="CanChangeFamilyFriendly">Whether the edit screen lets the leader switch the family-friendly marker on or off.</param>
 public sealed record NeighborhoodFullEntry(string? Text,
     NeighborhoodHeaderEntry Header,
     ReadOnlyMemory<NeighborhoodMemberEntry>? Members,
     ReadOnlyMemory<int>? Values,
-    bool Flag) : ICodecProvider<NeighborhoodFullEntry>
+    bool CanChangeFamilyFriendly) : ICodecProvider<NeighborhoodFullEntry>
 {
     /// <inheritdoc />
     public static ICodec<NeighborhoodFullEntry> Codec { get; } = Codecs.Composite(Codecs.OptionalUtf8String,
@@ -24,6 +24,10 @@ public sealed record NeighborhoodFullEntry(string? Text,
         Codecs.NullableMemory(Codecs.VarInt),
         static entry => entry.Values,
         Codecs.Boolean,
-        static entry => entry.Flag,
-        static (text, header, members, values, flag) => new NeighborhoodFullEntry(text, header, members, values, flag));
+        static entry => entry.CanChangeFamilyFriendly,
+        static (text, header, members, values, canChangeFamilyFriendly) => new NeighborhoodFullEntry(text,
+            header,
+            members,
+            values,
+            canChangeFamilyFriendly));
 }

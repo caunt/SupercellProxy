@@ -13,83 +13,111 @@ public sealed record DerbyBoardMessage : CodecMessage<DerbyBoardMessage>, ICodec
             static message => new BoardCounters(message.TaskLimit,
                 message.RemainingTasks,
                 message.DailyTasksRefillTime,
-                message.Unknown0,
-                message.Unknown1,
+                message.NextDerbyStartTime,
+                message.CurrentDerbyEndTime,
                 message.ExtraTaskOfferValue),
             Codecs.OptionalLongId,
             static message => message.CurrentInstanceId,
             Codecs.Boolean,
-            static message => message.Flag0,
+            static message => message.IsDerbyRunning,
             Codecs.Boolean,
-            static message => message.Flag1,
+            static message => message.IsParticipating,
             Codecs.Boolean,
-            static message => message.Flag2,
+            static message => message.CanParticipate,
             Codecs.OptionalLongId,
             static message => message.PreviousInstanceId,
             Codecs.NullableArray(DerbyTaskEntry.Codec, CollectionCount.VarInt.WithStrictAbsence()),
             static message => message.Tasks,
-            Codecs.NullableArray(DerbyBoardAuxiliaryEntry.Codec, CollectionCount.VarInt.WithStrictAbsence()),
-            static message => message.AuxiliaryEntries,
+            Codecs.NullableArray(DerbyBingoTile.Codec, CollectionCount.VarInt.WithStrictAbsence()),
+            static message => message.BingoTiles,
             Codecs.VarInt,
-            static message => message.Unknown2,
+            static message => message.BingoBonusPoints,
             Codecs.VarInt,
-            static message => message.Unknown3,
+            static message => message.BingoLine1Points,
             Codecs.VarInt,
-            static message => message.Unknown4,
+            static message => message.BingoLine2Points,
             Codecs.VarInt,
-            static message => message.Unknown5,
+            static message => message.BingoLine3Points,
             Codecs.Boolean,
-            static message => message.Flag3,
+            static message => message.IsBingoOver,
             Codecs.VarInt,
-            static message => message.Unknown6,
+            static message => message.BingoExtraRewardCount,
             Codecs.Array(DerbyBoardGroupEntry.Codec, CollectionCount.Bounded),
             static message => message.Groups,
             Codecs.Optional(DerbyBoardSupplement.Codec),
             static message => message.Supplement,
             static (boardCounters,
                 currentInstanceId,
-                flag0,
-                flag1,
-                flag2,
+                isDerbyRunning,
+                isParticipating,
+                canParticipate,
                 previousInstanceId,
                 tasks,
-                auxiliaryEntries,
-                unknown2,
-                unknown3,
-                unknown4,
-                unknown5,
-                flag3,
-                unknown6,
+                bingoTiles,
+                bingoBonusPoints,
+                bingoLine1Points,
+                bingoLine2Points,
+                bingoLine3Points,
+                isBingoOver,
+                bingoExtraRewardCount,
                 groups,
                 supplement) => new DerbyBoardMessage
                 {
                     TaskLimit = boardCounters.TaskLimit,
                     RemainingTasks = boardCounters.RemainingTasks,
                     DailyTasksRefillTime = boardCounters.DailyTasksRefillTime,
-                    Unknown0 = boardCounters.Unknown0,
-                    Unknown1 = boardCounters.Unknown1,
+                    NextDerbyStartTime = boardCounters.NextDerbyStartTime,
+                    CurrentDerbyEndTime = boardCounters.CurrentDerbyEndTime,
                     ExtraTaskOfferValue = boardCounters.ExtraTaskOfferValue,
                     CurrentInstanceId = currentInstanceId,
-                    Flag0 = flag0,
-                    Flag1 = flag1,
-                    Flag2 = flag2,
+                    IsDerbyRunning = isDerbyRunning,
+                    IsParticipating = isParticipating,
+                    CanParticipate = canParticipate,
                     PreviousInstanceId = previousInstanceId,
                     Tasks = tasks,
-                    AuxiliaryEntries = auxiliaryEntries,
-                    Unknown2 = unknown2,
-                    Unknown3 = unknown3,
-                    Unknown4 = unknown4,
-                    Unknown5 = unknown5,
-                    Flag3 = flag3,
-                    Unknown6 = unknown6,
+                    BingoTiles = bingoTiles,
+                    BingoBonusPoints = bingoBonusPoints,
+                    BingoLine1Points = bingoLine1Points,
+                    BingoLine2Points = bingoLine2Points,
+                    BingoLine3Points = bingoLine3Points,
+                    IsBingoOver = isBingoOver,
+                    BingoExtraRewardCount = bingoExtraRewardCount,
                     Groups = groups,
                     Supplement = supplement,
                 }),
         trailingDataMessage: "The derby message has trailing data.");
 
-    /// <summary>Gets or sets the optional auxiliary board entries.</summary>
-    /// <value>The five-value entries of the board's second collection, in wire order, or <see langword="null"/> when native wrote the -1 absent count; their meaning is not yet identified.</value>
-    public ImmutableArray<DerbyBoardAuxiliaryEntry>? AuxiliaryEntries { get; init; }
+    /// <summary>Gets or sets the extra points the neighborhood earned from bingo.</summary>
+    /// <value>The var-int written right after <see cref="BingoTiles"/>.</value>
+    public int BingoBonusPoints { get; init; }
+
+    /// <summary>Gets or sets how many extra bingo rewards the player got.</summary>
+    /// <value>The var-int written between <see cref="IsBingoOver"/> and <see cref="Groups"/>.</value>
+    public int BingoExtraRewardCount { get; init; }
+
+    /// <summary>Gets or sets the points for completing one bingo line.</summary>
+    /// <value>The var-int written after <see cref="BingoBonusPoints"/>.</value>
+    public int BingoLine1Points { get; init; }
+
+    /// <summary>Gets or sets the points for completing two bingo lines.</summary>
+    /// <value>The var-int written after <see cref="BingoLine1Points"/>.</value>
+    public int BingoLine2Points { get; init; }
+
+    /// <summary>Gets or sets the points for completing three bingo lines.</summary>
+    /// <value>The var-int written just before <see cref="IsBingoOver"/>.</value>
+    public int BingoLine3Points { get; init; }
+
+    /// <summary>Gets or sets the tiles of the bingo derby card.</summary>
+    /// <value>The tiles in wire order, or <see langword="null"/> when native wrote the -1 absent count.</value>
+    public ImmutableArray<DerbyBingoTile>? BingoTiles { get; init; }
+
+    /// <summary>Gets or sets whether the player joined the neighborhood before the derby started and so can take part.</summary>
+    /// <value><see langword="true"/> if native set the Boolean just before <see cref="PreviousInstanceId"/>; otherwise, <see langword="false"/>.</value>
+    public bool CanParticipate { get; init; }
+
+    /// <summary>Gets or sets when the current derby ends, in Unix seconds, or 0 when the player is not taking part.</summary>
+    /// <value>The var-int written just before <see cref="ExtraTaskOfferValue"/>.</value>
+    public int CurrentDerbyEndTime { get; init; }
 
     /// <summary>Gets or sets the cached current derby race instance.</summary>
     /// <value>The identifier of the derby race the neighborhood is in now, or <see langword="null"/> when the presence flag is clear because no race is running.</value>
@@ -103,29 +131,25 @@ public sealed record DerbyBoardMessage : CodecMessage<DerbyBoardMessage>, ICodec
     /// <value>The opaque offer value to send back unchanged in <see cref="BuyExtraDerbyTaskMessage.OfferValue"/>; it is the last of the six leading board counters.</value>
     public int ExtraTaskOfferValue { get; init; }
 
-    /// <summary>Gets or sets the first retained board flag.</summary>
-    /// <value><see langword="true"/> if native set the first Boolean after <see cref="CurrentInstanceId"/>; otherwise, <see langword="false"/>.</value>
-    /// <remarks>Its meaning is not yet identified.</remarks>
-    public bool Flag0 { get; init; }
-
-    /// <summary>Gets or sets the second retained board flag.</summary>
-    /// <value><see langword="true"/> if native set the second Boolean after <see cref="CurrentInstanceId"/>; otherwise, <see langword="false"/>.</value>
-    /// <remarks>Its meaning is not yet identified.</remarks>
-    public bool Flag1 { get; init; }
-
-    /// <summary>Gets or sets the third retained board flag.</summary>
-    /// <value><see langword="true"/> if native set the Boolean just before <see cref="PreviousInstanceId"/>; otherwise, <see langword="false"/>.</value>
-    /// <remarks>Its meaning is not yet identified.</remarks>
-    public bool Flag2 { get; init; }
-
-    /// <summary>Gets or sets the final retained board flag.</summary>
-    /// <value><see langword="true"/> if native set the Boolean between <see cref="Unknown5"/> and <see cref="Unknown6"/>; otherwise, <see langword="false"/>.</value>
-    /// <remarks>Its meaning is not yet identified.</remarks>
-    public bool Flag3 { get; init; }
-
     /// <summary>Gets or sets the ordered board groups.</summary>
     /// <value>The group entries in wire order, each with its member identifiers; an empty array when the reply lists no groups, and at most 65536 entries.</value>
     public ImmutableArray<DerbyBoardGroupEntry> Groups { get; init; } = [];
+
+    /// <summary>Gets or sets whether the bingo card is finished.</summary>
+    /// <value><see langword="true"/> if native set the Boolean between <see cref="BingoLine3Points"/> and <see cref="BingoExtraRewardCount"/>; otherwise, <see langword="false"/>.</value>
+    public bool IsBingoOver { get; init; }
+
+    /// <summary>Gets or sets whether a derby is running for the neighborhood.</summary>
+    /// <value><see langword="true"/> if native set the first Boolean after <see cref="CurrentInstanceId"/>; otherwise, <see langword="false"/>.</value>
+    public bool IsDerbyRunning { get; init; }
+
+    /// <summary>Gets or sets whether the player takes part in the current derby.</summary>
+    /// <value><see langword="true"/> if native set the second Boolean after <see cref="CurrentInstanceId"/>; otherwise, <see langword="false"/>.</value>
+    public bool IsParticipating { get; init; }
+
+    /// <summary>Gets or sets when the next derby starts, in Unix seconds; the paused-derby screen counts down to it.</summary>
+    /// <value>The var-int written right after <see cref="DailyTasksRefillTime"/>.</value>
+    public int NextDerbyStartTime { get; init; }
 
     /// <summary>Gets or sets the cached previous derby race instance.</summary>
     /// <value>The identifier of the race the neighborhood took part in before the current one, or <see langword="null"/> when the presence flag is clear.</value>
@@ -135,7 +159,7 @@ public sealed record DerbyBoardMessage : CodecMessage<DerbyBoardMessage>, ICodec
     /// <value>How many more tasks the player may still take before the allowance refills at <see cref="DailyTasksRefillTime"/>.</value>
     public int RemainingTasks { get; init; }
 
-    /// <summary>Gets or sets the optional board supplement.</summary>
+    /// <summary>Gets or sets the bunny-derby progress block that ends the reply.</summary>
     /// <value>The six-value block that closes the reply, or <see langword="null"/> when its presence flag is clear.</value>
     public DerbyBoardSupplement? Supplement { get; init; }
 
@@ -147,34 +171,6 @@ public sealed record DerbyBoardMessage : CodecMessage<DerbyBoardMessage>, ICodec
     /// <value>The board's task slots in board order, or <see langword="null"/> when native wrote the -1 absent count; any other negative count is rejected as malformed.</value>
     public ImmutableArray<DerbyTaskEntry>? Tasks { get; init; }
 
-    /// <summary>Gets or sets the first retained board counter.</summary>
-    /// <value>The var-int written right after <see cref="DailyTasksRefillTime"/>; its meaning is not yet identified, so it is carried through unchanged.</value>
-    public int Unknown0 { get; init; }
-
-    /// <summary>Gets or sets the second retained board counter.</summary>
-    /// <value>The var-int written just before <see cref="ExtraTaskOfferValue"/>; its meaning is not yet identified.</value>
-    public int Unknown1 { get; init; }
-
-    /// <summary>Gets or sets the first retained value following auxiliary entries.</summary>
-    /// <value>The var-int written right after <see cref="AuxiliaryEntries"/>; its meaning is not yet identified.</value>
-    public int Unknown2 { get; init; }
-
-    /// <summary>Gets or sets the second retained value following auxiliary entries.</summary>
-    /// <value>The var-int written after <see cref="Unknown2"/>; its meaning is not yet identified.</value>
-    public int Unknown3 { get; init; }
-
-    /// <summary>Gets or sets the third retained value following auxiliary entries.</summary>
-    /// <value>The var-int written after <see cref="Unknown3"/>; its meaning is not yet identified.</value>
-    public int Unknown4 { get; init; }
-
-    /// <summary>Gets or sets the fourth retained value following auxiliary entries.</summary>
-    /// <value>The var-int written just before <see cref="Flag3"/>; its meaning is not yet identified.</value>
-    public int Unknown5 { get; init; }
-
-    /// <summary>Gets or sets the retained value preceding board groups.</summary>
-    /// <value>The var-int written between <see cref="Flag3"/> and <see cref="Groups"/>; its meaning is not yet identified.</value>
-    public int Unknown6 { get; init; }
-
     /// <summary>Omits identifiers and player details from diagnostic text.</summary>
     /// <returns>The type name <c>DerbyBoardMessage</c> alone, so instance identifiers, task holders and group members never reach logs.</returns>
     public override string ToString()
@@ -183,7 +179,12 @@ public sealed record DerbyBoardMessage : CodecMessage<DerbyBoardMessage>, ICodec
     }
 
     // The leading board counters, read as one group to keep the field list within a composite.
-    private readonly record struct BoardCounters(int TaskLimit, int RemainingTasks, int DailyTasksRefillTime, int Unknown0, int Unknown1, int ExtraTaskOfferValue)
+    private readonly record struct BoardCounters(int TaskLimit,
+        int RemainingTasks,
+        int DailyTasksRefillTime,
+        int NextDerbyStartTime,
+        int CurrentDerbyEndTime,
+        int ExtraTaskOfferValue)
     {
         public static ICodec<BoardCounters> Codec { get; } = Codecs.Composite(Codecs.VarInt,
             static segment => segment.TaskLimit,
@@ -192,16 +193,16 @@ public sealed record DerbyBoardMessage : CodecMessage<DerbyBoardMessage>, ICodec
             Codecs.VarInt,
             static segment => segment.DailyTasksRefillTime,
             Codecs.VarInt,
-            static segment => segment.Unknown0,
+            static segment => segment.NextDerbyStartTime,
             Codecs.VarInt,
-            static segment => segment.Unknown1,
+            static segment => segment.CurrentDerbyEndTime,
             Codecs.VarInt,
             static segment => segment.ExtraTaskOfferValue,
-            static (taskLimit, remainingTasks, dailyTasksRefillTime, unknown0, unknown1, extraTaskOfferValue) => new BoardCounters(taskLimit,
+            static (taskLimit, remainingTasks, dailyTasksRefillTime, nextDerbyStartTime, currentDerbyEndTime, extraTaskOfferValue) => new BoardCounters(taskLimit,
                 remainingTasks,
                 dailyTasksRefillTime,
-                unknown0,
-                unknown1,
+                nextDerbyStartTime,
+                currentDerbyEndTime,
                 extraTaskOfferValue));
     }
 }

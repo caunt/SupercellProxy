@@ -10,14 +10,14 @@ namespace SupercellProxy.Networking.Protocol.Rankings;
 /// </summary>
 /// <param name="Rank">The player's place on the board, starting at 1.</param>
 /// <param name="Score">The score the board ranks by.</param>
-/// <param name="RankValue">Second number sent with the rank; its meaning is not identified.</param>
+/// <param name="PreviousRank">The player's place in the previous standings, or a negative number when there is none; the board shows the rank change from it.</param>
 /// <param name="AvatarId">The player's account.</param>
 /// <param name="Name">The player's farm name.</param>
 /// <param name="Level">The player's experience level.</param>
 /// <param name="HomeId">The player's farm, for visiting from the board.</param>
 public sealed record RankingEntry(int Rank,
     int Score,
-    int RankValue,
+    int PreviousRank,
     [property: JsonPropertyName("AvatarId")] LongId AvatarId,
     string? Name,
     int Level,
@@ -29,7 +29,7 @@ public sealed record RankingEntry(int Rank,
         Codecs.VarInt,
         static value => value.Score,
         Codecs.VarInt,
-        static value => value.RankValue,
+        static value => value.PreviousRank,
         Codecs.LongId,
         static value => value.AvatarId,
         Codecs.OptionalUtf8String,
@@ -38,9 +38,9 @@ public sealed record RankingEntry(int Rank,
         static value => value.Level,
         Codecs.LongId,
         static value => value.HomeId,
-        static (rank, score, rankValue, avatarId, name, level, homeId) => new RankingEntry(rank,
+        static (rank, score, previousRank, avatarId, name, level, homeId) => new RankingEntry(rank,
             score,
-            rankValue,
+            previousRank,
             avatarId,
             name,
             level,

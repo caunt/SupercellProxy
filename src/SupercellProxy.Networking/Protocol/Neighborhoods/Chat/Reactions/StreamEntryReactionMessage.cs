@@ -4,7 +4,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Neighborhoods.Chat.Reactions;
 
 /// <summary>Carries a reaction for a stream entry; the client ignores it.</summary>
-/// <param name="Reaction">Which reaction it is; its values are not identified.</param>
+/// <param name="Reaction">Global id of the emote (emotes.csv); native reads this message and ignores it.</param>
 /// <param name="EntryId">Stream entry the reaction belongs to.</param>
 public sealed record StreamEntryReactionMessage(int Reaction, StreamEntryId? EntryId) : CodecMessage<StreamEntryReactionMessage>, ICodecProvider<StreamEntryReactionMessage>
 {

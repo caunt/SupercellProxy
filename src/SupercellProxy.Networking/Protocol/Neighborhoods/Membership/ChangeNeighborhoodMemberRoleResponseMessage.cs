@@ -4,7 +4,7 @@ using SupercellProxy.Networking.Protocol.Serialization;
 namespace SupercellProxy.Networking.Protocol.Neighborhoods.Membership;
 
 /// <summary>Answers a member role change; the client refreshes the open neighborhood screen.</summary>
-/// <param name="Role">The member's role after the change; the role numbers are not identified.</param>
+/// <param name="Role">The member's role after the change: 1 member, 2 leader, 3 elder, 4 co-leader; native does not read it.</param>
 /// <param name="AvatarId">Account of the member whose role changed.</param>
 public sealed record ChangeNeighborhoodMemberRoleResponseMessage(int Role, LongId AvatarId) : CodecMessage<ChangeNeighborhoodMemberRoleResponseMessage>, ICodecProvider<ChangeNeighborhoodMemberRoleResponseMessage>
 {

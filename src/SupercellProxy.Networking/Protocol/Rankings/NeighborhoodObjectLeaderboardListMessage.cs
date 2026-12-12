@@ -12,17 +12,17 @@ public sealed record NeighborhoodObjectLeaderboardListMessage : CodecMessage<Nei
 {
     /// <inheritdoc />
     public static ICodec<NeighborhoodObjectLeaderboardListMessage> Codec { get; } = Codecs.Complete(Codecs.Composite(Codecs.VarInt,
-            static message => message.Value0,
+            static message => message.LeaderboardType,
             Codecs.VarInt,
-            static message => message.Value1,
+            static message => message.OwnerId,
             Codecs.VarInt,
             static message => message.Value2,
             RankingEntry.ListCodec,
             static message => message.Entries,
-            static (value0, value1, value2, entries) => new NeighborhoodObjectLeaderboardListMessage
+            static (leaderboardType, ownerId, value2, entries) => new NeighborhoodObjectLeaderboardListMessage
             {
-                Value0 = value0,
-                Value1 = value1,
+                LeaderboardType = leaderboardType,
+                OwnerId = ownerId,
                 Value2 = value2,
                 Entries = entries,
             }),
@@ -34,22 +34,16 @@ public sealed record NeighborhoodObjectLeaderboardListMessage : CodecMessage<Nei
     /// <value>The entries that follow the three leading numbers, each with rank, score, account, farm name, level and farm; <see langword="null"/> when native wrote a count of -1, and empty when it wrote 0.</value>
     public ImmutableArray<RankingEntry>? Entries { get; init; }
 
-    /// <summary>
-    /// Gets or sets the first of three numbers sent before the lines; its meaning is not identified.
-    /// </summary>
-    /// <value>The var-int at the very start of the payload; what it counts or identifies is not yet known.</value>
-    public int Value0 { get; init; }
+    /// <summary>Gets or sets which of the two neighborhood object leaderboards the page is for (0 or 1); native drops a page whose type differs from the one it asked for.</summary>
+    /// <value>The var-int at the very start of the payload.</value>
+    public int LeaderboardType { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second of the three numbers; not identified.
-    /// </summary>
-    /// <value>The var-int that follows <see cref="Value0"/>; its meaning is not yet known.</value>
-    public int Value1 { get; init; }
+    /// <summary>Gets or sets the neighborhood object the board belongs to; native applies the page only when it matches the open event's object.</summary>
+    /// <value>The var-int that follows <see cref="LeaderboardType"/>.</value>
+    public int OwnerId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the third of the three numbers; not identified.
-    /// </summary>
-    /// <value>The var-int that follows <see cref="Value1"/> and comes right before the entry list; its meaning is not yet known.</value>
+    /// <summary>Gets or sets a second value native compares with the open event's object before applying the page; what it holds is not identified.</summary>
+    /// <value>The var-int that follows <see cref="OwnerId"/> and comes right before the entry list.</value>
     public int Value2 { get; init; }
 
     /// <summary>

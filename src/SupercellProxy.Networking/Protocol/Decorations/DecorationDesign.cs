@@ -22,19 +22,19 @@ public sealed record DecorationDesign : ICodecProvider<DecorationDesign>
             Codecs.VarInt,
             static value => value.ChallengesComplete,
             Codecs.VarInt,
-            static value => value.RnfLikes,
+            static value => value.Likes,
             Codecs.VarInt,
             static value => value.League,
             Codecs.OptionalLongId,
             static value => value.AvatarId,
             Codecs.VarInt,
             static value => value.FeaturingGroup,
-            static (farmName, encodedDesign, challengesComplete, rnfLikes, league, avatarId, featuringGroup) => new DecorationDesign
+            static (farmName, encodedDesign, challengesComplete, likes, league, avatarId, featuringGroup) => new DecorationDesign
             {
                 FarmName = farmName,
                 EncodedDesign = encodedDesign,
                 ChallengesComplete = challengesComplete,
-                RnfLikes = rnfLikes,
+                Likes = likes,
                 League = league,
                 AvatarId = avatarId,
                 FeaturingGroup = featuringGroup,
@@ -49,17 +49,17 @@ public sealed record DecorationDesign : ICodecProvider<DecorationDesign>
                 Codecs.VarInt,
                 static value => value.League,
                 Codecs.VarInt,
-                static value => value.RnfLikes,
+                static value => value.Likes,
                 Codecs.OptionalLongId,
                 static value => value.AvatarId,
                 Codecs.VarInt,
                 static value => value.FeaturingGroup,
-                static (encodedDesign, farmName, challengesComplete, league, rnfLikes, avatarId, featuringGroup) => new DecorationDesign
+                static (encodedDesign, farmName, challengesComplete, league, likes, avatarId, featuringGroup) => new DecorationDesign
                 {
                     FarmName = farmName,
                     EncodedDesign = encodedDesign,
                     ChallengesComplete = challengesComplete,
-                    RnfLikes = rnfLikes,
+                    Likes = likes,
                     League = league,
                     AvatarId = avatarId,
                     FeaturingGroup = featuringGroup,
@@ -68,7 +68,7 @@ public sealed record DecorationDesign : ICodecProvider<DecorationDesign>
             Codecs.Composite(Codecs.VarInt,
                 static value => value.FeaturingGroup,
                 Codecs.VarInt,
-                static value => value.RnfLikes,
+                static value => value.Likes,
                 Codecs.VarInt,
                 static value => value.League,
                 FarmNameCodec,
@@ -79,12 +79,12 @@ public sealed record DecorationDesign : ICodecProvider<DecorationDesign>
                 static value => value.ChallengesComplete,
                 Codecs.OptionalLongId,
                 static value => value.AvatarId,
-                static (featuringGroup, rnfLikes, league, farmName, encodedDesign, challengesComplete, avatarId) => new DecorationDesign
+                static (featuringGroup, likes, league, farmName, encodedDesign, challengesComplete, avatarId) => new DecorationDesign
                 {
                     FarmName = farmName,
                     EncodedDesign = encodedDesign,
                     ChallengesComplete = challengesComplete,
-                    RnfLikes = rnfLikes,
+                    Likes = likes,
                     League = league,
                     AvatarId = avatarId,
                     FeaturingGroup = featuringGroup,
@@ -110,13 +110,13 @@ public sealed record DecorationDesign : ICodecProvider<DecorationDesign>
     /// <value>The group number, 0 to 3, that matches a featured-design list's group id.</value>
     public int FeaturingGroup { get; init; }
 
-    /// <summary>Gets or sets the designer's voting league.</summary>
+    /// <summary>Gets or sets the designer's league in the event: the index of the event's experience-level bracket (leagueXpLevelUpperBounds) the designer falls into, starting at 0.</summary>
     /// <value>The league number reported for the designer; its range is not yet identified.</value>
     public int League { get; init; }
 
-    /// <summary>Gets or sets the like count.</summary>
+    /// <summary>Gets or sets the number of likes the server reports for the design.</summary>
     /// <value>The number of likes the server reports for the design; what the RNF prefix stands for is not yet identified.</value>
-    public int RnfLikes { get; init; }
+    public int Likes { get; init; }
 
     // Native reads the design as a presence flag and then a byte array, which may itself be absent.
     private static ICodec<ReadOnlyMemory<byte>?> EncodedDesignCodec => Codecs.Flagged(Codecs.OptionalByteArray,

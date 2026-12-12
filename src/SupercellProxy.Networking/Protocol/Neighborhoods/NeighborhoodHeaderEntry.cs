@@ -21,9 +21,9 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     public static ICodec<NeighborhoodHeaderEntry> Codec { get; } = Codecs.Composite(Codecs.FixedArray(Codecs.VarInt, HeaderCount),
         static entry => entry.HeaderValues,
         Codecs.Boolean,
-        static entry => entry.Flag0,
+        static entry => entry.IsTaskLogShared,
         Codecs.Boolean,
-        static entry => entry.Flag1,
+        static entry => entry.IsFamilyFriendly,
         Codecs.OptionalUtf8String,
         static entry => entry.Name,
         Codecs.LongId,
@@ -33,9 +33,9 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
         Codecs.OptionalUtf8String,
         static entry => entry.Description,
         Codecs.VarInt,
-        static entry => entry.Value,
-        Codecs.LongId,
-        static entry => entry.RelatedId,
+        static entry => entry.Language,
+        Codecs.BigEndianUInt64,
+        static entry => entry.TagMask,
         Codecs.OptionalLongId,
         static entry => entry.OptionalId0,
         Codecs.FixedArray(Codecs.VarInt, StatisticCount),
@@ -49,17 +49,17 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
         TrailingBlock.Codec,
         static entry => new TrailingBlock(entry.AdditionalValues,
             entry.AdditionalText,
-            entry.TrailingValue0,
-            entry.TrailingValue1),
+            entry.RecommendationReason,
+            entry.SecondRecommendationReason),
         static (headerValues,
-            flag0,
-            flag1,
+            isTaskLogShared,
+            isFamilyFriendly,
             name,
             id,
             badgeValues,
             description,
             value,
-            relatedId,
+            tagMask,
             optionalId0,
             statistics,
             optionalId1,
@@ -68,14 +68,14 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
             trailingBlock) => new NeighborhoodHeaderEntry
             {
                 HeaderValues = headerValues,
-                Flag0 = flag0,
-                Flag1 = flag1,
+                IsTaskLogShared = isTaskLogShared,
+                IsFamilyFriendly = isFamilyFriendly,
                 Name = name,
                 Id = id,
                 BadgeValues = badgeValues,
                 Description = description,
-                Value = value,
-                RelatedId = relatedId,
+                Language = value,
+                TagMask = tagMask,
                 OptionalId0 = optionalId0,
                 Statistics = statistics,
                 OptionalId1 = optionalId1,
@@ -83,8 +83,8 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
                 History = history,
                 AdditionalValues = trailingBlock.AdditionalValues,
                 AdditionalText = trailingBlock.AdditionalText,
-                TrailingValue0 = trailingBlock.TrailingValue0,
-                TrailingValue1 = trailingBlock.TrailingValue1,
+                RecommendationReason = trailingBlock.RecommendationReason,
+                SecondRecommendationReason = trailingBlock.SecondRecommendationReason,
             });
 
     /// <summary>Gets or sets the neighbourhood's tag, such as #GJQ0JP9J.</summary>
@@ -106,15 +106,15 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     /// <value>Free text chosen by the neighbourhood, or <see langword="null"/> when the server writes it as absent.</value>
     public string? Description { get; init; }
 
-    /// <summary>Gets or sets the first setting flag, set for almost every captured neighbourhood; its meaning is not identified.</summary>
+    /// <summary>Gets or sets whether the neighbourhood shares its derby task log.</summary>
     /// <value><see langword="true"/> if the server set the boolean read right after <see cref="HeaderValues"/>; otherwise, <see langword="false"/>.</value>
-    public bool Flag0 { get; init; }
+    public bool IsTaskLogShared { get; init; }
 
-    /// <summary>Gets or sets the second setting flag, set for about a third of the captured neighbourhoods; its meaning is not identified.</summary>
-    /// <value><see langword="true"/> if the server set the boolean read after <see cref="Flag0"/> and before <see cref="Name"/>; otherwise, <see langword="false"/>.</value>
-    public bool Flag1 { get; init; }
+    /// <summary>Gets or sets whether the neighbourhood is marked as suitable for all ages.</summary>
+    /// <value><see langword="true"/> if the server set the boolean read after <see cref="IsTaskLogShared"/> and before <see cref="Name"/>; otherwise, <see langword="false"/>.</value>
+    public bool IsFamilyFriendly { get; init; }
 
-    /// <summary>Gets or sets 24 small counters, the second-to-last always -1 in the captures; their meanings are not identified.</summary>
+    /// <summary>Gets or sets the neighbourhood's trophy counters: slots 0 to 2 count derby trophies (one per trophy kind) and slots 3 to 20 count derby league trophies (one per league); native reads no getter for slots 21 to 23, and slot 22 is -1 in every capture.</summary>
     /// <value>Exactly 24 VarInts read after <see cref="OptionalId0"/>; defaults to zeros and must keep that length to encode.</value>
     public ImmutableArray<int> Statistics { get; init; } = ImmutableCollectionsMarshal.AsImmutableArray(new int[StatisticCount]);
 
@@ -136,7 +136,7 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     public string? Name { get; init; }
 
     /// <summary>Gets or sets an optional id that is absent in every capture; its meaning is not identified.</summary>
-    /// <value>An optional long id read after <see cref="RelatedId"/>; <see langword="null"/> when absent.</value>
+    /// <value>An optional long id read after <see cref="TagMask"/>; <see langword="null"/> when absent.</value>
     [JsonPropertyName("OptionalId0")]
     public LongId? OptionalId0 { get; init; }
 
@@ -145,10 +145,10 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     [JsonPropertyName("OptionalId1")]
     public LongId? OptionalId1 { get; init; }
 
-    /// <summary>Gets or sets a small id from 0 to a few thousand in the captures; its meaning is not identified.</summary>
-    /// <value>A required long id read after <see cref="Value"/>.</value>
-    [JsonPropertyName("RelatedId")]
-    public LongId RelatedId { get; init; }
+    /// <summary>Gets or sets the neighbourhood's play-style tags as a bit mask.</summary>
+    /// <value>Bit n set means tag n of the neighbourhood tag table; native sends it as two 32-bit words, high word first, after <see cref="Language"/>.</value>
+    [JsonPropertyName("TagMask")]
+    public ulong TagMask { get; init; }
 
     /// <summary>
     /// Gets or sets four numbers: the third looks like points and the fourth is 0 or a Unix time in seconds; the first two are not identified.
@@ -156,17 +156,17 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     /// <value>Exactly four VarInts read after <see cref="History"/>; defaults to zeros and must keep that length to encode.</value>
     public ImmutableArray<int> AdditionalValues { get; init; } = ImmutableCollectionsMarshal.AsImmutableArray(new int[AdditionalValueCount]);
 
-    /// <summary>Gets or sets a number that is 3 or 4 in the captures; its meaning is not identified.</summary>
+    /// <summary>Gets or sets the main reason the neighbourhood is recommended: 1 same language, 2 matching level, 3 same region, 4 friends are members; 0 or -1 none.</summary>
     /// <value>The VarInt read after <see cref="AdditionalText"/>.</value>
-    public int TrailingValue0 { get; init; }
+    public int RecommendationReason { get; init; }
 
-    /// <summary>Gets or sets a number that is -1 in every capture; its meaning is not identified.</summary>
+    /// <summary>Gets or sets the second reason the neighbourhood is recommended, with the same values as the main reason; -1 none.</summary>
     /// <value>The last VarInt of the profile.</value>
-    public int TrailingValue1 { get; init; }
+    public int SecondRecommendationReason { get; init; }
 
-    /// <summary>Gets or sets a number that is 12 in every capture; its meaning is not identified.</summary>
+    /// <summary>Gets or sets the language of the neighbourhood, as an index into the language list.</summary>
     /// <value>The VarInt read after <see cref="Description"/>.</value>
-    public int Value { get; init; }
+    public int Language { get; init; }
 
     /// <summary>Returns only the type name, without the profile's fields.</summary>
     /// <returns>Always <c>NeighborhoodHeaderEntry</c>, so logs never show names, tags or ids.</returns>
@@ -176,19 +176,19 @@ public sealed record NeighborhoodHeaderEntry : ICodecProvider<NeighborhoodHeader
     }
 
     // The values native reads after the history, as one group to keep the field list within a composite.
-    private readonly record struct TrailingBlock(ImmutableArray<int> AdditionalValues, string? AdditionalText, int TrailingValue0, int TrailingValue1)
+    private readonly record struct TrailingBlock(ImmutableArray<int> AdditionalValues, string? AdditionalText, int RecommendationReason, int SecondRecommendationReason)
     {
         public static ICodec<TrailingBlock> Codec { get; } = Codecs.Composite(Codecs.FixedArray(Codecs.VarInt, AdditionalValueCount),
             static segment => segment.AdditionalValues,
             Codecs.OptionalUtf8String,
             static segment => segment.AdditionalText,
             Codecs.VarInt,
-            static segment => segment.TrailingValue0,
+            static segment => segment.RecommendationReason,
             Codecs.VarInt,
-            static segment => segment.TrailingValue1,
-            static (additionalValues, additionalText, trailingValue0, trailingValue1) => new TrailingBlock(additionalValues,
+            static segment => segment.SecondRecommendationReason,
+            static (additionalValues, additionalText, recommendationReason, secondRecommendationReason) => new TrailingBlock(additionalValues,
                 additionalText,
-                trailingValue0,
-                trailingValue1));
+                recommendationReason,
+                secondRecommendationReason));
     }
 }

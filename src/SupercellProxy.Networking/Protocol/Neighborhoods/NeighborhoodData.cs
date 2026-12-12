@@ -7,7 +7,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods;
 /// <summary>The neighbourhood a player belongs to, as shown with the player: name, role, emblem and event points.</summary>
 /// <param name="NeighborhoodId">Id of the neighbourhood.</param>
 /// <param name="NeighborhoodName">Name of the neighbourhood.</param>
-/// <param name="NeighborhoodRole">The player's role in the neighbourhood; the role numbers are not identified.</param>
+/// <param name="NeighborhoodRole">The player's role in the neighbourhood: 1 member, 2 leader, 3 elder, 4 co-leader.</param>
 /// <param name="BadgeBackground">The badge background: neighborhood_badges.csv global id with the color in the high byte.</param>
 /// <param name="BadgePattern">The badge pattern: neighborhood_badges.csv global id with the color in the high byte.</param>
 /// <param name="BadgeSymbol">The badge symbol: neighborhood_badges.csv global id with the color in the high byte.</param>

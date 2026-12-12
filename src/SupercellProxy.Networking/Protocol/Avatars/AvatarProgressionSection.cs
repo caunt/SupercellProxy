@@ -9,7 +9,7 @@ using SupercellProxy.Networking.Protocol.Versions;
 namespace SupercellProxy.Networking.Protocol.Avatars;
 
 /// <summary>The avatar progression block: derby, live events, map game, age gate, purchases and settings.</summary>
-internal readonly record struct AvatarProgressionSection(int UnknownNullableListCount,
+internal readonly record struct AvatarProgressionSection(int ShopPackageCount,
     LongId? CurrentDerbyInstanceId,
     LongId? PreviousDerbyInstanceId,
     int LeagueType,
@@ -20,15 +20,15 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
     LiveGlobalConfigurations LiveGlobals,
     AvatarDerbyMinigameCounters DerbyMinigameCounters,
     LongId? MapGameId,
-    LongId? UnknownOptionalId3,
-    int Unknown4,
+    LongId? LastMapGameId,
+    int UnbankedChickenCoins,
     ImmutableArray<MapGameParticipant>? MapGameParticipants,
     int BirthTimestamp,
     string? AgeCountryCode,
     string? CreateCountryCode,
     bool StorePromotionAllowed,
-    string? UnknownString1,
-    bool UnknownBoolean1,
+    string? PricingCountryCode,
+    bool IsBot,
     PurchaseHistory ShopPurchaseHistory,
     AvatarSettings? Settings) : ICodecProvider<AvatarProgressionSection>
 {
@@ -36,7 +36,7 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
     public static ICodec<AvatarProgressionSection> Codec { get; } = Codecs.Composite(Codecs.Map(Codecs.VarInt,
             static count => count > 0 ? throw new InvalidDataException(message: "The nullable polymorphic avatar section is not implemented.") : count,
             static count => count > 0 ? throw new InvalidOperationException(message: "Cannot encode an unsupported avatar section.") : count),
-        static section => section.UnknownNullableListCount,
+        static section => section.ShopPackageCount,
         Codecs.OptionalLongId,
         static section => section.CurrentDerbyInstanceId,
         Codecs.OptionalLongId,
@@ -57,8 +57,8 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
         static section => section.DerbyMinigameCounters,
         MapGameBlock.Codec,
         static section => new MapGameBlock(section.MapGameId,
-            section.UnknownOptionalId3,
-            section.Unknown4,
+            section.LastMapGameId,
+            section.UnbankedChickenCoins,
             section.MapGameParticipants),
         AgeBlock.Codec,
         static section => new AgeBlock(section.BirthTimestamp,
@@ -66,14 +66,14 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
             section.CreateCountryCode,
             section.StorePromotionAllowed),
         Codecs.OptionalUtf8String,
-        static section => section.UnknownString1,
+        static section => section.PricingCountryCode,
         Codecs.Boolean,
-        static section => section.UnknownBoolean1,
+        static section => section.IsBot,
         PurchaseHistory.Codec,
         static section => section.ShopPurchaseHistory,
         Codecs.Optional(AvatarSettings.Codec),
         static section => section.Settings,
-        static (unknownNullableListCount,
+        static (shopPackageCount,
             currentDerbyInstanceId,
             previousDerbyInstanceId,
             leagueType,
@@ -85,10 +85,10 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
             derbyMinigameCounters,
             mapGame,
             age,
-            unknownString1,
-            unknownBoolean1,
+            pricingCountryCode,
+            isBot,
             shopPurchaseHistory,
-            settings) => new AvatarProgressionSection(unknownNullableListCount,
+            settings) => new AvatarProgressionSection(shopPackageCount,
                 currentDerbyInstanceId,
                 previousDerbyInstanceId,
                 leagueType,
@@ -99,15 +99,15 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
                 liveGlobals,
                 derbyMinigameCounters,
                 mapGame.MapGameId,
-                mapGame.UnknownOptionalId3,
-                mapGame.Unknown4,
+                mapGame.LastMapGameId,
+                mapGame.UnbankedChickenCoins,
                 mapGame.Participants,
                 age.BirthTimestamp,
                 age.AgeCountryCode,
                 age.CreateCountryCode,
                 age.StorePromotionAllowed,
-                unknownString1,
-                unknownBoolean1,
+                pricingCountryCode,
+                isBot,
                 shopPurchaseHistory,
                 settings));
 
@@ -130,24 +130,24 @@ internal readonly record struct AvatarProgressionSection(int UnknownNullableList
     }
 
     // Native reads the map game participants only when the avatar has a map game.
-    private readonly record struct MapGameBlock(LongId? MapGameId, LongId? UnknownOptionalId3, int Unknown4, ImmutableArray<MapGameParticipant>? Participants)
+    private readonly record struct MapGameBlock(LongId? MapGameId, LongId? LastMapGameId, int UnbankedChickenCoins, ImmutableArray<MapGameParticipant>? Participants)
     {
         public static ICodec<MapGameBlock> Codec { get; } = Codecs.Create(static stream =>
         {
             LongId? mapGameId = stream.ReadOptionalLongId();
-            LongId? unknownOptionalId3 = stream.ReadOptionalLongId();
-            int unknown4 = stream.ReadVarInt();
+            LongId? lastMapGameId = stream.ReadOptionalLongId();
+            int unbankedChickenCoins = stream.ReadVarInt();
 
             return new MapGameBlock(mapGameId,
-                unknownOptionalId3,
-                unknown4,
+                lastMapGameId,
+                unbankedChickenCoins,
                 mapGameId is null ? null : ParticipantsCodec.Read(stream));
         },
             static (stream, block) =>
             {
                 stream.WriteOptionalLongId(block.MapGameId);
-                stream.WriteOptionalLongId(block.UnknownOptionalId3);
-                stream.WriteVarInt(block.Unknown4);
+                stream.WriteOptionalLongId(block.LastMapGameId);
+                stream.WriteVarInt(block.UnbankedChickenCoins);
 
                 if (block.MapGameId is not null)
                     ParticipantsCodec.Write(stream, block.Participants);

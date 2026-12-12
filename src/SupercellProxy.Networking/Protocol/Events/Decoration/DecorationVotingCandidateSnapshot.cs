@@ -37,15 +37,15 @@ public sealed record DecorationVotingCandidateSnapshot
     [JsonPropertyName("featuringGroup")]
     public int FeaturingGroup { get; init; }
 
-    /// <summary>Gets or sets the candidate's voting league.</summary>
+    /// <summary>Gets or sets the designer's league in the event: the index of the event's experience-level bracket the designer falls into, starting at 0.</summary>
     /// <value>The league number the server reported for the designer; its range is not yet identified.</value>
     [JsonPropertyName("league")]
     public int League { get; init; }
 
-    /// <summary>Gets or sets the saved RNF like count.</summary>
+    /// <summary>Gets or sets the number of likes the server reported for the design.</summary>
     /// <value>The number of likes the server reported for the design (saved as <c>RNFLikes</c>); what the RNF prefix stands for is not yet identified.</value>
     [JsonPropertyName("RNFLikes")]
-    public int RnfLikes { get; init; }
+    public int Likes { get; init; }
 
     /// <summary>Reads the candidate's design from <see cref="DesignData"/>.</summary>
     /// <returns>The design; <see langword="null"/> when no design text was saved.</returns>

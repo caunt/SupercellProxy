@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Runtime.InteropServices;
 
+using SupercellProxy.Networking.Protocol.Neighborhoods.Directory;
 using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Events.Derby.Race;
@@ -15,12 +16,8 @@ public sealed record DerbyRaceEntry : ICodecProvider<DerbyRaceEntry>
     private const int ScoreFieldIndex = 1;
 
     /// <inheritdoc />
-    public static ICodec<DerbyRaceEntry> Codec { get; } = Codecs.Composite(Codecs.VarInt,
-        static entry => entry.Badge0,
-        Codecs.VarInt,
-        static entry => entry.Badge1,
-        Codecs.VarInt,
-        static entry => entry.Badge2,
+    public static ICodec<DerbyRaceEntry> Codec { get; } = Codecs.Composite(NeighborhoodBadge.Codec,
+        static entry => entry.Badge,
         Codecs.LongId,
         static entry => entry.InstanceId,
         Codecs.LongId,
@@ -35,11 +32,9 @@ public sealed record DerbyRaceEntry : ICodecProvider<DerbyRaceEntry>
         static entry => entry.Values,
         Codecs.Optional(DerbyResultEntries.Codec),
         static entry => entry.Results,
-        static (badge0, badge1, badge2, instanceId, relatedId, neighborhoodId, value, neighborhoodName, values, results) => new DerbyRaceEntry
+        static (badge, instanceId, relatedId, neighborhoodId, value, neighborhoodName, values, results) => new DerbyRaceEntry
         {
-            Badge0 = badge0,
-            Badge1 = badge1,
-            Badge2 = badge2,
+            Badge = badge,
             InstanceId = instanceId,
             RelatedId = relatedId,
             NeighborhoodId = neighborhoodId,
@@ -49,17 +44,9 @@ public sealed record DerbyRaceEntry : ICodecProvider<DerbyRaceEntry>
             Results = results,
         });
 
-    /// <summary>Gets or sets the first neighborhood badge component.</summary>
-    /// <value>The first of the three var-ints that together select the neighborhood's badge, written first in the entry; which badge part it picks is not yet mapped.</value>
-    public int Badge0 { get; init; }
-
-    /// <summary>Gets or sets the second neighborhood badge component.</summary>
-    /// <value>The second of the three badge var-ints, read after <see cref="Badge0"/>; which badge part it picks is not yet mapped.</value>
-    public int Badge1 { get; init; }
-
-    /// <summary>Gets or sets the third neighborhood badge component.</summary>
-    /// <value>The last of the three badge var-ints, read just before <see cref="InstanceId"/>; which badge part it picks is not yet mapped.</value>
-    public int Badge2 { get; init; }
+    /// <summary>Gets or sets the racing neighborhood's emblem.</summary>
+    /// <value>The background, pattern and symbol written first in the entry.</value>
+    public NeighborhoodBadge Badge { get; init; } = new(Background: 0, Pattern: 0, Symbol: 0);
 
     /// <summary>Gets or sets the derby instance used to identify this race entry.</summary>
     /// <value>The identifier of the derby race instance this entry belongs to, the same kind of identifier a race-page request selects.</value>

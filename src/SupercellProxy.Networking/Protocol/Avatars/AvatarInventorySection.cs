@@ -14,7 +14,7 @@ internal readonly record struct AvatarInventorySection(AvatarInventoryLayout Lay
     ImmutableArray<ImmutableArray<int>> Values,
     ImmutableArray<ImmutableArray<DataReferenceValue>> Maps,
     int DeprecatedDataCount,
-    int Unknown0,
+    int LegacyInventoryValue,
     int PearlRandomSeed)
     : ICodecProvider<AvatarInventorySection>
 {
@@ -59,11 +59,11 @@ internal readonly record struct AvatarInventorySection(AvatarInventoryLayout Lay
                 MapCodec.Write(stream, values);
 
             stream.WriteVarInt(section.DeprecatedDataCount);
-            stream.WriteVarInt(section.Unknown0);
+            stream.WriteVarInt(section.LegacyInventoryValue);
             ClosingNumberCodec.Write(stream, section.PearlRandomSeed);
         });
 
-    // Release 1.74.99 closes the section with a 32-bit number after Unknown0 (native inventory decode, 0x10042c1bc).
+    // Release 1.74.99 closes the section with a 32-bit number after LegacyInventoryValue (native inventory decode, 0x10042c1bc).
     private static ICodec<int> ClosingNumberCodec => field ??= Codecs.Since(Release17499.Version,
         Codecs.BigEndianInt32,
         absent: 0);

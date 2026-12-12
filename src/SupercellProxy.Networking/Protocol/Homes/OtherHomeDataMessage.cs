@@ -76,7 +76,7 @@ public record OtherHomeDataMessage : CodecMessage<OtherHomeDataMessage>, ICodecP
     /// Gets the full payload as this message would be written back, re-encoded from its decoded parts (or the fallback bytes).
     /// </summary>
     /// <value>A fresh copy of the encoded payload, built on every read; it equals <see cref="Fallback"/> when decoding failed.</value>
-    public ReadOnlyMemory<byte> UnknownData
+    public ReadOnlyMemory<byte> EncodedPayload
     {
         get
         {

@@ -23,7 +23,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     public static ICodec<ClientAvatar> Codec { get; } = Codecs.Composite(Codecs.VarInt,
         static avatar => avatar.AvatarTimestamp,
         Codecs.VarInt,
-        static avatar => avatar.Unknown1,
+        static avatar => avatar.LegacyPurchaseTimestamp,
         Codecs.VarInt,
         static avatar => avatar.AvatarVersion,
         Codecs.VarInt,
@@ -39,15 +39,15 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             avatar.InventoryValues,
             avatar.InventoryMaps,
             avatar.DeprecatedInventoryDataCount,
-            avatar.InventoryUnknown0,
+            avatar.LegacyInventoryValue,
             avatar.PearlRandomSeed),
         AvatarSocialSection.Codec,
         static avatar => new AvatarSocialSection(avatar.RoadsideShop,
             avatar.Neighborhood,
             avatar.MailEntries,
-            avatar.UnknownValues0,
+            avatar.LevelUnlockedShopItemIds,
             avatar.BoatCrateHelpEntries,
-            avatar.TrainStationReady,
+            avatar.IsTrainRepaired,
             avatar.IsMuted,
             avatar.CanEditFarm,
             avatar.PassengerReservations,
@@ -55,7 +55,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             avatar.ServiceHelpRequests,
             avatar.TruckOrderHelpRequests),
         AvatarProgressionSection.Codec,
-        static avatar => new AvatarProgressionSection(avatar.UnknownNullableListCount,
+        static avatar => new AvatarProgressionSection(avatar.ShopPackageCount,
             avatar.CurrentDerbyInstanceId,
             avatar.PreviousDerbyInstanceId,
             avatar.LeagueType,
@@ -66,67 +66,76 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
             avatar.LiveGlobals,
             avatar.DerbyMinigameCounters,
             avatar.MapGameId,
-            avatar.UnknownOptionalId3,
-            avatar.Unknown4,
+            avatar.LastMapGameId,
+            avatar.UnbankedChickenCoins,
             avatar.MapGameParticipants,
             avatar.BirthTimestamp,
             avatar.AgeCountryCode,
             avatar.CreateCountryCode,
             avatar.StorePromotionAllowed,
-            avatar.UnknownString1,
-            avatar.UnknownBoolean1,
+            avatar.PricingCountryCode,
+            avatar.IsBot,
             avatar.ShopPurchaseHistory,
             avatar.Settings),
-        static (avatarTimestamp, unknown1, avatarVersion, secondsWithoutSpending, farmName, homeId, accountId, inventory, social, progression) => new ClientAvatar
-        {
-            AvatarTimestamp = avatarTimestamp,
-            Unknown1 = unknown1,
-            AvatarVersion = avatarVersion,
-            SecondsWithoutSpending = secondsWithoutSpending,
-            FarmName = farmName,
-            HomeId = homeId,
-            AccountId = accountId,
-            InventoryValues = inventory.Values,
-            InventoryLayout = inventory.Layout,
-            InventoryMaps = inventory.Maps,
-            DeprecatedInventoryDataCount = inventory.DeprecatedDataCount,
-            InventoryUnknown0 = inventory.Unknown0,
-            PearlRandomSeed = inventory.PearlRandomSeed,
-            RoadsideShop = social.RoadsideShop,
-            Neighborhood = social.Neighborhood,
-            MailEntries = social.MailEntries,
-            UnknownValues0 = social.UnknownValues0,
-            BoatCrateHelpEntries = social.BoatCrateHelpEntries,
-            TrainStationReady = social.TrainStationReady,
-            IsMuted = social.IsMuted,
-            CanEditFarm = social.CanEditFarm,
-            PassengerReservations = social.PassengerReservations,
-            PickedPassengers = social.PickedPassengers,
-            ServiceHelpRequests = social.ServiceHelpRequests,
-            TruckOrderHelpRequests = social.TruckOrderHelpRequests,
-            UnknownNullableListCount = progression.UnknownNullableListCount,
-            CurrentDerbyInstanceId = progression.CurrentDerbyInstanceId,
-            PreviousDerbyInstanceId = progression.PreviousDerbyInstanceId,
-            LeagueType = progression.LeagueType,
-            PreviousLeagueType = progression.PreviousLeagueType,
-            LeagueScore = progression.LeagueScore,
-            DerbyProgress = progression.DerbyProgress,
-            EventManager = progression.EventManager,
-            LiveGlobals = progression.LiveGlobals,
-            DerbyMinigameCounters = progression.DerbyMinigameCounters,
-            MapGameId = progression.MapGameId,
-            MapGameParticipants = progression.MapGameParticipants,
-            UnknownOptionalId3 = progression.UnknownOptionalId3,
-            Unknown4 = progression.Unknown4,
-            BirthTimestamp = progression.BirthTimestamp,
-            AgeCountryCode = progression.AgeCountryCode,
-            CreateCountryCode = progression.CreateCountryCode,
-            StorePromotionAllowed = progression.StorePromotionAllowed,
-            UnknownString1 = progression.UnknownString1,
-            UnknownBoolean1 = progression.UnknownBoolean1,
-            ShopPurchaseHistory = progression.ShopPurchaseHistory,
-            Settings = progression.Settings,
-        });
+        static (avatarTimestamp,
+            legacyPurchaseTimestamp,
+            avatarVersion,
+            secondsWithoutSpending,
+            farmName,
+            homeId,
+            accountId,
+            inventory,
+            social,
+            progression) => new ClientAvatar
+            {
+                AvatarTimestamp = avatarTimestamp,
+                LegacyPurchaseTimestamp = legacyPurchaseTimestamp,
+                AvatarVersion = avatarVersion,
+                SecondsWithoutSpending = secondsWithoutSpending,
+                FarmName = farmName,
+                HomeId = homeId,
+                AccountId = accountId,
+                InventoryValues = inventory.Values,
+                InventoryLayout = inventory.Layout,
+                InventoryMaps = inventory.Maps,
+                DeprecatedInventoryDataCount = inventory.DeprecatedDataCount,
+                LegacyInventoryValue = inventory.LegacyInventoryValue,
+                PearlRandomSeed = inventory.PearlRandomSeed,
+                RoadsideShop = social.RoadsideShop,
+                Neighborhood = social.Neighborhood,
+                MailEntries = social.MailEntries,
+                LevelUnlockedShopItemIds = social.LevelUnlockedShopItemIds,
+                BoatCrateHelpEntries = social.BoatCrateHelpEntries,
+                IsTrainRepaired = social.IsTrainRepaired,
+                IsMuted = social.IsMuted,
+                CanEditFarm = social.CanEditFarm,
+                PassengerReservations = social.PassengerReservations,
+                PickedPassengers = social.PickedPassengers,
+                ServiceHelpRequests = social.ServiceHelpRequests,
+                TruckOrderHelpRequests = social.TruckOrderHelpRequests,
+                ShopPackageCount = progression.ShopPackageCount,
+                CurrentDerbyInstanceId = progression.CurrentDerbyInstanceId,
+                PreviousDerbyInstanceId = progression.PreviousDerbyInstanceId,
+                LeagueType = progression.LeagueType,
+                PreviousLeagueType = progression.PreviousLeagueType,
+                LeagueScore = progression.LeagueScore,
+                DerbyProgress = progression.DerbyProgress,
+                EventManager = progression.EventManager,
+                LiveGlobals = progression.LiveGlobals,
+                DerbyMinigameCounters = progression.DerbyMinigameCounters,
+                MapGameId = progression.MapGameId,
+                MapGameParticipants = progression.MapGameParticipants,
+                LastMapGameId = progression.LastMapGameId,
+                UnbankedChickenCoins = progression.UnbankedChickenCoins,
+                BirthTimestamp = progression.BirthTimestamp,
+                AgeCountryCode = progression.AgeCountryCode,
+                CreateCountryCode = progression.CreateCountryCode,
+                StorePromotionAllowed = progression.StorePromotionAllowed,
+                PricingCountryCode = progression.PricingCountryCode,
+                IsBot = progression.IsBot,
+                ShopPurchaseHistory = progression.ShopPurchaseHistory,
+                Settings = progression.Settings,
+            });
 
     /// <summary>Gets the number of inventory arrays in the legacy 1.72 layout.</summary>
     /// <value>
@@ -174,7 +183,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// Gets or sets the revision number of the avatar record (21 in 1.73.81 captures).
     /// </summary>
     /// <value>
-    /// The variable-length integer read after <see cref="Unknown1"/>; it is carried unchanged.
+    /// The variable-length integer read after <see cref="LegacyPurchaseTimestamp"/>; it is carried unchanged.
     /// </value>
     public int AvatarVersion { get; init; }
 
@@ -204,7 +213,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
 
     /// <summary>Gets or sets the instance id of the derby the avatar takes part in.</summary>
     /// <value>
-    /// The optional long id read after <see cref="UnknownNullableListCount"/>; <see langword="null"/> while the player is in no
+    /// The optional long id read after <see cref="ShopPackageCount"/>; <see langword="null"/> while the player is in no
     /// derby.
     /// </value>
     public LongId? CurrentDerbyInstanceId { get; init; }
@@ -271,19 +280,15 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public ImmutableArray<MailEntry> MailEntries { get; set; } = [];
 
-    /// <summary>
-    /// Gets or sets the number list sent after the mail; its meaning is not identified and captures leave it empty.
-    /// </summary>
+    /// <summary>Gets or sets global ids of shop items unlocked by level-ups that still carry the shop's "new" badge. On loading the own farm, native marks each one new in the shop.</summary>
     /// <value>
     /// A list of variable-length integers read after <see cref="MailEntries"/>, kept only so the avatar re-encodes unchanged.
     /// </value>
-    public ImmutableArray<int> UnknownValues0 { get; init; } = [];
+    public ImmutableArray<int> LevelUnlockedShopItemIds { get; init; } = [];
 
-    /// <summary>
-    /// Gets or sets the number that closes the inventory section; its meaning is not identified and captures carry 0.
-    /// </summary>
+    /// <summary>Gets or sets a number kept from an older inventory format. Native only reads, writes and resets it; no game logic uses it.</summary>
     /// <value>The variable-length integer read after <see cref="DeprecatedInventoryDataCount"/>, kept for re-encoding.</value>
-    public int InventoryUnknown0 { get; init; }
+    public int LegacyInventoryValue { get; init; }
 
     /// <summary>
     /// Gets or sets the seed of the random generator that picks mussel pearl rewards, which release 1.74.99 added at the very end of the
@@ -297,7 +302,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </summary>
     /// <value>
     /// One entry per crate with its expiry time, help kind, crate index and helper account, read after
-    /// <see cref="UnknownValues0"/>.
+    /// <see cref="LevelUnlockedShopItemIds"/>.
     /// </value>
     public ImmutableArray<BoatCrateHelpEntry> BoatCrateHelpEntries { get; set; } = [];
 
@@ -305,7 +310,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// Gets or sets the mute flag from the social section (<see langword="false"/> in captures).
     /// </summary>
     /// <value>
-    /// <see langword="true"/> if the second flag of the social section, read after <see cref="TrainStationReady"/> and carried for
+    /// <see langword="true"/> if the second flag of the social section, read after <see cref="IsTrainRepaired"/> and carried for
     /// re-encoding, is set; otherwise, <see langword="false"/>.
     /// </value>
     public bool IsMuted { get; init; }
@@ -355,7 +360,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// Gets or sets the players taking part in the same Valley game; <see langword="null"/> when the avatar carries no Valley game.
     /// </summary>
     /// <value>
-    /// Read after <see cref="Unknown4"/> only when <see cref="MapGameId"/> is set, as an optional list; it can also be
+    /// Read after <see cref="UnbankedChickenCoins"/> only when <see cref="MapGameId"/> is set, as an optional list; it can also be
     /// <see langword="null"/> with a game when the server omits the list.
     /// </value>
     public ImmutableArray<MapGameParticipant>? MapGameParticipants { get; init; }
@@ -438,7 +443,7 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// Gets or sets the shop purchase receipts and spending totals.
     /// </summary>
     /// <value>
-    /// The purchase block read after <see cref="UnknownBoolean1"/>; by default it has no receipts and zero totals.
+    /// The purchase block read after <see cref="IsBot"/>; by default it has no receipts and zero totals.
     /// </value>
     public PurchaseHistory ShopPurchaseHistory { get; init; } = new();
 
@@ -451,15 +456,12 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public bool StorePromotionAllowed { get; init; }
 
-    /// <summary>
-    /// Gets or sets the train-station flag from the social section (<see langword="true"/> in captures); its exact meaning is not
-    /// identified.
-    /// </summary>
+    /// <summary>Gets or sets whether the player has repaired the town train. Until then the HUD hides the reputation level and town help grants no reputation points.</summary>
     /// <value>
     /// <see langword="true"/> if the first flag of the social section, read after <see cref="BoatCrateHelpEntries"/>, is set;
     /// otherwise, <see langword="false"/>.
     /// </value>
-    public bool TrainStationReady { get; init; }
+    public bool IsTrainRepaired { get; init; }
 
     /// <summary>Gets or sets the bingo and bunny counters of the running and previous derby.</summary>
     /// <value>
@@ -468,58 +470,43 @@ public sealed record ClientAvatar : ICodecProvider<ClientAvatar>
     /// </value>
     public AvatarDerbyMinigameCounters DerbyMinigameCounters { get; init; } = new();
 
-    /// <summary>
-    /// Gets or sets the number sent between the avatar time stamp and its revision; captures carry 0 and its meaning is not
-    /// identified.
-    /// </summary>
+    /// <summary>Gets or sets time in seconds that native gives to pending shop purchases it moves over from the legacy save format. Nothing else reads it.</summary>
     /// <value>
     /// The second variable-length integer of the avatar record, read after <see cref="AvatarTimestamp"/>; kept for re-encoding.
     /// </value>
-    public int Unknown1 { get; init; }
+    public int LegacyPurchaseTimestamp { get; init; }
 
-    /// <summary>
-    /// Gets or sets the number sent after the Valley ids; captures carry 0 and its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets chicken coins from the last Valley game that have not yet been paid into that game's wallet. They are paid out and reset to 0 the next time the player's own farm loads.</summary>
     /// <value>
-    /// The variable-length integer read after <see cref="UnknownOptionalId3"/>; kept for re-encoding.
+    /// The variable-length integer read after <see cref="LastMapGameId"/>; kept for re-encoding.
     /// </value>
-    public int Unknown4 { get; init; }
+    public int UnbankedChickenCoins { get; init; }
 
-    /// <summary>
-    /// Gets or sets the flag sent after the second country code; captures carry <see langword="false"/> and its meaning is not
-    /// identified.
-    /// </summary>
+    /// <summary>Gets or sets whether the farm is a server-run bot farm. Roadside goods bought from a bot farm count toward the buyer's daily bought-from-bot total.</summary>
     /// <value>
-    /// <see langword="true"/> if the flag read after <see cref="UnknownString1"/>, kept only for re-encoding, is set; otherwise,
+    /// <see langword="true"/> if the flag read after <see cref="PricingCountryCode"/>, kept only for re-encoding, is set; otherwise,
     /// <see langword="false"/>.
     /// </value>
-    public bool UnknownBoolean1 { get; init; }
+    public bool IsBot { get; init; }
 
-    /// <summary>
-    /// Gets or sets the count that opens the progression section; captures carry 0 and its meaning is not identified.
-    /// </summary>
+    /// <summary>Gets or sets number of server-defined shop package records sent with the avatar; negative when there is no list.</summary>
     /// <value>
     /// The variable-length integer read after <see cref="TruckOrderHelpRequests"/>. Only 0 is supported: a positive count makes
     /// decoding throw <see cref="InvalidDataException"/> and encoding throw <see cref="InvalidOperationException"/>, because the
     /// section it counts is not implemented.
     /// </value>
-    public int UnknownNullableListCount { get; init; }
+    public int ShopPackageCount { get; init; }
 
-    /// <summary>
-    /// Gets or sets the optional id sent right after <see cref="MapGameId"/>; which object it names is not identified.
-    /// </summary>
+    /// <summary>Gets or sets the Valley game the player most recently left. Ending a Valley game records it here, together with the chicken coins that game still owes the player.</summary>
     /// <value>
     /// An optional long id; <see langword="null"/> when the server sent none.
     /// </value>
-    [JsonPropertyName("UnknownOptionalId3")]
-    public LongId? UnknownOptionalId3 { get; init; }
+    [JsonPropertyName("LastMapGameId")]
+    public LongId? LastMapGameId { get; init; }
 
-    /// <summary>
-    /// Gets or sets the second country code sent after the store-promotion flag; captures repeat <see cref="AgeCountryCode"/>, but
-    /// its own use is not identified.
-    /// </summary>
+    /// <summary>Gets or sets country code that sets the player's shop price tier. When it is empty, native can fall back to CreateCountryCode (a server config switch decides). It is looked up in the pricing country tiers table; unknown codes use the default tier.</summary>
     /// <value>The optional string read after <see cref="StorePromotionAllowed"/>; <see langword="null"/> when it was not sent.</value>
-    public string? UnknownString1 { get; init; }
+    public string? PricingCountryCode { get; init; }
 
     /// <summary>Gets or sets the current and previous derby points, ranks, seasons and leagues.</summary>
     /// <value>

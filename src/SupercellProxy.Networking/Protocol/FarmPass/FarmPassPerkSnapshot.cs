@@ -19,9 +19,10 @@ public sealed record FarmPassPerkSnapshot
     [JsonPropertyName("PerkDataId")]
     public int PerkDataId { get; init; }
 
-    /// <summary>Gets or sets the multiplier saved with the perk; its use is not identified.</summary>
+    /// <summary>Gets or sets the Farm Pass premium level the perk needs: 0 for free perks, 1 or more for premium ones. Native revokes perks whose level is above the player's current premium level. When the save has the older Premium flag set, it counts as 1.</summary>
     /// <value>An integer carried through unchanged; defaults to 1 when the save omits it.</value>
-    public int PremiumMultiple { get; init; } = 1;
+    [JsonPropertyName("PremiumMultiple")]
+    public int RequiredPremiumLevel { get; init; } = 1;
 
     /// <summary>Gets or sets whether the perk is marked as coming from a subscription.</summary>
     /// <value><see langword="true"/> if the save marks the perk as a subscription perk; otherwise, <see langword="false"/>.</value>
@@ -29,7 +30,7 @@ public sealed record FarmPassPerkSnapshot
     public bool SubscriptionPerk { get; init; }
 
     /// <summary>Gets or sets a value indicating whether the perk is a premium perk, in the older save form.</summary>
-    /// <value>The flag saved as <c>Premium</c>, which native still reads before <see cref="PremiumMultiple"/>; <see langword="null"/> in the current save form.</value>
+    /// <value>The flag saved as <c>Premium</c>, which native still reads before <see cref="RequiredPremiumLevel"/>; <see langword="null"/> in the current save form.</value>
     [JsonPropertyName("Premium")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? LegacyPremium { get; init; }

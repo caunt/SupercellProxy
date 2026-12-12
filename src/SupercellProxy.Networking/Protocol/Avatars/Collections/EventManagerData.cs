@@ -16,9 +16,9 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
         Codecs.Optional(LiveEvents.Codec),
         static data => data.LiveEvents,
         Codecs.Array(Codecs.Pair(Codecs.VarInt, Codecs.BigEndianInt32), CollectionCount.Bounded),
-        static data => data.FixedValues,
+        static data => data.EventAvailabilityCodes,
         Codecs.Array(Codecs.Pair(Codecs.VarInt, Codecs.VarInt), CollectionCount.Bounded),
-        static data => data.Pairs,
+        static data => data.EventPhases,
         Codecs.Array(Codecs.VarInt, CollectionCount.Bounded),
         static data => data.PurchasedShopIds,
         Codecs.Array(Codecs.VarInt, CollectionCount.Bounded),
@@ -40,8 +40,8 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
         static data => data.SurveyEventStates,
         static (previousTime,
             liveEvents,
-            fixedValues,
-            pairs,
+            eventAvailabilityCodes,
+            eventPhases,
             purchasedShopIds,
             seenShopIds,
             avatarData,
@@ -51,8 +51,8 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
             {
                 PreviousTime = previousTime,
                 LiveEvents = liveEvents,
-                FixedValues = fixedValues,
-                Pairs = pairs,
+                EventAvailabilityCodes = eventAvailabilityCodes,
+                EventPhases = eventPhases,
                 PurchasedShopIds = purchasedShopIds,
                 SeenShopIds = seenShopIds,
                 AvatarData = avatarData,
@@ -65,18 +65,23 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
     /// Gets or sets the per-event avatar JSON keyed by live event id, saved natively as <c>av_datas</c>.
     /// </summary>
     /// <value>
-    /// Pairs of a live event id and that event's optional JSON state for this player, read after <see cref="SeenShopIds"/>; the text
+    /// EventPhases of a live event id and that event's optional JSON state for this player, read after <see cref="SeenShopIds"/>; the text
     /// is <see langword="null"/> when the entry was sent without one.
     /// </value>
     public ImmutableArray<KeyValuePair<int, string?>> AvatarData { get; init; } = [];
 
-    /// <summary>
-    /// Gets or sets the per-event flags keyed by live event id.
-    /// </summary>
+    /// <summary>Gets or sets for each live event id, a code that says whether the event may run for this player: 0 allows it, any other value blocks it. An event missing from the map counts as blocked. The map is not saved.</summary>
     /// <value>
-    /// Pairs of a live event id and a fixed-width 32-bit flag, read after <see cref="LiveEvents"/>; empty by default.
+    /// EventPhases of a live event id and a fixed-width 32-bit flag, read after <see cref="LiveEvents"/>; empty by default.
     /// </value>
-    public ImmutableArray<KeyValuePair<int, int>> FixedValues { get; init; } = [];
+    public ImmutableArray<KeyValuePair<int, int>> EventAvailabilityCodes { get; init; } = [];
+
+    /// <summary>Gets or sets for each live event id (saved as es_i), the phase native last recorded for it (saved as es_r): 1 running, 2 ended but still visible, 3 ended. Native compares this with the event's times to fire its started and ended notices once.</summary>
+    /// <value>
+    /// EventPhases of variable-length integers read after <see cref="EventAvailabilityCodes"/>; what the two numbers mean beyond those save keys is
+    /// not identified. Empty by default.
+    /// </value>
+    public ImmutableArray<KeyValuePair<int, int>> EventPhases { get; init; } = [];
 
     /// <summary>
     /// Gets or sets the scheduled live events.
@@ -86,18 +91,7 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
     /// </value>
     public LiveEvents? LiveEvents { get; init; }
 
-    /// <summary>
-    /// Gets or sets the paired values native saves as <c>es_i</c> and <c>es_r</c>.
-    /// </summary>
-    /// <value>
-    /// Pairs of variable-length integers read after <see cref="FixedValues"/>; what the two numbers mean beyond those save keys is
-    /// not identified. Empty by default.
-    /// </value>
-    public ImmutableArray<KeyValuePair<int, int>> Pairs { get; init; } = [];
-
-    /// <summary>
-    /// Gets or sets the previous update time, saved natively as <c>prev_time</c>.
-    /// </summary>
+    /// <summary>Gets or sets server time in Unix seconds of the event manager's last update, saved as prev_time.</summary>
     /// <value>
     /// The first variable-length integer of the block; its unit is not identified, and it is carried unchanged for re-encoding.
     /// </value>

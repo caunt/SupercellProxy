@@ -9,7 +9,7 @@ namespace SupercellProxy.Networking.Protocol.Events.Derby.Commands;
 /// <param name="TaskBoardIndex">The task-board slot of the resolved task.</param>
 /// <param name="Status">The result code of the request; 1 marks success.</param>
 /// <param name="Discarded"><see langword="true"/> if the task was discarded; <see langword="false"/> if it was finished.</param>
-/// <param name="ResultValue">An unnamed integer sent after <paramref name="Discarded"/>; its meaning is not yet identified.</param>
+/// <param name="ResultValue">For a finished task, the number native hands to its derby screens together with the slot and status; it is ignored for a discarded task.</param>
 /// <param name="SeenExpiredTask"><see langword="true"/> if the player already saw the task expire; otherwise, <see langword="false"/>.</param>
 public sealed record ResolveDerbyTaskServerCommand(LongId NeighborhoodId, LongId PlayerId, int TaskBoardIndex, int Status, bool Discarded, int ResultValue, bool SeenExpiredTask) : CodecServerCommand<ResolveDerbyTaskServerCommand>, ICommandCodecProvider<ResolveDerbyTaskServerCommand>
 {

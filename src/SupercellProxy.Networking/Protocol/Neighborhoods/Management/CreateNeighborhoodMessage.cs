@@ -10,7 +10,7 @@ namespace SupercellProxy.Networking.Protocol.Neighborhoods.Management;
 /// <param name="Name">Name of the new neighbourhood.</param>
 /// <param name="Motto">Short motto shown with the neighbourhood.</param>
 /// <param name="Description">Longer text describing the neighbourhood.</param>
-/// <param name="Type">Who may join, such as anyone or by request; its values are not identified.</param>
+/// <param name="JoinType">Who may join: 0 anyone, 1 by request, 2 by invite only.</param>
 /// <param name="RequiredLevel">Lowest farm level a player needs to join.</param>
 /// <param name="FamilyFriendly">Whether the neighbourhood is marked as suitable for all ages.</param>
 /// <param name="DerbyEnabled">Whether the neighbourhood takes part in the derby.</param>
@@ -23,7 +23,7 @@ public sealed record CreateNeighborhoodMessage(int EmblemBackground,
     string? Name,
     string? Motto,
     string? Description,
-    int Type,
+    int JoinType,
     int RequiredLevel,
     bool FamilyFriendly,
     bool DerbyEnabled,
@@ -45,7 +45,7 @@ public sealed record CreateNeighborhoodMessage(int EmblemBackground,
         Codecs.OptionalUtf8String,
         static message => message.Description,
         Codecs.VarInt,
-        static message => message.Type,
+        static message => message.JoinType,
         Codecs.VarInt,
         static message => message.RequiredLevel,
         Codecs.Boolean,
@@ -64,7 +64,7 @@ public sealed record CreateNeighborhoodMessage(int EmblemBackground,
             name,
             motto,
             description,
-            type,
+            joinType,
             requiredLevel,
             familyFriendly,
             derbyEnabled,
@@ -76,7 +76,7 @@ public sealed record CreateNeighborhoodMessage(int EmblemBackground,
                 name,
                 motto,
                 description,
-                type,
+                joinType,
                 requiredLevel,
                 familyFriendly,
                 derbyEnabled,

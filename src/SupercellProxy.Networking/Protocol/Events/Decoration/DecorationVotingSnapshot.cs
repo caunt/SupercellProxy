@@ -19,12 +19,12 @@ public sealed record DecorationVotingSnapshot : ExtensibleDocument
     [JsonPropertyName("evid")]
     public int EventVariantId { get; init; }
 
-    /// <summary>Gets or sets the featuring state.</summary>
-    /// <value>A native featuring number; its values are not yet identified.</value>
+    /// <summary>Gets or sets the featuring group of the player's own design: 0 when it is not featured, 1 to 3 when it is. Moving up to a new group queues the "design featured" notice.</summary>
+    /// <value>The number saved as <c>featuring</c>.</value>
     [JsonPropertyName("featuring")]
-    public int Featuring { get; init; }
+    public int FeaturingGroup { get; init; }
 
-    /// <summary>Gets or sets the player's voting league.</summary>
+    /// <summary>Gets or sets the player's league: the index of the event's experience-level bracket (leagueXpLevelUpperBounds) the player's level falls into, set when the player first takes part in the event.</summary>
     /// <value>The league number saved for the player.</value>
     [JsonPropertyName("league")]
     public int League { get; init; }
