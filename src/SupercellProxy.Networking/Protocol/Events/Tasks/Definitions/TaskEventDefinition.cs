@@ -111,4 +111,10 @@ public sealed record TaskEventDefinition
     /// <value>The <c>VisibleTaskCount</c> number of task slots on the board; 0 when the event omits it.</value>
     [JsonPropertyName("VisibleTaskCount")]
     public int VisibleTaskCount { get; init; }
+
+    /// <summary>Gets or sets the custom art a birthday-style task event downloads.</summary>
+    /// <value>The <c>birthdayCustomUI</c> asset; <see langword="null"/> when the event uses the default art.</value>
+    [JsonPropertyName("birthdayCustomUI")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EventAssetDefinition? BirthdayCustomArt { get; init; }
 }

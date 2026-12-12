@@ -16,4 +16,10 @@ public sealed record ChronosEventDefinition
     /// <value>The <c>Leaderboard</c> object; <see langword="null"/> when the event has no leaderboard.</value>
     [JsonPropertyName("Leaderboard")]
     public EventLeaderboardSettings? Leaderboard { get; init; }
+
+    /// <summary>Gets or sets how the event presents itself on the event board, its poster and its notifications.</summary>
+    /// <value>The <c>UI</c> object; <see langword="null"/> when the event has no presentation of its own.</value>
+    [JsonPropertyName("UI")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EventUserInterfaceDefinition? Interface { get; init; }
 }

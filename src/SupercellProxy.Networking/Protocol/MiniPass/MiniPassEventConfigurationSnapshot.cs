@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Events;
+
 namespace SupercellProxy.Networking.Protocol.MiniPass;
 
 /// <summary>Saved event configuration of a Mini Pass.</summary>
@@ -26,4 +28,10 @@ public sealed record MiniPassEventConfigurationSnapshot
     [JsonPropertyName("propRandomSeed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? RandomSeed { get; init; }
+
+    /// <summary>Gets or sets the HUD theme art of the pass.</summary>
+    /// <value>The <c>ThemeFile</c> asset; <see langword="null"/> when the pass uses the built-in theme.</value>
+    [JsonPropertyName("ThemeFile")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EventAssetDefinition? ThemeFile { get; init; }
 }

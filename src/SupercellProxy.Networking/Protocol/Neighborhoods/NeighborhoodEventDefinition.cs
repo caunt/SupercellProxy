@@ -73,4 +73,16 @@ public sealed record NeighborhoodEventDefinition
     /// <value>One entry per milestone, first milestone first; each names the decoration granted and the neighbourhood points needed.</value>
     [JsonPropertyName("visualLevels")]
     public ImmutableArray<NeighborhoodRewardTierDefinition> VisualLevels { get; init; } = [];
+
+    /// <summary>Gets or sets the help text about growing the event object together.</summary>
+    /// <value>The <c>nurtureHelpText</c> text; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("nurtureHelpText")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? NurtureHelpText { get; init; }
+
+    /// <summary>Gets or sets the text the event's tutorial shows when the object first appears.</summary>
+    /// <value>The <c>tutorialText</c> text; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("tutorialText")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? TutorialText { get; init; }
 }

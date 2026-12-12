@@ -22,4 +22,10 @@ public sealed record FruitGrowthEventDefinition
     /// <value>A percentage applied to each phase's <c>TimeMin</c>; defaults to 100, which leaves growth unchanged, and 50 halves it.</value>
     [JsonPropertyName("fruitTreePercentTime")]
     public int TimePercentage { get; init; } = 100;
+
+    /// <summary>Gets or sets how many fruit trees of one player the event speeds up.</summary>
+    /// <value>The <c>perPlayerFruitTreesLimit</c> limit; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("perPlayerFruitTreesLimit")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? PerPlayerFruitTreeLimit { get; init; }
 }

@@ -14,4 +14,16 @@ public sealed record EventAssetDefinition
     /// <value>The <c>Path</c> under which the server serves the file, kept exactly as sent, or <see langword="null"/> when the event omits it.</value>
     [JsonPropertyName("Path")]
     public string? Path { get; init; }
+
+    /// <summary>Gets or sets the asset content's MD5 fingerprint.</summary>
+    /// <value>The <c>Checksum</c> string the event gives for the file's content, as 32 hexadecimal digits; <see langword="null"/> when the event omits it.</value>
+    [JsonPropertyName("Checksum")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ContentMd5 { get; init; }
+
+    /// <summary>Gets or sets the asset's original file name.</summary>
+    /// <value>The <c>File</c> name the asset was uploaded under, which the <see cref="Path"/> ends with after its unique prefix; <see langword="null"/> when the event omits it.</value>
+    [JsonPropertyName("File")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? FileName { get; init; }
 }

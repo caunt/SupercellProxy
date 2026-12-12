@@ -32,4 +32,22 @@ public sealed record FarmVisitorSpecialOffersEventDefinition
     /// <value>Saved as <c>requirements</c>; <see langword="null"/> when the event has no requirement.</value>
     [JsonPropertyName("requirements")]
     public EventLevelRequirements? Requirements { get; init; }
+
+    /// <summary>Gets or sets the percentage of the older visitor requests the event keeps.</summary>
+    /// <value>The <c>legacyQuestPercent</c> percentage; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("legacyQuestPercent")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LegacyRequestPercentage { get; init; }
+
+    /// <summary>Gets or sets how many special requests one player can get from the event.</summary>
+    /// <value>The <c>maxRequestsPerPlayer</c> limit, 10000 in captures; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("maxRequestsPerPlayer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? MaximumRequestsPerPlayer { get; init; }
+
+    /// <summary>Gets or sets whether the player confirms a special request before it is fulfilled.</summary>
+    /// <value>The <c>userConfirmation</c> flag; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("userConfirmation")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? UserConfirmation { get; init; }
 }

@@ -11,4 +11,10 @@ public sealed record LiveEventTableChanges
     /// <value>The change set whose edits are applied in order on top of the base tables, or <see langword="null"/> when the event document has no <c>csvChange</c> object.</value>
     [JsonPropertyName("csvChange")]
     public DataTableChangeSet? TableChanges { get; init; }
+
+    /// <summary>Gets or sets whether the client skips checking the changed tables.</summary>
+    /// <value>The <c>disableVerification</c> flag; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("disableVerification")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? DisableVerification { get; init; }
 }

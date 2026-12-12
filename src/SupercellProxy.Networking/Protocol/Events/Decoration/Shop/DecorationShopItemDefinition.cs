@@ -44,4 +44,16 @@ public sealed record DecorationShopItemDefinition
     /// <value><see langword="true"/> if the document sets <c>hide</c>; otherwise, <see langword="false"/>.</value>
     [JsonPropertyName("hide")]
     public bool Hide { get; init; }
+
+    /// <summary>Gets or sets whether the item shows the event's remaining time.</summary>
+    /// <value>The <c>showTimer</c> flag; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("showTimer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ShowTimer { get; init; }
+
+    /// <summary>Gets or sets the item's place in the shop.</summary>
+    /// <value>The <c>sortOrder</c> position; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("sortOrder")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SortOrder { get; init; }
 }

@@ -84,4 +84,16 @@ public sealed record EventUserInterfaceDefinition
     /// <value>The <c>visibleEndTitle</c> that replaces <see cref="Title"/> in that same after-participation period, or <see langword="null"/> when the event omits it.</value>
     [JsonPropertyName("visibleEndTitle")]
     public string? VisibleEndTitle { get; init; }
+
+    /// <summary>Gets or sets where the event sits on the event board.</summary>
+    /// <value>The <c>eventBoardPriority</c> rank, where a higher rank is listed first; <see langword="null"/> when the event leaves the board order to native.</value>
+    [JsonPropertyName("eventBoardPriority")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? BoardPriority { get; init; }
+
+    /// <summary>Gets or sets the text the farm newspaper shows for the event.</summary>
+    /// <value>The <c>newspaperText</c> text key or text; <see langword="null"/> when the event has no newspaper entry.</value>
+    [JsonPropertyName("newspaperText")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? NewspaperText { get; init; }
 }

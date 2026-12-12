@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text.Json.Serialization;
 
+using SupercellProxy.Networking.Protocol.Events;
 using SupercellProxy.Networking.Protocol.MapGame.Rewards;
 
 namespace SupercellProxy.Networking.Protocol.MapGame;
@@ -38,4 +39,22 @@ public sealed record MapGameEventDefinition
     /// <remarks>The flag defaults to <see langword="false"/>.</remarks>
     [JsonPropertyName("pause")]
     public bool Pause { get; init; }
+
+    /// <summary>Gets or sets the Valley task rewards the event scales.</summary>
+    /// <value>The <c>BonusRewardPercentages</c> object; <see langword="null"/> when the event scales no reward.</value>
+    [JsonPropertyName("BonusRewardPercentages")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MapGameBonusRewardPercentages? BonusRewardPercentages { get; init; }
+
+    /// <summary>Gets or sets the poster on the Valley stand.</summary>
+    /// <value>The <c>standPosterWebImage</c> asset; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("standPosterWebImage")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EventAssetDefinition? StandPoster { get; init; }
+
+    /// <summary>Gets or sets the poster shown before the Valley season starts.</summary>
+    /// <value>The <c>teaserPosterWebImage</c> asset; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("teaserPosterWebImage")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EventAssetDefinition? TeaserPoster { get; init; }
 }

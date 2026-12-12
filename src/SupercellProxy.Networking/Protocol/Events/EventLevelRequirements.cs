@@ -9,4 +9,9 @@ public sealed record EventLevelRequirements
     /// <value>The <c>minLevel</c> from the event JSON; 0 when the event omits it.</value>
     [JsonPropertyName("minLevel")]
     public int MinimumLevel { get; init; }
+
+    /// <summary>Gets or sets the lowest town reputation level the event is shown to.</summary>
+    /// <value>The <c>minReputationLevel</c>; 0 when the event sets no reputation requirement.</value>
+    [JsonPropertyName("minReputationLevel")]
+    public int MinimumReputationLevel { get; init; }
 }

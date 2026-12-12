@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace SupercellProxy.Networking.Assets.Tables;
 
 /// <summary>
@@ -11,4 +13,10 @@ public sealed record DataTableReplacement
     /// <value>The complete CSV as one string, empty by default; it is stored as UTF-8 when it replaces a whole file, and a column copy
     /// is refused when it has fewer than the two header rows.</value>
     public string Content { get; init; } = string.Empty;
+
+    /// <summary>Gets or sets the name of the replacement file as it was uploaded.</summary>
+    /// <value>The <c>File</c> name, such as <c>creature_definitions Ghost v3.csv</c>; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("File")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? FileName { get; init; }
 }

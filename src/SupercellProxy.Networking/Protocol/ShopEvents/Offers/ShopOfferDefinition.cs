@@ -37,4 +37,58 @@ public sealed record ShopOfferDefinition
     /// <value>The JSON <c>NumTimesPurchasable</c> count; 1 when the definition leaves it out.</value>
     [JsonPropertyName("NumTimesPurchasable")]
     public int PurchaseLimit { get; init; } = 1;
+
+    /// <summary>Gets or sets the diamonds the offer is worth before its extra.</summary>
+    /// <value>The <c>baseDiamondValue</c>, which the offer art compares with the price; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("baseDiamondValue")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? BaseDiamondValue { get; init; }
+
+    /// <summary>Gets or sets the discount badge drawn on the offer.</summary>
+    /// <value>The <c>discountBadge</c> object, whose text may be empty; <see langword="null"/> when the offer has no badge.</value>
+    [JsonPropertyName("discountBadge")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ShopOfferBadgeDefinition? DiscountBadge { get; init; }
+
+    /// <summary>Gets or sets the ribbon text drawn across the offer.</summary>
+    /// <value>The <c>discountRibbonText</c> text, such as a best-value label; <see langword="null"/> when the offer has no ribbon.</value>
+    [JsonPropertyName("discountRibbonText")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DiscountRibbonText { get; init; }
+
+    /// <summary>Gets or sets the dynamic pricing tier the offer is sold at.</summary>
+    /// <value>The <c>dynamicPricing</c> tier name, such as <c>DiamondPack5</c>; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("dynamicPricing")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DynamicPricing { get; init; }
+
+    /// <summary>Gets or sets the dynamic pricing tier the offer was first configured with.</summary>
+    /// <value>The <c>dynamicPricingOriginal</c> tier name; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("dynamicPricingOriginal")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalDynamicPricing { get; init; }
+
+    /// <summary>Gets or sets the extra diamonds the offer adds to its base value.</summary>
+    /// <value>The <c>extraDiamondValue</c>; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("extraDiamondValue")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ExtraDiamondValue { get; init; }
+
+    /// <summary>Gets or sets the offer's place in the shop.</summary>
+    /// <value>The <c>orderOverride</c> position; <see langword="null"/> when the shop orders the offer itself.</value>
+    [JsonPropertyName("orderOverride")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ShopOrder { get; init; }
+
+    /// <summary>Gets or sets the store package the offer was first configured with.</summary>
+    /// <value>The <c>packageNameOriginal</c> package name, such as <c>com.supercell.soil.diamondpackage5</c>; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("packageNameOriginal")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalPackageName { get; init; }
+
+    /// <summary>Gets or sets whether and how the offer is also listed in the Supercell Store.</summary>
+    /// <value>The <c>SupercellStore</c> object; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("SupercellStore")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public SupercellStoreListingDefinition? SupercellStore { get; init; }
 }

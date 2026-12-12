@@ -58,4 +58,16 @@ public sealed record TownEventDefinition
     /// <value>Name of the passenger bonus set row used for passengers with two service requests, or <see langword="null"/> to use the table's first set.</value>
     [JsonPropertyName("2TaskRewardSet")]
     public string? TwoServiceRewardSet { get; init; }
+
+    /// <summary>Gets or sets the upper task-difficulty percentage.</summary>
+    /// <value>The <c>maxTaskDifficultyPercent</c> percentage, which the event gives beside <c>maxOrderDifficultyPercent</c>; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("maxTaskDifficultyPercent")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? MaximumTaskDifficultyPercentage { get; init; }
+
+    /// <summary>Gets or sets the lower task-difficulty percentage.</summary>
+    /// <value>The <c>minTaskDifficultyPercent</c> percentage, which the event gives beside <c>minOrderDifficultyPercent</c>; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("minTaskDifficultyPercent")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? MinimumTaskDifficultyPercentage { get; init; }
 }

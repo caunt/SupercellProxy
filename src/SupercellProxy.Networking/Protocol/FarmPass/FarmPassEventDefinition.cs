@@ -42,4 +42,34 @@ public sealed record FarmPassEventDefinition
     /// <value>Ascending season-point totals read from <c>farmPassThresholds</c>; empty when the event defines no stages.</value>
     [JsonPropertyName("farmPassThresholds")]
     public ImmutableArray<int> Thresholds { get; init; } = [];
+
+    /// <summary>Gets or sets whether the season is a beta season.</summary>
+    /// <value>The <c>Beta</c> flag; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("Beta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Beta { get; init; }
+
+    /// <summary>Gets or sets the decorations drawn along the pass road.</summary>
+    /// <value>The <c>roadDecorations</c> names, one per road section; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("roadDecorations")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableArray<string>? RoadDecorations { get; init; }
+
+    /// <summary>Gets or sets the store packages the season is sold as.</summary>
+    /// <value>The <c>shopOffer</c> object; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("shopOffer")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public FarmPassShopOfferDefinition? ShopOffer { get; init; }
+
+    /// <summary>Gets or sets whether the bundle offer is shown in the store.</summary>
+    /// <value>The <c>showBundleOfferInStore</c> flag; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("showBundleOfferInStore")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ShowBundleOfferInStore { get; init; }
+
+    /// <summary>Gets or sets whether the single-pass offer is shown in the store.</summary>
+    /// <value>The <c>showSingleOfferInStore</c> flag; <see langword="null"/> when omitted.</value>
+    [JsonPropertyName("showSingleOfferInStore")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ShowSingleOfferInStore { get; init; }
 }
