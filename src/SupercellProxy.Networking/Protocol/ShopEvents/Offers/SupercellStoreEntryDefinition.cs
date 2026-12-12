@@ -8,12 +8,6 @@ namespace SupercellProxy.Networking.Protocol.ShopEvents.Offers;
 /// <summary>How an offer that is also sold in the Supercell Store appears there.</summary>
 public sealed record SupercellStoreEntryDefinition
 {
-    /// <summary>Gets or sets the store description.</summary>
-    /// <value>The <c>Description</c> text key, such as <c>TID_CASH_PACK_2</c>; <see langword="null"/> when omitted.</value>
-    [JsonPropertyName("Description")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Description { get; init; }
-
     /// <summary>Gets or sets whether the offer is marked as exclusive to the store.</summary>
     /// <value>The <c>Exclusive</c> flag; <see langword="null"/> when omitted.</value>
     [JsonPropertyName("Exclusive")]
