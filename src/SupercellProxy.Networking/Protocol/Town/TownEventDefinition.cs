@@ -5,6 +5,10 @@ namespace SupercellProxy.Networking.Protocol.Town;
 /// <summary>Configuration used by town passenger requests and service rewards.</summary>
 public sealed record TownEventDefinition
 {
+    /// <summary>The live event type whose definitions change town passenger requests and service rewards.</summary>
+    /// <remarks>Native's event factory (0x1005bb0ac) turns this wire type into its event kind 10, the kind native's town code reads.</remarks>
+    public const int EventType = 11;
+
     /// <summary>Gets or sets the upper request-value range percentage.</summary>
     /// <value>Percent of the reputation level's passenger-service value range kept below its maximum, so 80 drops the top 20% of possible request values; 100 by default, which leaves the maximum unchanged.</value>
     [JsonPropertyName("maxOrderDifficultyPercent")]
