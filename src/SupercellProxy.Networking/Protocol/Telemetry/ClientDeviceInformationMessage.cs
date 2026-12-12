@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Text.Json;
+
 using SupercellProxy.Networking.Protocol.MessageEncoding;
 using SupercellProxy.Networking.Protocol.Serialization;
 
@@ -179,6 +182,13 @@ public sealed record ClientDeviceInformationMessage(string? UserAgent,
             identityTexts.ConsentControllerId,
             identityTexts.Text34,
             value3));
+
+    /// <summary>Reads the consent template answers from <see cref="ConsentJson"/>.</summary>
+    /// <returns>One state per template, in the order sent; empty when no consent text was sent.</returns>
+    public ImmutableArray<ConsentTemplateState> ReadConsents()
+    {
+        return ConsentJson is { Length: > 0 } text ? JsonSerializer.Deserialize<ImmutableArray<ConsentTemplateState>>(text) : [];
+    }
 
     // The device and app texts native reads first.
     private readonly record struct DeviceTexts(string? UserAgent,

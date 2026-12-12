@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 using SupercellProxy.Networking.Protocol.MessageEncoding;
 using SupercellProxy.Networking.Protocol.Serialization;
 
@@ -51,4 +53,15 @@ public sealed record VerifyGoogleBillingReceiptMessage(string? TransactionId,
             value0,
             value1,
             value2));
+
+    /// <summary>Reads the signed purchase from <see cref="PurchaseData"/>, which itself stays byte for byte as sent so the signature still matches.</summary>
+    /// <returns>The purchase; <see langword="null"/> when no purchase JSON was sent.</returns>
+    /// <exception cref="InvalidDataException">The JSON holds <see langword="null"/>.</exception>
+    public GooglePurchaseData? ReadPurchase()
+    {
+        return PurchaseData is { Length: > 0 } text
+            ? JsonSerializer.Deserialize<GooglePurchaseData>(text)
+                ?? throw new InvalidDataException(message: "The purchase JSON is null.")
+            : null;
+    }
 }

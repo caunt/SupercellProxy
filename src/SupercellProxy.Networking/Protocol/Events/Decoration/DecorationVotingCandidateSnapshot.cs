@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Events.Decoration;
@@ -45,4 +46,15 @@ public sealed record DecorationVotingCandidateSnapshot
     /// <value>The number of likes the server reported for the design (saved as <c>RNFLikes</c>); what the RNF prefix stands for is not yet identified.</value>
     [JsonPropertyName("RNFLikes")]
     public int RnfLikes { get; init; }
+
+    /// <summary>Reads the candidate's design from <see cref="DesignData"/>.</summary>
+    /// <returns>The design; <see langword="null"/> when no design text was saved.</returns>
+    /// <exception cref="InvalidDataException">The design text holds JSON <see langword="null"/>.</exception>
+    public DecorationCanvasDesignSnapshot? ReadDesign()
+    {
+        return DesignData.Length == 0
+            ? null
+            : JsonSerializer.Deserialize<DecorationCanvasDesignSnapshot>(DesignData)
+                ?? throw new InvalidDataException(message: "The candidate's design is null.");
+    }
 }

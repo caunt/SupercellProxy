@@ -10,4 +10,10 @@ public sealed record ChronosEventBonuses
     /// <value>Row names from the event's bonus table picked for this player; empty by default.</value>
     [JsonPropertyName("bonuses")]
     public ImmutableArray<string> Bonuses { get; init; } = [];
+
+    /// <summary>Gets or sets how many visitor requests the player has had during the event.</summary>
+    /// <value>The <c>visitorRequestCount</c> the farm-visitor events save; <see langword="null"/> when the event keeps no count.</value>
+    [JsonPropertyName("visitorRequestCount")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? VisitorRequestCount { get; init; }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Text.Json;
 
 using SupercellProxy.Networking.Protocol.Serialization;
 
@@ -146,4 +147,22 @@ public sealed record EventManagerData : ICodecProvider<EventManagerData>
     /// default.
     /// </value>
     public ImmutableArray<SurveyEventState> SurveyEventStates { get; init; } = [];
+
+    /// <summary>Reads the player's saved state of one event from <see cref="AvatarData"/>.</summary>
+    /// <typeparam name="TValue">
+    /// The contract the event's JSON string is read into, such as <see cref="Events.Chronos.ChronosEventBonuses"/>; any reference type
+    /// <see cref="JsonSerializer"/> can read.
+    /// </typeparam>
+    /// <param name="eventId">The id of the live event whose state is read.</param>
+    /// <returns>The first saved state of the event; <see langword="null"/> when the player has none, or an empty one.</returns>
+    public TValue? DecodeAvatarData<TValue>(int eventId) where TValue : class
+    {
+        foreach (KeyValuePair<int, string?> entry in AvatarData)
+        {
+            if (entry.Key == eventId && entry.Value is { Length: > 0 } document)
+                return JsonSerializer.Deserialize<TValue>(document);
+        }
+
+        return null;
+    }
 }

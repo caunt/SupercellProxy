@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Avatars;
@@ -24,4 +26,15 @@ public sealed record LiveGlobalConfigurations(string? General, string? SpinWheel
         Codecs.OptionalUtf8String,
         static value => value.Renovator,
         static (general, spinWheel, renovator) => new LiveGlobalConfigurations(general, spinWheel, renovator));
+
+    /// <summary>Reads the RENOVATOR live global from <see cref="Renovator"/>.</summary>
+    /// <returns>The global; <see langword="null"/> when the server sent none.</returns>
+    /// <exception cref="InvalidDataException">The text holds JSON <see langword="null"/>.</exception>
+    public RenovatorLiveGlobal? ReadRenovator()
+    {
+        return Renovator is { Length: > 0 } text
+            ? JsonSerializer.Deserialize<RenovatorLiveGlobal>(text)
+                ?? throw new InvalidDataException(message: "The RENOVATOR live global is null.")
+            : null;
+    }
 }

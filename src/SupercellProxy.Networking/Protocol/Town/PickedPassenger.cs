@@ -1,3 +1,6 @@
+using System.Text.Json;
+
+using SupercellProxy.Networking.Protocol.GameObjects;
 using SupercellProxy.Networking.Protocol.Serialization;
 
 namespace SupercellProxy.Networking.Protocol.Town;
@@ -33,4 +36,15 @@ public sealed record PickedPassenger(int Unknown0, int Unknown1, int PassengerGl
             pickupHomeId,
             unknownId1,
             passengerDocument));
+
+    /// <summary>Reads the passenger's saved game object from <see cref="PassengerDocument"/>.</summary>
+    /// <returns>The saved passenger; <see langword="null"/> for a fresh passenger, whose document is missing or empty.</returns>
+    /// <exception cref="InvalidDataException">The document holds JSON <see langword="null"/>.</exception>
+    public GameObjectSnapshot? ReadPassenger()
+    {
+        return PassengerDocument is { Length: > 0 } document
+            ? JsonSerializer.Deserialize<GameObjectSnapshot>(document)
+                ?? throw new InvalidDataException(message: "The picked passenger has no saved state.")
+            : null;
+    }
 }
