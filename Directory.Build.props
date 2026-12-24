@@ -1,5 +1,5 @@
 <Project>
   <ItemGroup>
-    <PackageReference Include="NetAgents.Analyzers" Version="26.12.20.8766" PrivateAssets="all" />
+    <PackageReference Include="NetAgents.Analyzers" Version="26.12.24.6815" PrivateAssets="all" />
   </ItemGroup>
 </Project>
